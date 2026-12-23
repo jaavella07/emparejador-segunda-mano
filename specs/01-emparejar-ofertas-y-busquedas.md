@@ -1,6 +1,6 @@
 # SPEC 01 — Emparejar ofertas y búsquedas
 
-> **Estado:** Aprobado.
+> **Estado:** Implementado.
 > **Depende de:** ninguno
 > **Fecha:** 2026-12-23
 > **Objetivo:** Leer los dos CSV y dejar en `resultados/` a qué personas les puede servir cada oferta, con motivo y avisos, y medirlo contra los casos hechos a mano.
