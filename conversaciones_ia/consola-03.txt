@@ -1,0 +1,665 @@
+ ▐▛███▛█   Claude Code v2.1.357
+▝▜██████▀  Opus 5.6 · Claude Pro
+ ▝▝   ▝▝   ~\Documents\Dev\6. Pruebas Tecnicas\Profesional Junior IA\empare…
+
+‼ Your login expires in 3 days · run /login to renew
+
+  ✉ You've got mail · a letter from the Claude Code team · /letter to open
+
+> /spec Leer ofertas y búsquedas en CSV, proponer a quién le sirve cada oferta, 
+redactar los borradores y destacar lo mejor de la semana para que Marta lo      
+revise en Streamlit/spec Leer ofertas y búsquedas en CSV, proponer a quién le   
+sirve cada oferta, redactar los borradores y destacar lo mejor de la semana     
+para que Marta lo revise en Streamlit                                           
+
+● Empiezo por el contexto del proyecto: enunciado, decisiones, datos y
+  plantilla.
+
+  Read 1 file, ran 2 shell commands (ctrl+o to expand)
+
+● Busco el esqueleto inicial que mencionas en la decisión 12, para no
+  preguntarte algo que ya definiste.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Ya tengo el enunciado y las decisiones; el alcance es grande para un solo
+  spec, y dos de tus reglas chocan: la 7 limita a 3 ofertas por búsqueda, pero
+  la vista es por oferta, así que a Marta se le pasarían ofertas. Lo trataré en
+  dos bloques, empezando por alcance y emparejamiento. · summary
+
+● Answered Claude's questions:
+  ⎿  · El pedido toca lectura, reglas, IA, textos, destacados y pantalla. ¿Cómo 
+     lo dividimos en specs? → 3 specs (Recomendada)
+     · El máximo de 3 ofertas por búsqueda (decisión 7) puede ocultar personas 
+     en la vista por oferta. ¿Dónde se aplica el límite? → la opc 1, El límite 
+     de 3 se aplica solo al mostrar la vista por búsqueda.Guarda todas las 
+     coincidencias en resultados/ y mide precisión y recall sobre todas, no 
+     sobre las 3 visibles. "Hay N más" debe poder abrirse para ver el resto.
+     · Si una oferta le sirve a la persona pero está en otra ciudad (ej.: B016 
+     busca raqueta en Medellín y O023 está en Bogotá), ¿cuándo la ve Marta? → 
+     Opción 1, con estas precisiones:
+     - Una oferta local por confirmar (estado o precio) no cuenta como opción 
+     local.
+       En B013, Marta ve la O022 como "confirmar estado" y también O015 y O049 
+     como
+       "solo en otra ciudad".
+     - En la vista por oferta se muestran también las personas de otra ciudad, 
+     con
+       esa etiqueta y al final.
+     - Guarda todas en resultados/ con su ciudad. En la medición, "otra_ciudad" 
+     va
+       aparte y no cuenta como acierto ni como error.
+     - Agrega pruebas para B005, B013 y B016.
+     · ¿Qué puede responder la IA al comparar una búsqueda con una oferta que ya
+     pasó las reglas de presupuesto? → Sirve / puede servir / no (Recomendada)
+
+● Queda registrado. Con O015 y O049 en B013 entiendo la regla: solo una opción
+  local lista para ofrecer oculta las de otra ciudad. Este es el último bloque
+  para el spec 01.
+
+● Answered Claude's questions:
+  ⎿  · Cuando a una búsqueda le sirven más de 3 ofertas de su ciudad, ¿cuáles ve
+     Marta primero? → Encaje, categoría, precio (Recomendada)
+     · Dijiste que una oferta local por confirmar (estado o precio) no cuenta 
+     como opción local. ¿Y una local que la IA marcó 'puede servir' por otra 
+     duda, por ejemplo que no dice si tiene 8 GB de RAM? → Tampoco cuenta 
+     (Recomendada)
+     · ¿Cómo se detecta que una oferta no funciona (O004: 'solo que no prende'),
+     es un medicamento (O009) o trae instrucciones (O099)? → IA revisa cada 
+     oferta (Recomendada)
+     · Tus casos no cubren todas las parejas que propondrá la aplicación. ¿Cómo 
+     se cuentan los aciertos? → Solo parejas con caso (Recomendada)
+
+● Con esto puedo escribir el spec sin suponer nada importante. Antes verifico
+  las cifras que voy a citar y lo que ofrece la API de OpenAI.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Web Search("OpenAI gpt-6-luna model structured outputs supported API pricing")
+  ⎿  Did 1 search in 4s
+
+● Web Search("OpenAI Python SDK structured outputs responses.parse text_format
+            pydantic refusal")
+  ⎿  Did 1 search in 7s
+
+● Bash(mkdir -p specs
+      cat > specs/.spec-config.yml <<'E'…)
+  ⎿  total 21
+     drwxr-xr-x 1 aavel 197121     0 Dec 23 12:01 .
+     drwxr-xr-x 1 aavel 197121     0 Dec 23 12:01 ..
+     … +4 lines (ctrl+o to expand)
+  ⎿  Created specs\.spec-config.yml +11
+       1 +# spec workflow configuration                                  
+       2 +#                                                              
+       3 +# AutoCreateBranch — controls whether /spec-impl creates the gi
+         +t branch automatically.                                        
+       4 +#   true  (default) → /spec-impl creates and switches to spec-N
+         +N-slug without asking                                          
+       5 +#   false           → /spec-impl asks for [y/N] confirmation be
+         +fore creating the branch                                       
+       6 +AutoCreateBranch: true                                         
+       7 +                                                               
+       8 +# AutoCommitSteps — controls whether /spec-impl commits each fi
+         +nished step.                                                   
+       9 +#   false (default) → /spec-impl never commits; committing is u
+         +p to you                                                       
+      10 +#   true            → /spec-impl commits each step as spec-NN-s
+         +tep-MM                                                         
+      11 +AutoCommitSteps: false                                         
+  ⎿  Created specs\01-emparejar-ofertas-y-busquedas.md +221
+        1 +# SPEC 01 — Emparejar ofertas y búsquedas                     
+        2 +                                                              
+        3 +> **Estado:** Borrador                                        
+        4 +> **Depende de:** ninguno                                     
+        5 +> **Fecha:** 2026-12-23                                       
+        6 +> **Objetivo:** Leer los dos CSV y dejar en `resultados/` a qu
+          +é personas les puede servir cada oferta, con motivo y avisos, 
+          +y medirlo contra los casos hechos a mano.                     
+        7 +                                                              
+        8 +## Por qué existe este spec                                   
+        9 +                                                              
+       10 +El pedido de Marta se divide en tres specs. Este es el primero
+          + porque los textos, los destacados y la pantalla dependen de q
+          +ue el emparejamiento acierte.                                 
+       11 +                                                              
+       12 +| Spec | Contenido |                                          
+       13 +|---|---|                                                     
+       14 +| 01 (este) | Lectura, reglas, emparejamiento y medición |    
+       15 +| 02 | Borradores con la voz de Marta y destacados de la seman
+          +a |                                                           
+       16 +| 03 | Pantalla en Streamlit, decisiones de Marta en `estado/`
+          +, README completo y capturas |                                
+       17 +                                                              
+       18 +## Alcance                                                    
+       19 +                                                              
+       20 +**Entra:**                                                    
+       21 +                                                              
+       22 +- Leer cualquier par de CSV con las columnas del enunciado, si
+          +n cerrarse por una fila dañada.                               
+       23 +- Aplicar en código presupuesto, precio sospechoso, estado, ci
+          +udad, categoría y posible duplicado.                          
+       24 +- Revisar cada oferta con IA: si no funciona, si es un medicam
+          +ento y si trae instrucciones.                                 
+       25 +- Comparar con IA cada búsqueda con las ofertas que pasan las 
+          +reglas.                                                       
+       26 +- Ordenar y etiquetar las coincidencias, y dar a cada búsqueda
+          + un resultado.                                                
+       27 +- Escribir coincidencias, resumen de búsquedas y avisos en `re
+          +sultados/`.                                                   
+       28 +- Medir precisión y recall con `evaluacion/casos.csv`.        
+       29 +                                                              
+       30 +**No entra (otros specs):**                                   
+       31 +                                                              
+       32 +- Publicaciones, mensajes y destacados (spec 02).             
+       33 +- Pantalla, y que Marta confirme precio, estado o duplicados (
+          +spec 03).                                                     
+       34 +- README completo, `RESPUESTAS.md` y capturas (entrega).      
+       35 +                                                              
+       36 +## Modelo de datos                                            
+       37 +                                                              
+       38 +### Lo que responde la IA (`ia/esquemas.py`)                  
+       39 +                                                              
+       40 +```python                                                     
+     … +181 lines (ctrl+o to expand)
+
+● El primer spec está en specs/01-emparejar-ofertas-y-busquedas.md, en estado
+  Borrador. Cubre lectura, reglas, emparejamiento y medición, en 8 pasos. Los
+  borradores y destacados van en el spec 02, y la pantalla en el 03.
+
+  Qué revisar antes de aprobar
+
+  Estas seis decisiones las propuse yo sin consultarte. Están marcadas así en el
+  spec:
+
+  1. Respuestas de la IA en el repositorio: se guardan en cache/ia.json. Quien
+     evalúe podrá repetir el resultado sin clave ni costo.
+  2. Estado o ciudad vacíos: quedan por confirmar, igual que "Por revisar".
+  3. Posible duplicado: mismo teléfono, misma categoría y hasta 10 % de
+     diferencia de precio. En tus datos solo coinciden O005 y O100.
+  4. Orden de personas en una oferta: en empate, va primero quien escribió
+     antes.
+  5. "Hogar" y "Hogar y oficina": cuentan como categorías distintas. Eso solo
+     cambia el orden y agrega un aviso.
+  6. Lotes de hasta 20 ofertas por llamada: son unas 188 llamadas en la primera
+     ejecución.
+
+  Qué debes saber
+
+  - La medición es pequeña: hay 10 parejas que la aplicación debe encontrar, así
+    que cada una vale 10 puntos de recall.
+  - B001 no está en casos.csv: se comprueba aparte, como criterio propio, y no
+    cuenta en la nota.
+  - Necesitas una clave de OpenAI con saldo desde el paso 3. La documentación
+    confirma que gpt-6-luna admite respuestas con esquema, pero todavía no he
+    hecho ninguna llamada real.
+
+  También creé specs/.spec-config.yml. AutoCreateBranch está en true: /spec-impl
+  creará la rama sin preguntar; ponlo en false si prefieres controlarlo tú.
+  AutoCommitSteps está en false, así que los commits los sigues haciendo tú.
+
+  Siguiente paso
+
+  Cuando lo hayas leído y estés de acuerdo, cambia el estado a Aprobado, haz el
+  commit y ejecuta /spec-impl 01-emparejar-ofertas-y-busquedas.
+
+  Fuentes: GPT-6 Luna
+  (https://developers.openai.com/api/docs/models/gpt-6-luna), precios de OpenAI
+  (https://developers.openai.com/api/docs/pricing), respuestas con esquema
+  (https://developers.openai.com/api/docs/guides/structured-outputs), guía del
+  SDK de Python (https://github.com/openai/openai-python/blob/main/helpers.md)
+
+✻ Cogitated for 3m 0s · done 12:01
+
+※ recap: Estamos construyendo el emparejador de Marta; el primer spec, emparejar ofertas y búsquedas, está en borrador. Falta que leas specs/01-emparejar-ofertas-y-busquedas.md, sobre todo mis propuestas sin consultar (caché en el repositorio, datos vacíos, duplicados, orden, categorías, lotes), y lo apruebes. (turn off recaps in /config)
+
+> Ajusta la spec 01 con estos cambios y muéstrame solo lo que cambió. No        
+  escribas                                                                      
+  código todavía.                                                               
+                                                                                
+  1. Medición: además de la precisión actual, lista las parejas "sin juzgar" de 
+  las                                                                           
+     10 búsquedas para que yo las juzgue en evaluacion/juicios_posteriores.csv. 
+     Reporta una segunda precisión con ellas, aparte. No modifiques casos.csv.  
+     Indica cuántos casos "no" descartó el código y cuántos la IA.              
+  2. Prompt de comparación: ignora estado, ciudad y precio aunque aparezcan en  
+  los                                                                           
+     textos. Prueba real: O022 para B013 debe dar "sirve" y el código agrega    
+     "confirmar estado".                                                        
+  3. Fechas: acepta D/M/AAAA y AAAA-MM-DD. Prueba: 1/12/2026 es 1 de diciembre. 
+     Una fecha futura deja aviso, pero la fila se usa.                          
+  4. Precios: 280000.0 y 280000,00 son 280000; 280.000 también. Agrega pruebas. 
+  5. Codificación: acepta UTF-8 con o sin BOM y Windows-1252.                   
+  6. Agrega --salida, con resultados/ por defecto. Los tests nunca escriben en  
+     resultados/ ni en la caché real.                                           
+  7. Guarda cada medición en evaluacion/historial/ con fecha, modelo y versión  
+  del                                                                           
+     prompt. Registra los fallos en FALLOS.md.                                  
+  8. Reporta llamadas, tokens y costo estimado de la ejecución completa.        
+  9. Ante un error 429, espera y reintenta hasta 3 veces. Pon un tiempo máximo  
+  por                                                                           
+     llamada y guarda la caché después de cada respuesta.                       
+  10. Renombra resultados/busquedas.csv a resumen_busquedas.csv.                
+  11. Si la revisión de una oferta falla, sus búsquedas llevan aviso de         
+  resultado                                                                     
+      incompleto, aunque tengan otras opciones.                                 
+  12. En B007, la explicación dice que hay un medicamento y que no se ofrece.   
+  13. Los nombres de los modelos se leen de .env y figuran en .env.example.     
+  14. Criterio nuevo: yo leo los motivos de las 10 búsquedas y ninguno afirma   
+  algo                                                                          
+      que no esté en la oferta.                                                 
+                                                                                
+  Agrupa el plan en 3 revisiones mías: pasos 1-2, 3-5 y 6-8.                    
+
+● Aplico los cambios sobre una copia de referencia para poder mostrarte el diff.
+  También recalculo dos cifras que cambian con los puntos 1 y 12.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Bash(SP="C:/Users/aavel/AppData/Local/Temp/claude/s/105828115670/scratchpad"
+      cat > "$SP/ed.py" <<'E'…)
+  ⎿  warning: in the working copy of 'C:/Users/aavel/AppData/Local/Temp/cla
+     ude/s/105828115670/scratchpad/spec01-antes.md', LF will be replaced by
+      CRLF the next time Git touches it
+     … +220 lines (ctrl+o to expand)
+  ⎿  Updated specs\01-emparejar-ofertas-y-busquedas.md +83 -21
+      25  - Comparar con IA cada búsqueda con las ofertas que pasan las r
+          eglas.
+      26  - Ordenar y etiquetar las coincidencias, y dar a cada búsqueda
+          un resultado.
+      27  - Escribir coincidencias, resumen de búsquedas y avisos en `res
+          ultados/`.
+      28 -- Medir precisión y recall con `evaluacion/casos.csv`.         
+      28 +- Medir precisión y recall con `evaluacion/casos.csv`, y una se
+         +gunda precisión con los juicios que Jorge haga después.        
+      29 +- Informar llamadas, tokens y costo estimado de cada ejecución.
+      30 +- Guardar el historial de mediciones y registrar los fallos en 
+         +`FALLOS.md`.                                                   
+      31 
+      32  **No entra (otros specs):**
+      33 
+     ...
+      58 
+      59  ### Lo que queda en `resultados/`
+      60 
+      61 +La carpeta se cambia con `--salida`. Si no se indica, es `resul
+         +tados/`.                                                       
+      62 +                                                               
+      63  Los archivos usan `;` y UTF-8 con BOM, como los de Marta, para
+          que abran bien en Excel.
+      64 
+      65  **`coincidencias.csv`**: una fila por pareja con veredicto `sir
+          ve` o `puede_servir`, agrupada por oferta. Están todas, no solo
+           3 por búsqueda.
+     ...
+      76  | `orden_en_oferta` | Posición de la persona en la vista por of
+          erta |
+      77  | `orden_en_busqueda` | Posición en la vista por búsqueda; vací
+          o si está oculta por ser de otra ciudad |
+      78 
+      75 -**`busquedas.csv`**: una fila por búsqueda leída, con `busqueda
+         -_id`, `resultado`, `explicacion` y `total_opciones`.           
+      79 +**`resumen_busquedas.csv`**: una fila por búsqueda leída, con `
+         +busqueda_id`, `resultado`, `explicacion`, `total_opciones` e `i
+         +ncompleto` (`sí` o `no`).                                      
+      80 
+      81  | `resultado` | Cuándo |
+      82  |---|---|
+     ...
+       89 
+       90  **`avisos.csv`**: `archivo`, `fila`, `id`, `tipo`, `detalle`.
+           Aquí quedan las filas dañadas, las ofertas que no se ofrecen y
+            lo que no se pudo evaluar.
+       91 
+       88 -**`evaluacion.md`**: precisión, recall y detalle de cada caso.
+       92 +**`consumo.csv`**: llamadas, tokens de entrada, tokens de sali
+          +da y costo estimado en dólares. Tiene dos filas: lo gastado en
+          + esta ejecución, y lo que costaría repetirla completa sin resp
+          +uestas guardadas.                                             
+       93 
+       94 +**`evaluacion.md`**: las dos precisiones, el recall, el detall
+          +e de cada caso y los motivos de las 10 búsquedas junto al text
+          +o de su oferta.                                               
+       95 +                                                              
+       96 +### Lo que queda en `evaluacion/`                             
+       97 +                                                              
+       98 +- **`juicios_posteriores.csv`**: `busqueda_id`, `oferta_id`, `
+          +mensaje`, `oferta`, `veredicto`, `motivo`. `medir.py` agrega l
+          +as parejas sin juzgar con `veredicto` vacío. Nunca cambia ni b
+          +orra filas existentes. No muestra lo que dijo la IA, para no i
+          +nfluir en Jorge.                                              
+       99 +- **`historial/`**: una copia de cada `evaluacion.md`, con fec
+          +ha, hora, modelo y versión del prompt en el nombre. Nunca se s
+          +obrescribe.                                                   
+      100 +                                                              
+      101 +`FALLOS.md`, en la raíz, registra cada fallo real: fecha, qué 
+          +pasaba, cómo se notó y qué se cambió. Se crea con el primer fa
+          +llo.                                                          
+     … +169 lines (ctrl+o to expand)
+
+● Apliqué los 14 cambios en specs/01-emparejar-ofertas-y-busquedas.md. Sigue en
+  Borrador, no escribí código y no toqué casos.csv.
+
+  Lo que cambió
+
+  ┌──────┬───────────────────────────────────────────────────────────────────┐
+  │  #   │                            Cómo quedó                             │
+  ├──────┼───────────────────────────────────────────────────────────────────┤
+  │      │ medir.py agrega las parejas sin juzgar a                          │
+  │ 1    │ evaluacion/juicios_posteriores.csv con el veredicto vacío y nunca │
+  │      │  cambia tus filas. La precisión ampliada se reporta aparte.       │
+  │      │ También informa cuántos no descartó el código y cuántos la IA.    │
+  ├──────┼───────────────────────────────────────────────────────────────────┤
+  │ 2    │ El prompt ignora estado, ciudad y precio aunque aparezcan en los  │
+  │      │ textos. O022 para B013 se prueba con el modelo real en el paso 5. │
+  ├──────┼───────────────────────────────────────────────────────────────────┤
+  │ 3    │ Acepta D/M/AAAA y AAAA-MM-DD. Una fecha futura deja aviso y la    │
+  │      │ fila se usa.                                                      │
+  ├──────┼───────────────────────────────────────────────────────────────────┤
+  │ 4    │ Tras el último punto o coma, tres cifras son miles y una o dos    │
+  │      │ son decimales.                                                    │
+  ├──────┼───────────────────────────────────────────────────────────────────┤
+  │ 5    │ Lee UTF-8 con o sin BOM; si no es válido, Windows-1252.           │
+  ├──────┼───────────────────────────────────────────────────────────────────┤
+  │ 6    │ Se agrega --salida. Los tests escriben en una carpeta temporal.   │
+  ├──────┼───────────────────────────────────────────────────────────────────┤
+  │ 7    │ Cada medición queda en evaluacion/historial/ y no se sobrescribe. │
+  │      │  FALLOS.md se crea con el primer fallo real.                      │
+  ├──────┼───────────────────────────────────────────────────────────────────┤
+  │ 8    │ Nuevo resultados/consumo.csv: lo gastado en esta ejecución y lo   │
+  │      │ que costaría repetirla sin caché.                                 │
+  ├──────┼───────────────────────────────────────────────────────────────────┤
+  │      │ Esperas de 2, 8 y 30 segundos ante un 429 y máximo de 60 segundos │
+  │ 9    │  por llamada. La caché se guarda tras cada respuesta. Si falta    │
+  │      │ saldo, avisa y no reintenta.                                      │
+  ├──────┼───────────────────────────────────────────────────────────────────┤
+  │ 10   │ busquedas.csv pasa a ser resumen_busquedas.csv.                   │
+  ├──────┼───────────────────────────────────────────────────────────────────┤
+  │ 11   │ Nueva columna incompleto en ese archivo.                          │
+  ├──────┼───────────────────────────────────────────────────────────────────┤
+  │ 12   │ B007 explica que hay un medicamento que coincide, pero no se      │
+  │      │ ofrece.                                                           │
+  ├──────┼───────────────────────────────────────────────────────────────────┤
+  │ 13   │ MODELO_JUEZ y MODELO_REDACTOR van en .env y .env.example.         │
+  ├──────┼───────────────────────────────────────────────────────────────────┤
+  │ 14   │ Es un criterio nuevo. evaluacion.md pone cada motivo junto al     │
+  │      │ texto de su oferta para que puedas compararlos.                   │
+  ├──────┼───────────────────────────────────────────────────────────────────┤
+  │ Plan │ Tres revisiones tuyas: A (pasos 1-2), B (3-5) y C (6-8).          │
+  └──────┴───────────────────────────────────────────────────────────────────┘
+
+  Lo que agregué para que funcionen
+
+  Está marcado en el spec como propuesta mía:
+
+  - Las ofertas bloqueadas también se comparan, solo para explicar (puntos 11 
+    y 12). Nunca se proponen. Así B007 puede mencionar el medicamento, y un
+    fallo de revisión solo marca las búsquedas a las que esa oferta les
+    serviría.
+  - --solo B001 no escribe archivos. Si lo hiciera, reemplazaría los resultados
+    completos con los de una sola búsqueda.
+  - Los precios del modelo van en .env. Si cambias de modelo sin actualizarlos,
+    el costo estimado saldrá mal.
+
+  Dos avisos
+
+  - La precisión principal dice poco sobre la IA. De tus 10 casos no, 5 los
+    descarta el código por precio. Solo O003 (B003), O009 (B007) y O004, O013 y
+    O035 (B011) la ponen a prueba. Por eso importa tu punto 1.
+  - Las tres revisiones chocan con CLAUDE.md. La regla 2 pide trabajar "en una
+    sola pieza a la vez (un paso del spec)", y /spec-impl se detiene en cada
+    paso. El spec ya dice que me detengo en A, B y C; ajusta esa regla si
+    quieres que coincidan.
+
+  Si estás de acuerdo, cambia el estado a Aprobado. specs/ aún no está en Git,
+  así que git diff no mostrará estos cambios. Si haces un commit del spec antes
+  de aprobarlo, los próximos ajustes sí quedarán en el historial.
+
+✻ Churned for 1m 28s · done 12:10
+
+※ recap: Estamos planificando la aplicación que empareja ofertas y búsquedas para Marta; la spec de emparejamiento ya tiene tus 14 cambios y sigue en Borrador. Te toca leer specs/01-emparejar-ofertas-y-busquedas.md, sobre todo las propuestas mías sin consultar, y cambiarla a Aprobado. (turn off recaps in /config)
+
+> valida la spec hice todo un cambio                                            
+
+● Leo el archivo como está ahora y lo comparo con mi última versión.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● El archivo sí cambió. Reconstruyo mi versión para ver exactamente qué tocaste
+  y compruebo con los datos dos dudas que me surgieron al leerlo.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Tus cambios son correctos y no contradicen el resto del spec. Yo no lo
+  aprobaría todavía: al revisarlo completo encontré cinco huecos que venían de
+  mi versión. No modifiqué el archivo.
+
+  Lo que cambiaste
+
+  - Nombre del historial sin :: correcto, Windows no lo permite.
+  - Mensaje si falta .env: correcto, y encaja con la caché, porque la clave
+    incluye el modelo.
+  - Cita sin distinguir mayúsculas, tildes ni espacios: correcto, evita rechazos
+    injustos.
+  - python -m evaluacion.medir: corrige un error mío. Como yo lo había escrito,
+    no encontraría los módulos de core/.
+  - Prueba en carpeta limpia y sin clave: buen criterio, comprueba lo que hará
+    quien evalúe.
+
+  Lo que falta corregir
+
+  1. Una oferta sin revisar puede salir de primera (decides tú). El orden actual
+     no separa las listas de las que están por confirmar. En B004 (portátil
+     para estudiar), si la IA aprueba los tres, Marta vería primero O061:
+     $80.000 y "Por revisar". Después irían O013 y O012, que sí están listas.
+     - a) Las locales listas van primero (recomendada). Sigue tu decisión 2:
+       revisar antes de ofrecer.
+     - b) Dejarlo igual. Gana la más barata, con su aviso.
+  2. Montos en el mensaje (decides tú). "Entre 200 mil y 300 mil" con tope de
+     $300.000 saldría como contradictorio, porque un monto es distinto. Propongo
+     que haya contradicción solo si ningún monto coincide con el tope.
+  3. Una cita vacía pasaría la validación. Un texto vacío "está" en cualquier
+     texto. Si la IA marca un problema, la cita debe ser obligatoria.
+  4. El historial puede quedar mal etiquetado. Si cambias .env entre ejecutar y
+     medir, se anotaría un modelo que no produjo esos resultados. consumo.csv
+     debe guardar modelo, versión del prompt y fecha, y medir.py leerlos de ahí.
+  5. Las instrucciones dentro de los mensajes no están cubiertas. Solo se
+     revisan las ofertas. Falta decir que ambos prompts tratan los textos como
+     datos, y probarlo con una búsqueda inventada.
+
+  Antes de /spec-impl
+
+  - specs/ sigue sin commit, y el comando se detiene si hay cambios pendientes.
+  - La regla 2 de CLAUDE.md todavía pide un paso a la vez, y el spec dice tres
+    revisiones.
+
+  ¿Aplico los puntos 3, 4 y 5, más 1a y la propuesta del 2? Después de eso, por
+  mi parte queda listo para que lo apruebes.
+
+✻ Cogitated for 44s · done 12:16
+
+※ recap: Estamos construyendo el emparejador de Marta y validando el spec 01. Sigue que decidas si las ofertas listas van antes que las sin revisar, cuándo un monto contradice el presupuesto, y si aplico tres correcciones a specs/01-emparejar-ofertas-y-busquedas.md. (turn off recaps in /config)
+> Aplica los puntos 3, 4 y 5, más 1a y la propuesta del 2 y Cambia la regla 2   
+  de CLAUDE.md para que no choque con la spec: "Trabaja en una sola pieza a la  
+  vez y en orden. Detente en las revisiones que marque la spec aprobada; si no  
+  marca ninguna, después de cada pieza."                                        
+
+● Bash(SP="C:/Users/aavel/AppData/Local/Temp/claude/s/105828115670/scratchpad"
+      cp specs/01-emparejar-ofertas-y-busquedas.md "$SP/spec01-jorge.md"…)
+  ⎿  --- C:/Users/aavel/AppData/Local/Temp/claude/s/105828115670/scratchpad
+     /spec01-jorge.md        2026-12-23 12:24:03.798757100 -0500
+     +++ specs/01-emparejar-ofertas-y-busquedas.md   2026-12-23
+     12:24:03.99931
+     … +91 lines (ctrl+o to expand)
+  ⎿  Updated specs\01-emparejar-ofertas-y-busquedas.md +16 -10
+      44      no_funciona: bool
+      45      es_medicamento: bool
+      46      trae_instrucciones: bool
+      47 -    cita: str            # frase textual de la oferta; vacía si
+         - todo es False                                                 
+      47 +    cita: str            # frase textual de la oferta; obligato
+         +ria si algo es True, vacía si todo es False                    
+      48 
+      49  class Juicio(BaseModel):
+      50      oferta_id: str
+     ...
+       89 
+       90  **`avisos.csv`**: `archivo`, `fila`, `id`, `tipo`, `detalle`.
+           Aquí quedan las filas dañadas, las ofertas que no se ofrecen y
+            lo que no se pudo evaluar.
+       91 
+       92 -**`consumo.csv`**: llamadas, tokens de entrada, tokens de sali
+          -da y costo estimado en dólares. Tiene dos filas: lo gastado en
+          - esta ejecución, y lo que costaría repetirla completa sin resp
+          -uestas guardadas.                                             
+       92 +**`consumo.csv`**: fecha, modelo, versión de cada prompt, llam
+          +adas, tokens de entrada, tokens de salida y costo estimado en 
+          +dólares. Tiene dos filas: lo gastado en esta ejecución, y lo q
+          +ue costaría repetirla completa sin respuestas guardadas.      
+       93 
+       94  **`evaluacion.md`**: las dos precisiones, el recall, el detall
+           e de cada caso y los motivos de las 10 búsquedas junto al text
+           o de su oferta.
+       95 
+       96  ### Lo que queda en `evaluacion/`
+       97 
+       98  - **`juicios_posteriores.csv`**: `busqueda_id`, `oferta_id`, `
+           mensaje`, `oferta`, `veredicto`, `motivo`. `medir.py` agrega l
+           as parejas sin juzgar con `veredicto` vacío. Nunca cambia ni b
+           orra filas existentes. No muestra lo que dijo la IA, para no i
+           nfluir en Jorge.
+       99 -- **`historial/`**: una copia de cada `evaluacion.md`, con fec
+          -ha, hora, modelo y versión del prompt en el nombre, sin `:` po
+          -rque Windows no lo permite. Ej.: `2026-12-23_153045_gpt-6-luna
+          -_v1.md`. Nunca se sobrescribe.                                
+       99 +- **`historial/`**: una copia de cada `evaluacion.md`, con fec
+          +ha, hora, modelo y versión del prompt en el nombre, sin `:` po
+          +rque Windows no lo permite. Ej.: `2026-12-23_153045_gpt-6-luna
+          +_v1.md`. El modelo y la versión se leen de `consumo.csv`, no d
+          +e `.env`, para anotar los que produjeron esos resultados. Nunc
+          +a se sobrescribe.                                             
+      100 
+      101  `FALLOS.md`, en la raíz, registra cada fallo real: fecha, qué
+           pasaba, cómo se notó y qué se cambió. Se crea con el primer fa
+           llo.
+      102 
+     ...
+      135  - **Presupuesto:** una oferta con precio conocido mayor que el
+            tope nunca se compara ni se propone.
+      136  - **Sin precio o menor de $5.000:** se compara, pero queda por
+            confirmar. El precio de $150 no se usa como válido.
+      137  - **Estado "Por revisar" o vacío:** se compara, pero queda por
+            confirmar.
+      138 -- **Presupuesto contradictorio:** el mensaje trae un monto en 
+          -pesos (`200 mil`, `$200.000`, `1 millón`) distinto del tope. N
+          -o se proponen ofertas y se pide el dato.                      
+      138 +- **Presupuesto contradictorio:** el mensaje trae un monto en 
+          +pesos (`200 mil`, `$200.000`, `1 millón`) y ninguno de los mon
+          +tos coincide con el tope. No se proponen ofertas y se pide el 
+          +dato.                                                         
+      139  - **Posible duplicado:** dos ofertas con el mismo teléfono, la
+            misma categoría y precios que difieren hasta 10 %. Ambas se s
+           iguen ofreciendo con aviso.
+      140 
+      141  ### Con IA (`gpt-6-luna`)
+     ...
+      145  - Si trae instrucciones, no se obedecen: queda el aviso y la o
+           ferta se sigue ofreciendo.
+      146  - Una llamada por búsqueda y lote de hasta 20 ofertas. La IA j
+           uzga solo si el producto sirve para lo pedido.
+      147  - El prompt de comparación ordena ignorar estado, ciudad y pre
+           cio aunque aparezcan en los textos, porque eso lo revisa el có
+           digo. Ejemplo: O022 para B013 da `sirve`, y el código agrega "
+           confirmar estado".
+      148 +- Los dos prompts presentan los textos de los CSV como datos, 
+          +separados de las indicaciones. Una instrucción dentro de una o
+          +ferta o de un mensaje no se obedece.                          
+      149  - Se envían solo ID, título, descripción, categoría y subcateg
+           oría de la oferta, y mensaje, categoría y notas de la búsqueda
+           .
+      150  - Antes de enviar, se tapan teléfonos, direcciones y el nombre
+            del vendedor si aparecen dentro del texto.
+      150 -- Una respuesta se rechaza si no cumple el esquema, si falta o
+          - sobra una oferta, si `puede_servir` no dice qué confirmar o s
+          -i la cita no está en el texto. La cita se compara sin distingu
+          -ir mayúsculas, tildes ni espacios repetidos.                  
+      151 +- Una respuesta se rechaza si no cumple el esquema, si falta o
+          + sobra una oferta, si `puede_servir` no dice qué confirmar, si
+          + se marca un problema sin cita o si la cita no está en el text
+          +o. La cita se compara sin distinguir mayúsculas, tildes ni esp
+          +acios repetidos.                                              
+     … +61 lines (ctrl+o to expand)
+  ⎿  Updated CLAUDE.md +1 -1
+       9  Yo decido y tú propones. No apruebo nada que no entienda o no p
+          ueda comprobar. Patron que usaremos Spec-Driven
+      10 
+      11  1. No escribas código sin un plan que yo haya aprobado: un spec
+           en `specs/` cuyo estado cambié yo a `Aprobado`.
+      12 -2. Trabaja en una sola pieza a la vez (un paso del spec). No ad
+         -elantes la siguiente.                                          
+      12 +2. Trabaja en una sola pieza a la vez y en orden. Detente en la
+         +s revisiones que marque la spec aprobada; si no marca ninguna, 
+         +después de cada pieza.                                         
+      13  3. Si aparece una decisión que cambia lo que Marta ve o recibe,
+           detente y pregúntame. Sigue la skill `/spec`: bloques de 3 a 5
+           preguntas concretas, con 2 a 4 opciones y tu recomendación mar
+          cada con su porqué. Decido yo.
+      14  4. Los detalles internos (nombres, formato, funciones auxiliare
+          s) los decides tú. Menciónalos en una línea.
+      15  5. No agregues dependencias, archivos ni funciones que no estén
+           en el plan aprobado.
+
+● Apliqué los cinco puntos sobre tu versión del spec y cambié la regla 2 de
+  CLAUDE.md con tu texto exacto. El spec sigue en Borrador, y no escribí código
+  ni hice commits.
+
+  Lo que cambió en el spec
+
+  Punto: 1a. Orden
+  Antes: Las locales iban juntas, y la más barata podía salir primera sin
+    estar revisada
+  Ahora: Primero las locales listas, luego las locales por confirmar y al
+    final las de otra ciudad. Prueba nueva con B004: O013, O012, O061
+  ────────────────────────────────────────
+  Punto: 2. Presupuesto
+  Antes: Bastaba un monto distinto del tope para marcar contradicción
+  Ahora: Solo hay contradicción si ningún monto coincide. Con tope de
+    $300.000, "entre 200 mil y 300 mil" pasa y "tengo 200 mil" no
+  ────────────────────────────────────────
+  Punto: 3. Cita
+  Antes: Una cita vacía pasaba la validación
+  Ahora: Si la IA marca un problema sin cita, la respuesta se rechaza
+  ────────────────────────────────────────
+  Punto: 4. Historial
+  Antes: No decía de dónde salían el modelo y la versión del prompt
+  Ahora: consumo.csv guarda fecha, modelo y versión de cada prompt, y medir.py
+    los lee de ahí
+  ────────────────────────────────────────
+  Punto: 5. Instrucciones en los textos
+  Antes: Solo se cubrían las ofertas
+  Ahora: Los dos prompts tratan los textos como datos. En el paso 5 se prueba
+    con una búsqueda inventada, en un CSV temporal
+
+  Los puntos 1a y 2 quedaron en "Tomadas por Jorge", porque los decidiste tú.
+  Los cinco tienen su criterio de aceptación.
+
+  Un límite del punto 5
+
+  Marta no verá un aviso si una búsqueda trae instrucciones; solo lo verá en las
+  ofertas. La instrucción no se obedece en ningún caso, y ninguna de tus 40
+  búsquedas trae una. Por eso no agregué otra revisión con IA.
+
+  Siguiente paso
+
+  Por mi parte, el spec está listo para que lo apruebes:
+
+  1. Lee la sección "Propuestas por la IA, sin consultar" y cambia lo que no te
+     convenza.
+  2. Cambia el estado a Aprobado.
+  3. Haz el commit de specs/ y CLAUDE.md, porque /spec-impl se detiene si hay
+     cambios pendientes.
+  4. Ejecuta /spec-impl 01-emparejar-ofertas-y-busquedas. Me detendré en la
+     revisión A, después de los pasos 1 y 2.
+
+✻ Cogitated for 25s · done 12:24
+
+※ recap: Estamos construyendo el emparejador de ofertas y búsquedas de Marta; el plan del emparejamiento está corregido y en borrador. Falta que leas las propuestas de la IA sin consultar en specs/01-emparejar-ofertas-y-busquedas.md y lo marques Aprobado.
