@@ -9,7 +9,7 @@ El enunciado completo está en `Prueba_tecnica.pdf`. Si algo de este archivo lo 
 Yo decido y tú propones. No apruebo nada que no entienda o no pueda comprobar. Patron que usaremos Spec-Driven
 
 1. No escribas código sin un plan que yo haya aprobado: un spec en `specs/` cuyo estado cambié yo a `Aprobado`.
-2. Trabaja en una sola pieza a la vez (un paso del spec). No adelantes la siguiente.
+2. Trabaja en una sola pieza a la vez y en orden. Detente en las revisiones que marque la spec aprobada; si no marca ninguna, después de cada pieza.
 3. Si aparece una decisión que cambia lo que Marta ve o recibe, detente y pregúntame. Sigue la skill `/spec`: bloques de 3 a 5 preguntas concretas, con 2 a 4 opciones y tu recomendación marcada con su porqué. Decido yo.
 4. Los detalles internos (nombres, formato, funciones auxiliares) los decides tú. Menciónalos en una línea.
 5. No agregues dependencias, archivos ni funciones que no estén en el plan aprobado.
