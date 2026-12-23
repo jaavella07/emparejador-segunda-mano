@@ -5,11 +5,12 @@ from datetime import date
 import pytest
 
 import cli
+from core.borradores import redactar
 from core.emparejar import Comparacion, Revisiones, etiquetar
 from core.lectura import leer_busquedas, leer_ofertas
 from core.reglas import candidatas
 from ia.cliente import RespuestaCruda
-from ia.esquemas import Juicio, RevisionOferta
+from ia.esquemas import Comprobacion, Juicio, PartesMensaje, PartesPublicacion, RevisionOferta
 
 HOY = date(2026, 12, 23)
 OFERTAS = leer_ofertas("datos/ofertas.csv", HOY)[0]
@@ -117,13 +118,21 @@ def simular(monkeypatch):
         datos = json.loads(datos)
         if esquema is RevisionOferta:
             respuesta = revision().model_dump()
+        elif esquema is PartesMensaje:
+            respuesta = dict(buscaba="una mesa", producto="una mesa", pronombre="la")
+        elif esquema is PartesPublicacion:
+            respuesta = dict(gancho="¡Llegó!", descripcion="Una mesa.", pronombre="la")
+        elif esquema is Comprobacion:
+            respuesta = {"sin_respaldo": []}
         else:
             respuesta = {"juicios": [dict(oferta_id=o["oferta_id"], veredicto="sirve",
                                           motivo="=Motivo", por_confirmar="") for o in datos["ofertas"]]}
         return RespuestaCruda(json.dumps(respuesta), 10, 1)
 
     monkeypatch.setattr("ia.cliente._enviar_a_openai", lambda clave: enviar)
-    cli.RUTA_ENV.write_text("OPENAI_API_KEY=x\nMODELO_JUEZ=simulado\n", "utf-8")
+    # Al aprobar todo salen cientos de mensajes que aquí no se miran: bastan unos pocos textos.
+    monkeypatch.setattr(cli, "redactar", lambda encargos, *resto: redactar(encargos[:5], *resto))
+    cli.RUTA_ENV.write_text("OPENAI_API_KEY=x\nMODELO_JUEZ=simulado\nMODELO_REDACTOR=redactor\n", "utf-8")
 
 
 def leer(ruta):
@@ -144,8 +153,10 @@ def test_ninguna_coincidencia_supera_el_tope(simular):
     assert len(leer(cli.RUTA_SALIDA / "resumen_busquedas.csv")) == 40
 
 
-def test_salida_en_otra_carpeta_y_solo_no_escribe(simular, tmp_path):
+def test_salida_en_otra_carpeta_y_solo_no_escribe(simular, tmp_path, capsys):
     assert ejecutar("--solo", "B001") == 0
+    pantalla = capsys.readouterr().out
+    assert "[mensaje-O001-B001]" in pantalla and "[publicacion-" not in pantalla
     assert not cli.RUTA_SALIDA.exists()
     assert ejecutar("--salida", str(tmp_path / "otra")) == 0
     assert (tmp_path / "otra" / "consumo.csv").exists() and not cli.RUTA_SALIDA.exists()
@@ -154,10 +165,11 @@ def test_salida_en_otra_carpeta_y_solo_no_escribe(simular, tmp_path):
 def test_sin_clave_se_repite_igual_con_lo_guardado(simular):
     ejecutar()
     primera = (cli.RUTA_SALIDA / "coincidencias.csv").read_bytes()
-    cli.RUTA_ENV.write_text("OPENAI_API_KEY=\nMODELO_JUEZ=simulado\n", "utf-8")
+    cli.RUTA_ENV.write_text("OPENAI_API_KEY=\nMODELO_JUEZ=simulado\nMODELO_REDACTOR=redactor\n", "utf-8")
     ejecutar()
     assert (cli.RUTA_SALIDA / "coincidencias.csv").read_bytes() == primera
     consumo = leer(cli.RUTA_SALIDA / "consumo.csv")
+    assert [f["modelo"] for f in consumo] == ["simulado", "simulado", "redactor", "redactor"]
     assert consumo[0]["llamadas"] == "0" and int(consumo[1]["llamadas"]) > 100
 
 

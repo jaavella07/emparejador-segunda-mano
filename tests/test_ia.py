@@ -63,14 +63,39 @@ def test_guarda_y_no_repite_la_llamada(crear):
     preguntar(crear(SANA))
     segunda = crear()
     preguntar(segunda)
-    assert (segunda.gastado, segunda.completo) == (Uso(), Uso(1, 100, 10))
+    assert (segunda.gastado["modelo"], segunda.completo["modelo"]) == (Uso(), Uso(1, 100, 10))
 
 
 def test_si_cambian_los_datos_se_pregunta_de_nuevo(crear):
     ia = crear(SANA, SANA)
     preguntar(ia)
     preguntar(ia, {"a": 2})
-    assert ia.gastado.llamadas == 2
+    assert ia.gastado["modelo"].llamadas == 2
+
+
+def test_dos_modelos_comparten_cache_y_cuentan_aparte(crear):
+    def con_redactor(ia):
+        return ia.preguntar("prompt", {"a": 1}, RevisionOferta, lambda r: None, modelo="redactor")
+
+    ia = crear(SANA, SANA)
+    preguntar(ia)
+    con_redactor(ia)
+    assert ia.enviar.modelos == ["modelo", "redactor"]
+    assert ia.gastado == {"modelo": Uso(1, 100, 10), "redactor": Uso(1, 100, 10)}
+    segunda = crear()
+    preguntar(segunda)
+    con_redactor(segunda)
+    assert segunda.completo == ia.completo and not any(u.llamadas for u in segunda.gastado.values())
+
+
+def test_un_modelo_rechazado_no_detiene_al_otro(crear):
+    respuesta = httpx2.Response(404, request=PEDIDO)
+    ia = crear(openai.NotFoundError("404", response=respuesta, body=None), SANA)
+    for datos in ({"a": 1}, {"a": 2}):
+        with pytest.raises(ErrorIA, match="malo"):
+            ia.preguntar("prompt", datos, RevisionOferta, lambda r: None, modelo="malo")
+    preguntar(ia)
+    assert ia.enviar.modelos == ["malo", "modelo"]
 
 
 def test_lo_recibido_antes_de_interrumpir_queda_guardado(crear):
@@ -170,7 +195,7 @@ def test_lotes_de_20(crear):
     ia = crear()
     ia.enviar = enviar
     assert len(comparar([busqueda()], ofertas, ia)["B1"].juicios) == 45
-    assert ia.gastado.llamadas == len(lotes)
+    assert ia.gastado["modelo"].llamadas == len(lotes)
 
 
 def ejecutar_cli(*extra):
@@ -182,8 +207,14 @@ def test_sin_env_lo_explica(capsys):
     assert capsys.readouterr().err.strip() == "Copia .env.example a .env"
 
 
-def test_sin_clave_ni_cache_termina_con_avisos(capsys):
+def test_sin_modelo_redactor_dice_que_linea_agregar(capsys):
     cli.RUTA_ENV.write_text("OPENAI_API_KEY=\nMODELO_JUEZ=otro-modelo\n", "utf-8")
+    assert ejecutar_cli() == 1
+    assert "MODELO_REDACTOR=" in capsys.readouterr().err and not cli.RUTA_SALIDA.exists()
+
+
+def test_sin_clave_ni_cache_termina_con_avisos(capsys):
+    cli.RUTA_ENV.write_text("OPENAI_API_KEY=\nMODELO_JUEZ=otro-modelo\nMODELO_REDACTOR=redactor\n", "utf-8")
     assert ejecutar_cli("--solo", "B001") == 0
     salida = capsys.readouterr().out
     assert "otro-modelo" in salida and "sin_evaluar" in salida and "no se puede estimar" in salida

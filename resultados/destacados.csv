@@ -1,0 +1,4 @@
+﻿semana_inicio;semana_fin;puesto;oferta_id;oferta_titulo;oferta_ciudad;precio_cop;interesados_su_ciudad;interesados_otra_ciudad;justificacion;avisos
+2026-12-07;2026-12-13;1;O011;Escritorio para computador;Bogotá;300000;3;0;3 personas en Bogotá buscan algo así, está en buen estado y cuesta $300.000.;
+2026-12-07;2026-12-13;2;O012;Portátil Lenovo ThinkPad;Bogotá;980000;2;0;2 personas en Bogotá buscan algo así, está en buen estado y cuesta $980.000.;
+2026-12-07;2026-12-13;3;O100;Silla de escritorio con apoyo para la espalda;Bogotá;380000;1;0;1 persona en Bogotá busca algo así, está en excelente estado y cuesta $380.000.;Posible duplicado de O005

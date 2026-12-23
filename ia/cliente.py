@@ -6,6 +6,7 @@ import os
 import re
 import threading
 import time
+from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -21,6 +22,9 @@ TIEMPO_MAXIMO_S = 60
 ESPERAS_429_S = (2, 8, 30)
 ESPERA_MAXIMA_S = 120
 TAPADO = "[dato oculto]"
+
+# Por modelo: dólares por millón de tokens de entrada y de salida, o None si no se sabe.
+Precios = dict[str, tuple[float, float] | None]
 
 _CELULAR_O_FIJO = re.compile(r"(?<!\d)(?:\+?57[\s.-]?)?\(?(?:3\d{2}|60\d)\)?[\s.-]?\d{3}[\s.-]?\d{2}[\s.-]?\d{2}(?!\d)")
 _DIRECCION = re.compile(
@@ -92,27 +96,38 @@ class ClienteIA:
     def __init__(self, modelo: str, clave: str, ruta_cache: Path,
                  enviar: Callable[..., RespuestaCruda] | None = None,
                  dormir: Callable[[float], None] = time.sleep):
-        self.modelo = modelo
+        self.modelo = modelo  # el que se usa si la consulta no indica otro
         self.ruta_cache = ruta_cache
         self.enviar = enviar or (_enviar_a_openai(clave) if clave else None)
         self.dormir = dormir
-        self.gastado = Uso()   # lo que se pagó en esta ejecución
-        self.completo = Uso()  # lo que costaría repetirla sin respuestas guardadas
+        # Consumo por modelo: lo pagado en esta ejecución y lo que costaría repetirla sin caché.
+        self.gastado: dict[str, Uso] = defaultdict(Uso)
+        self.completo: dict[str, Uso] = defaultdict(Uso)
         self._detenido = "" if self.enviar else "No hay clave de OpenAI y esta respuesta no está guardada."
+        self._modelos_detenidos: dict[str, str] = {}
         self._candado = threading.Lock()
+        self._por_consulta: dict[str, threading.Lock] = defaultdict(threading.Lock)
         self._cache = self._leer_cache()
 
     def preguntar(self, prompt: str, datos: dict, esquema: type[BaseModel],
-                  validar: Callable[[BaseModel], None]) -> BaseModel:
+                  validar: Callable[[BaseModel], None], modelo: str | None = None) -> BaseModel:
         """Devuelve una respuesta ya validada, guardada o nueva. Lanza ErrorIA si no la consigue."""
+        modelo = modelo or self.modelo
         texto = json.dumps(datos, ensure_ascii=False, indent=1)
-        clave = hashlib.sha256(json.dumps([self.modelo, prompt, texto]).encode()).hexdigest()
+        clave = hashlib.sha256(json.dumps([modelo, prompt, texto]).encode()).hexdigest()
+        with self._candado:
+            candado = self._por_consulta[clave]
+        with candado:  # dos consultas iguales a la vez: la segunda espera y usa la respuesta guardada
+            return self._resolver(clave, modelo, prompt, texto, esquema, validar)
+
+    def _resolver(self, clave: str, modelo: str, prompt: str, texto: str, esquema: type[BaseModel],
+                  validar: Callable[[BaseModel], None]) -> BaseModel:
         if guardada := self._cache.get(clave):
             try:
                 respuesta = esquema.model_validate(guardada["respuesta"])
                 validar(respuesta)
                 with self._candado:
-                    self.completo.sumar(guardada["tokens_entrada"], guardada["tokens_salida"])
+                    self.completo[modelo].sumar(guardada["tokens_entrada"], guardada["tokens_salida"])
                 return respuesta
             except (ValidationError, RespuestaInvalida, KeyError, TypeError):
                 pass  # una respuesta guardada que ya no sirve se vuelve a pedir
@@ -121,18 +136,21 @@ class ClienteIA:
         problema = ""
         for _ in range(2):
             try:
-                cruda = self._enviar_con_espera(prompt, texto, esquema, esperas)
+                cruda = self._enviar_con_espera(modelo, prompt, texto, esquema, esperas)
             except (openai.APIConnectionError, openai.InternalServerError):
                 problema = "No hubo respuesta de OpenAI."
                 continue
             except openai.APIStatusError as error:
-                if error.status_code in (401, 403, 404):
-                    self._detenido = ("OpenAI no aceptó la clave o el modelo. "
-                                      "Revisa OPENAI_API_KEY y MODELO_JUEZ en .env.")
+                if error.status_code == 401:
+                    self._detenido = "OpenAI no aceptó la clave. Revisa OPENAI_API_KEY en .env."
                     raise ErrorIA(self._detenido) from None
+                if error.status_code in (403, 404):  # el otro modelo puede seguir funcionando
+                    self._modelos_detenidos[modelo] = (
+                        f"OpenAI no permite usar el modelo {modelo}. Revisa su nombre en .env.")
+                    raise ErrorIA(self._modelos_detenidos[modelo]) from None
                 raise ErrorIA(f"OpenAI rechazó la consulta (código {error.status_code}).") from None
             with self._candado:
-                self.gastado.sumar(cruda.tokens_entrada, cruda.tokens_salida)
+                self.gastado[modelo].sumar(cruda.tokens_entrada, cruda.tokens_salida)
             try:
                 respuesta = esquema.model_validate_json(cruda.texto)
                 validar(respuesta)
@@ -142,16 +160,16 @@ class ClienteIA:
             except RespuestaInvalida as error:
                 problema = f"La respuesta de la IA se rechazó: {error}."
                 continue
-            self._guardar(clave, respuesta, cruda)
+            self._guardar(clave, modelo, respuesta, cruda)
             return respuesta
         raise ErrorIA(problema)
 
-    def _enviar_con_espera(self, prompt, texto, esquema, esperas) -> RespuestaCruda:
+    def _enviar_con_espera(self, modelo, prompt, texto, esquema, esperas) -> RespuestaCruda:
         while True:
-            if self._detenido:
-                raise ErrorIA(self._detenido)
+            if problema := self._detenido or self._modelos_detenidos.get(modelo):
+                raise ErrorIA(problema)
             try:
-                return self.enviar(self.modelo, prompt, texto, esquema)
+                return self.enviar(modelo, prompt, texto, esquema)
             except openai.RateLimitError as error:
                 if error.code == "insufficient_quota":
                     self._detenido = "La cuenta de OpenAI no tiene saldo."
@@ -177,11 +195,11 @@ class ClienteIA:
                                  "Restaura ese archivo o muévelo a otra carpeta.")
         return contenido
 
-    def _guardar(self, clave: str, respuesta: BaseModel, cruda: RespuestaCruda) -> None:
+    def _guardar(self, clave: str, modelo: str, respuesta: BaseModel, cruda: RespuestaCruda) -> None:
         with self._candado:
-            self.completo.sumar(cruda.tokens_entrada, cruda.tokens_salida)
+            self.completo[modelo].sumar(cruda.tokens_entrada, cruda.tokens_salida)
             self._cache[clave] = {
-                "modelo": self.modelo, "respuesta": respuesta.model_dump(),
+                "modelo": modelo, "respuesta": respuesta.model_dump(),
                 "tokens_entrada": cruda.tokens_entrada, "tokens_salida": cruda.tokens_salida,
             }
             # Se escribe aparte y se reemplaza, para que una interrupción no dañe el archivo.

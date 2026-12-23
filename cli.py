@@ -8,34 +8,58 @@ from pathlib import Path
 
 from dotenv import dotenv_values
 
+from core.borradores import (
+    Borrador, Encargo, avisos_sin_borrador, por_redactar, redactar,
+)
+from core.destacados import Destacado, Semana, elegir_destacados, semana_de, ultima_semana
 from core.emparejar import (
     Coincidencia, ResumenBusqueda, avisos_de_comparacion, avisos_de_revision, comparar,
     etiquetar, revisar_ofertas,
 )
-from core.lectura import Aviso, Busqueda, ErrorDeArchivo, leer_busquedas, leer_ofertas
+from core.lectura import (
+    Aviso, Busqueda, ErrorDeArchivo, leer_busquedas, leer_fecha, leer_ofertas, leer_texto,
+)
 from core.reglas import avisos_de_reglas, candidatas, pesos
 from core.resultados import escribir_resultados
-from ia.cliente import ClienteIA, Uso
+from ia.cliente import ClienteIA, Precios, Uso
 
 RAIZ = Path(__file__).parent
 RUTA_ENV = RAIZ / ".env"
 RUTA_CACHE = RAIZ / "cache" / "ia.json"
 RUTA_SALIDA = RAIZ / "resultados"
+RUTA_EJEMPLOS = RAIZ / "datos" / "publicaciones_de_marta.txt"
 
 
 def leer_configuracion() -> dict[str, str]:
     valores = {k: (v or "").strip() for k, v in dotenv_values(RUTA_ENV).items()}
     if not valores.get("MODELO_JUEZ"):
         raise ErrorDeArchivo("Copia .env.example a .env")
+    if not valores.get("MODELO_REDACTOR"):
+        raise ErrorDeArchivo("Falta el modelo que redacta los textos. "
+                             "Agrega esta línea a .env: MODELO_REDACTOR=gpt-6.1-terra")
     return valores
 
 
-def leer_precios(configuracion: dict[str, str]) -> tuple[float, float] | None:
-    try:
-        return (float(configuracion["PRECIO_JUEZ_ENTRADA_USD"]),
-                float(configuracion["PRECIO_JUEZ_SALIDA_USD"]))
-    except (KeyError, ValueError):
-        return None
+def leer_precios(configuracion: dict[str, str]) -> Precios:
+    """El juez va primero. Si los dos modelos son el mismo, queda una sola entrada."""
+    precios: Precios = {}
+    for papel in ("JUEZ", "REDACTOR"):
+        try:
+            precio = (float(configuracion[f"PRECIO_{papel}_ENTRADA_USD"]),
+                      float(configuracion[f"PRECIO_{papel}_SALIDA_USD"]))
+        except (KeyError, ValueError):
+            precio = None
+        precios.setdefault(configuracion[f"MODELO_{papel}"], precio)
+    return precios
+
+
+def leer_semana(texto: str) -> Semana:
+    if fecha := leer_fecha(texto.strip()):
+        try:
+            return semana_de(fecha)
+        except OverflowError:
+            pass
+    raise ErrorDeArchivo(f"No entiendo la fecha «{texto}» de --semana. Escríbela así: 2026-11-18.")
 
 
 def mostrar_avisos(avisos: list[Aviso]) -> None:
@@ -61,21 +85,51 @@ def mostrar_busqueda(b: Busqueda, coincidencias: list[Coincidencia], resumen: Re
             print(f"      Aviso: {nota}")
 
 
-def mostrar_consumo(ia: ClienteIA, precios: tuple[float, float] | None) -> None:
-    def linea(nombre: str, uso: Uso) -> str:
-        costo = uso.costo(precios)
+def mostrar_destacados(destacados: list[Destacado], semana: Semana | None) -> None:
+    if not semana:
+        print("\nDestacados: no hay, porque ninguna oferta tiene una fecha válida que ya haya llegado.")
+        return
+    print(f"\nDestacados de la semana del {semana[0]:%d/%m/%Y} al {semana[1]:%d/%m/%Y}")
+    if not destacados:
+        print("  No hay: ninguna oferta lista de esa semana tiene personas interesadas.")
+    for d in destacados:
+        print(f"  {d.puesto}. {d.oferta.oferta_id} {d.oferta.titulo} — {d.justificacion}")
+        for nota in d.avisos:
+            print(f"      Aviso: {nota}")
+
+
+def mostrar_encargos(encargos: list[Encargo]) -> None:
+    cantidad = Counter(e.tipo for e in encargos)
+    print(f"\nTextos por redactar: {cantidad['publicacion']} publicaciones, {cantidad['mensaje']} mensajes "
+          f"y {cantidad['sin_opciones']} de «todavía no hay nada»", flush=True)
+
+
+def mostrar_borradores(borradores: list[Borrador]) -> None:
+    print(f"\nBorradores: {len(borradores)}. Nada se ha publicado ni enviado.")
+    for b in borradores:
+        print(f"\n[{b.encargo.borrador_id}]\n{b.texto}")
+        for nota in b.encargo.avisos:
+            print(f"  Aviso: {nota}")
+
+
+def mostrar_consumo(ia: ClienteIA, precios: Precios) -> None:
+    def linea(nombre: str, uso: Uso, modelo: str) -> str:
+        costo = uso.costo(precios[modelo])
         dolares = ("no se puede estimar el costo: falta el precio en .env" if costo is None
                    else f"US${costo:.4f}")
         return (f"  {nombre}: {uso.llamadas} llamadas, {uso.tokens_entrada} tokens de entrada, "
                 f"{uso.tokens_salida} de salida, {dolares}")
 
-    print(f"\nConsumo con {ia.modelo}")
-    print(linea("Esta ejecución", ia.gastado))
-    print(linea("Repetirla sin respuestas guardadas", ia.completo))
+    for modelo in precios:
+        print(f"\nConsumo con {modelo}")
+        print(linea("Esta ejecución", ia.gastado[modelo], modelo))
+        print(linea("Repetirla sin respuestas guardadas", ia.completo[modelo], modelo))
 
 
 def ejecutar(args: argparse.Namespace) -> None:
     configuracion = leer_configuracion()
+    semana = leer_semana(args.semana) if args.semana is not None else None
+    ejemplos = leer_texto(RUTA_EJEMPLOS)
     hoy = date.today()
     ofertas, avisos = leer_ofertas(args.ofertas, hoy)
     busquedas, avisos_busquedas = leer_busquedas(args.busquedas, hoy)
@@ -101,20 +155,42 @@ def ejecutar(args: argparse.Namespace) -> None:
     avisos += avisos_de_revision(ofertas, revisiones, archivo_ofertas)
     avisos += avisos_de_comparacion(busquedas, comparaciones, archivo_busquedas)
     precios = leer_precios(configuracion)
+    encargos, faltantes = por_redactar(ofertas, busquedas, coincidencias, resumenes, revisiones,
+                                       comparaciones)
 
     if args.solo:
         mostrar_busqueda(busquedas[0], coincidencias, resumenes[0])
+        borradores, fallidos = redactar([e for e in encargos if e.tipo != "publicacion"], ejemplos, ia,
+                                        configuracion["MODELO_REDACTOR"], hoy)
+        faltantes = [f for f in faltantes if f.encargo.tipo != "publicacion"] + fallidos
+        avisos += avisos_sin_borrador(faltantes, archivo_ofertas, archivo_busquedas)
+        mostrar_borradores(borradores)
+        if borradores:
+            print("\nSi un producto le sirve a más personas, el aviso solo sale en la ejecución completa.")
         nombradas = {i for i, j in comparaciones[args.solo].juicios.items() if j.veredicto != "no"}
         mostrar_avisos([a for a in avisos if a.tipo == "sin_evaluar" or a.id in {args.solo, *nombradas}])
     else:
         salida = Path(args.salida) if args.salida else RUTA_SALIDA
-        escribir_resultados(salida, coincidencias, resumenes, avisos, ia, precios)
+        semana = semana or ultima_semana(ofertas, hoy)
+        destacados = (elegir_destacados(ofertas, coincidencias, resumenes, revisiones, semana)
+                      if semana else [])
+        mostrar_encargos(encargos)
+        print("Redactando y comprobando los textos…", flush=True)
+        borradores, fallidos = redactar(encargos, ejemplos, ia, configuracion["MODELO_REDACTOR"], hoy)
+        faltantes += fallidos
+        avisos += avisos_sin_borrador(faltantes, archivo_ofertas, archivo_busquedas)
+        escribir_resultados(salida, coincidencias, resumenes, avisos, borradores, destacados, semana,
+                            ia, precios)
         print(f"\nCoincidencias: {len(coincidencias)}")
         for resultado, cantidad in Counter(r.resultado for r in resumenes).most_common():
             print(f"  {resultado}: {cantidad} búsquedas")
         if incompletas := sum(r.incompleto for r in resumenes):
             print(f"  Incompletas: {incompletas}. Vuelve a ejecutar para completar lo que faltó.")
-        print(f"Avisos: {len(avisos)}")
+        mostrar_destacados(destacados, semana)
+        print(f"\nBorradores: {len(borradores)}. Nada se ha publicado ni enviado.")
+        if faltantes:
+            print(f"  Sin borrador: {len(faltantes)}. El motivo de cada uno está en avisos.csv.")
+        print(f"\nAvisos: {len(avisos)}")
         print(f"Resultados en {salida}")
     mostrar_consumo(ia, precios)
 
@@ -128,6 +204,9 @@ def main(argumentos: list[str] | None = None) -> int:
     parser.add_argument("--busquedas", required=True, help="CSV de búsquedas")
     parser.add_argument("--solo", metavar="ID",
                         help="muestra en pantalla una sola búsqueda, sin escribir resultados")
+    parser.add_argument("--semana", metavar="FECHA",
+                        help="destacados de la semana que contiene ese día, por ejemplo 2026-11-18 "
+                             "(por defecto, la última con ofertas)")
     parser.add_argument("--salida", help="carpeta donde quedan los resultados (por defecto, resultados)")
     args = parser.parse_args(argumentos)
     try:
