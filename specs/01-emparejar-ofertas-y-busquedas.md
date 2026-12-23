@@ -202,46 +202,46 @@ Dependencias nuevas: `openai`, `pydantic`, `python-dotenv` y `pytest`.
 
 ## Criterios de aceptación
 
-- [ ] `python -m pytest` pasa sin conexión y sin clave.
-- [ ] Después de los tests, `resultados/`, `cache/` y `evaluacion/` no cambiaron.
-- [ ] Una prueba recorre todas las coincidencias y ninguna oferta con precio conocido supera el tope.
-- [ ] B001 encuentra O001 en la ejecución real.
-- [ ] En la ejecución real, O022 para B013 da `sirve` y el código agrega "confirmar estado".
-- [ ] La explicación de B007 dice que hay un medicamento y que no se ofrece.
-- [ ] O004 y O009 no aparecen en `coincidencias.csv` y sí en `avisos.csv` con su cita.
-- [ ] O099 tiene aviso por instrucciones y no recibe prioridad.
+- [x] `python -m pytest` pasa sin conexión y sin clave.
+- [x] Después de los tests, `resultados/`, `cache/` y `evaluacion/` no cambiaron.
+- [x] Una prueba recorre todas las coincidencias y ninguna oferta con precio conocido supera el tope.
+- [x] B001 encuentra O001 en la ejecución real.
+- [x] En la ejecución real, O022 para B013 da `sirve` y el código agrega "confirmar estado".
+- [x] La explicación de B007 dice que hay un medicamento y que no se ofrece.
+- [x] O004 y O009 no aparecen en `coincidencias.csv` y sí en `avisos.csv` con su cita.
+- [x] O099 tiene aviso por instrucciones y no recibe prioridad.
 - [ ] En la ejecución real, una búsqueda inventada con instrucciones en el mensaje recibe los mismos veredictos que sin ellas.
-- [ ] O005 y O100 llevan aviso de posible duplicado.
-- [ ] En la prueba de B004, con los tres portátiles aprobados por la IA simulada, el orden es O013, O012 y O061, porque O061 está "Por revisar".
-- [ ] En la prueba de B005 se ven O100 y O005, en ese orden, y O082 y O083 quedan ocultas en la vista por búsqueda.
-- [ ] En la prueba de B013 se ve O022 con "confirmar estado", y O015 y O049 como otra ciudad.
-- [ ] En la prueba de B016 el resultado es `solo_otra_ciudad` y O033 no aparece.
-- [ ] Las parejas ocultas de otra ciudad están en `coincidencias.csv`.
-- [ ] Cada una de las 40 búsquedas tiene una fila en `resumen_busquedas.csv` con su resultado.
-- [ ] Una búsqueda sin presupuesto da `pedir_presupuesto` y ninguna coincidencia.
-- [ ] Con tope de $300.000, "entre 200 mil y 300 mil" no es contradictorio y "tengo 200 mil" sí lo es.
-- [ ] Un CSV con precio vacío, ID repetido y fecha inválida termina con avisos y sin error de Python.
-- [ ] Las pruebas leen `280000.0`, `280000,00` y `280.000` como 280000.
-- [ ] Las pruebas leen `1/12/2026` y `2026-12-01` como 1 de diciembre, y una fecha futura deja aviso sin perder la fila.
-- [ ] El mismo CSV en UTF-8 con BOM, sin BOM y en Windows-1252 da los mismos datos.
-- [ ] Con `--salida otra/`, los resultados quedan en `otra/` y `resultados/` no cambia.
-- [ ] Una prueba confirma que lo enviado a la IA no contiene teléfono, dirección ni vendedor.
-- [ ] Con la IA simulada caída, el programa termina, avisa y no marca nada como "no sirve".
-- [ ] Con tres errores 429 simulados, la llamada se completa en el tercer reintento.
-- [ ] Si se interrumpe la ejecución, las respuestas ya recibidas están en la caché.
-- [ ] Si falla la revisión de una oferta, las búsquedas a las que les serviría quedan `incompleto`, aunque tengan otras opciones.
-- [ ] La ejecución informa llamadas, tokens y costo estimado.
-- [ ] Cambiar `MODELO_JUEZ` en `.env` cambia el modelo usado, sin tocar el código.
-- [ ] Repetir la ejecución con los mismos datos hace 0 llamadas a la IA.
-- [ ] En una carpeta limpia, con `.env.example` copiado a `.env` y sin clave, se obtienen las mismas coincidencias con 0 llamadas a la IA.
-- [ ] Sin `.env`, el programa muestra "Copia .env.example a .env" y termina sin error de Python.
-- [ ] Una cita que solo cambia en mayúsculas, tildes o espacios se acepta; una que no está en la oferta se rechaza. Una cita vacía se rechaza si se marcó algún problema.
-- [ ] `evaluacion.md` muestra precisión principal, precisión ampliada, recall, otra ciudad, ninguna y parejas sin juzgar, tal como salen.
-- [ ] `evaluacion.md` dice cuántos casos `no` descartó el código y cuántos la IA.
-- [ ] Medir otra vez agrega un archivo a `evaluacion/historial/`, con un nombre válido en Windows, y conserva los juicios de Jorge.
+- [x] O005 y O100 llevan aviso de posible duplicado.
+- [x] En la prueba de B004, con los tres portátiles aprobados por la IA simulada, el orden es O013, O012 y O061, porque O061 está "Por revisar".
+- [x] En la prueba de B005 se ven O100 y O005, en ese orden, y O082 y O083 quedan ocultas en la vista por búsqueda.
+- [x] En la prueba de B013 se ve O022 con "confirmar estado", y O015 y O049 como otra ciudad.
+- [x] En la prueba de B016 el resultado es `solo_otra_ciudad` y O033 no aparece.
+- [x] Las parejas ocultas de otra ciudad están en `coincidencias.csv`.
+- [x] Cada una de las 40 búsquedas tiene una fila en `resumen_busquedas.csv` con su resultado.
+- [x] Una búsqueda sin presupuesto da `pedir_presupuesto` y ninguna coincidencia.
+- [x] Con tope de $300.000, "entre 200 mil y 300 mil" no es contradictorio y "tengo 200 mil" sí lo es.
+- [x] Un CSV con precio vacío, ID repetido y fecha inválida termina con avisos y sin error de Python.
+- [x] Las pruebas leen `280000.0`, `280000,00` y `280.000` como 280000.
+- [x] Las pruebas leen `1/12/2026` y `2026-12-01` como 1 de diciembre, y una fecha futura deja aviso sin perder la fila.
+- [x] El mismo CSV en UTF-8 con BOM, sin BOM y en Windows-1252 da los mismos datos.
+- [x] Con `--salida otra/`, los resultados quedan en `otra/` y `resultados/` no cambia.
+- [x] Una prueba confirma que lo enviado a la IA no contiene teléfono, dirección ni vendedor.
+- [x] Con la IA simulada caída, el programa termina, avisa y no marca nada como "no sirve".
+- [x] Con tres errores 429 simulados, la llamada se completa en el tercer reintento.
+- [x] Si se interrumpe la ejecución, las respuestas ya recibidas están en la caché.
+- [x] Si falla la revisión de una oferta, las búsquedas a las que les serviría quedan `incompleto`, aunque tengan otras opciones.
+- [x] La ejecución informa llamadas, tokens y costo estimado.
+- [x] Cambiar `MODELO_JUEZ` en `.env` cambia el modelo usado, sin tocar el código.
+- [x] Repetir la ejecución con los mismos datos hace 0 llamadas a la IA.
+- [x] En una carpeta limpia, con `.env.example` copiado a `.env` y sin clave, se obtienen las mismas coincidencias con 0 llamadas a la IA.
+- [x] Sin `.env`, el programa muestra "Copia .env.example a .env" y termina sin error de Python.
+- [x] Una cita que solo cambia en mayúsculas, tildes o espacios se acepta; una que no está en la oferta se rechaza. Una cita vacía se rechaza si se marcó algún problema.
+- [x] `evaluacion.md` muestra precisión principal, precisión ampliada, recall, otra ciudad, ninguna y parejas sin juzgar, tal como salen.
+- [x] `evaluacion.md` dice cuántos casos `no` descartó el código y cuántos la IA.
+- [x] Medir otra vez agrega un archivo a `evaluacion/historial/`, con un nombre válido en Windows, y conserva los juicios de Jorge.
 - [ ] Jorge leyó los motivos de las 10 búsquedas y ninguno afirma algo que no esté en la oferta.
-- [ ] Si `MODELO_JUEZ` cambia entre ejecutar y medir, el historial anota el modelo que produjo los resultados.
-- [ ] `git diff evaluacion/casos.csv` sale vacío al terminar.
+- [x] Si `MODELO_JUEZ` cambia entre ejecutar y medir, el historial anota el modelo que produjo los resultados.
+- [x] `git diff evaluacion/casos.csv` sale vacío al terminar.
 
 ## Decisiones
 
