@@ -1,0 +1,117 @@
+ ▐▛███▛█   Claude Code v2.1.357
+▝▜██████▀  Opus 5.6 · Claude Pro
+ ▝▝   ▝▝   ~\Documents\Dev\6. Pruebas Tecnicas\Profesional Junior IA\empare…
+
+‼ Your login expires in 3 days · run /login to renew
+
+  ✉ You've got mail · a letter from the Claude Code team · /letter to open
+
+> /clear                                                                        
+
+> /spec 03 pantalla de Marta en Streamlit                                       
+
+  Searched for 1 pattern, read 2 files, ran 4 shell commands (ctrl+o to expand)
+
+● Ya leí el enunciado, las specs 01 y 02, tus decisiones y el código. Empiezo
+  con lo que más cambia la pantalla: qué puede decidir Marta y qué pasa después.
+
+● Answered Claude's questions:
+  ⎿  · ¿Qué datos puede confirmar Marta en la pantalla, además de corregir y 
+     aprobar textos? Hoy hay 16 ofertas "Por revisar", O010 con precio de $150, 
+     y O005 y O100 como posible duplicado. → Precio y estado (Recomendado)
+     · Marta confirma que O022 está en buen estado. ¿Cuándo aparecen la 
+     publicación y el mensaje para B013, que necesitan IA? → Al volver a 
+     ejecutar cli.py (Recomendado)
+     · ¿En qué situaciones puede quedar un texto? → Borrador, aprobado, 
+     descartado (Recomendado)
+     · Marta aprobó la publicación de O001 con $280.000. En el siguiente CSV 
+     cuesta $250.000 y la aplicación propone otro texto. ¿Qué ve? → Su texto, 
+     otra vez por aprobar (Recomendado)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Segundo bloque: cómo se ve la pantalla.
+
+● Answered Claude's questions:
+  ⎿  · La vista principal lista las ofertas y a quién le sirven. De las 100, 39 
+     tienen personas interesadas (24 en su misma ciudad). ¿Qué sale al abrirla? 
+     → Las que tienen personas, recientes primero (Recomendado)
+     · Marta corrige un texto a mano y, sin querer, deja un precio distinto al 
+     de la oferta, un teléfono o una garantía. ¿Qué hace la pantalla al aprobar?
+     → Avisa y ella decide (Recomendado)
+     · Hoy cli.py deja listos los destacados de una sola semana (7 al 13 de 
+     diciembre), o de otra con --semana. ¿Qué puede hacer Marta en la pantalla? 
+     → Ver y elegir la semana (Recomendado)
+     · Para confirmar precio o estado, Marta debe hablar con el vendedor. ¿La 
+     pantalla le muestra su nombre y teléfono? → Solo en ofertas por confirmar 
+     (Recomendado)
+
+● Último bloque. La vista por persona, con 3 opciones y "hay N más", ya quedó
+  decidida en la spec 01, así que la incluyo sin volver a preguntar.
+
+● Answered Claude's questions:
+  ⎿  · O016 dice "Por revisar". Marta habla con el vendedor y resulta que está 
+     dañada o ya se vendió. ¿Qué puede responder en la pantalla? → Nuevo, 
+     Excelente, Bueno o "No ofrecerla" (Recomendado)
+     · El próximo mes llega otro CSV y su O001 es una nevera, no el escritorio 
+     que Marta ya aprobó. ¿Qué pasa con lo que ella guardó para O001? → No se 
+     aplica, pero se conserva (Recomendado)
+     · Marta aprobó un texto. ¿Cómo lo lleva a Instagram o WhatsApp? La 
+     aplicación no envía nada. → Botón de copiar, solo si está aprobado 
+     (Recomendado)
+     · La spec 01 dejó para la 03 el README completo y las capturas, y el README
+     está vacío. ¿Entran aquí? → README y capturas sí; RESPUESTAS no 
+     (Recomendado)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Ya puedo responder qué archivos cambian, cuál es el primer paso y el último, y
+  cómo se comprueba. Escribo la spec completa.
+
+● Write(specs\03-pantalla-de-marta.md)
+  ⎿  Wrote 360 lines to specs\03-pantalla-de-marta.md
+       1 # SPEC 03 — Pantalla de Marta
+       2 
+       3 > **Estado:** Borrador.
+       4 > **Depende de:** SPEC 01, SPEC 02
+       5 > **Fecha:** 2026-12-23
+       6 > **Objetivo:** Darle a Marta una pantalla en Streamlit para ver
+          a quién le sirve cada oferta, corregir y aprobar los textos, y
+         confirmar datos, sin que se pierda nada al volver a ejecutar.
+       7 
+       8 ## Alcance
+     … +352 lines (ctrl+o to expand)
+
+● La spec quedó en specs/03-pantalla-de-marta.md, en estado Borrador. No escribí
+  código ni cambié otros archivos.
+
+  Antes de aprobarla, revisa:
+
+  1. "Propuestas por la IA, sin consultar". Son nueve decisiones mías. Las que
+     más cambian lo que ve Marta:
+     - Si cambia el mensaje de una persona, se trata como otra búsqueda y su
+       texto empieza de nuevo en borrador.
+     - Un texto descartado sigue descartado aunque cambien los datos.
+     - No se puede copiar un texto si hay cambios sin aplicar.
+  2. Cambios a la spec 02. destacados.csv tendrá todas las semanas, no solo una.
+     borradores.html avisará que muestra las propuestas, no las correcciones de
+     Marta.
+  3. Medición. Si Marta confirma O010 u O022, esos casos revisar dejan de contar
+     como acierto y bajan el resultado. Por eso resultados/ se entrega sin
+     confirmaciones, y el recorrido real se hace en carpetas temporales.
+
+  El costo de aplicar todo con cli.py: cuando Marta confirme un dato, alguien
+  tendrá que usar la terminal para que salgan los textos. Lo anoté como riesgo,
+  y es un buen ejemplo para la pregunta 2 de RESPUESTAS.md.
+
+  Dependencia nueva: streamlit==1.69.0. La simulación de instalación junto a las
+  demás no mostró conflictos, pero todavía no está instalada.
+
+  El plan tiene 8 pasos y tres revisiones tuyas: después del 3, del 6 y del 8.
+
+  Cuando la hayas leído, cambia el estado a Aprobado y ejecuta /spec-impl 
+  03-pantalla-de-marta.
+
+✻ Crunched for 4m 30s · done 18:39
+
+※ recap: We're building Marta's secondhand shop app, and the spec for the Streamlit review screen is drafted, no code yet. Next, read specs/03-pantalla-de-marta.md, especially the section on my unconsulted proposals, and set its status to Aprobado if you agree.

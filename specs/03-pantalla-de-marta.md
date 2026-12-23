@@ -1,6 +1,6 @@
 # SPEC 03 — Pantalla de Marta
 
-> **Estado:** Implementar.
+> **Estado:** Aprobado.
 > **Depende de:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-23
 > **Objetivo:** Darle a Marta una pantalla en Streamlit para ver a quién le sirve cada oferta, corregir y aprobar los textos, y confirmar datos, sin que se pierda nada al volver a ejecutar.
