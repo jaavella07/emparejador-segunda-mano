@@ -1,0 +1,16 @@
+# Claves: nunca entran al repositorio
+.env
+.env.*
+!.env.example
+.agents/
+specs/
+skills-lock.json
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Ajustes personales de Claude Code
+.claude/settings.local.json
+
