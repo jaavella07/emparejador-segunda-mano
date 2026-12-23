@@ -1,0 +1,174 @@
+ ▐▛███▛█   Claude Code v2.1.357
+▝▜██████▀  Opus 5.6 · Claude Pro
+ ▝▝   ▝▝   ~\Documents\Dev\6. Pruebas Tecnicas\Profesional Junior IA\empare…
+
+‼ Your login expires in 3 days · run /login to renew
+
+  ✉ You've got mail · a letter from the Claude Code team · /letter to open
+
+> /clear                                                                        
+
+> /spec 02 borradores y destacados de la semana                                 
+
+● Empiezo por leer el contexto: spec 01, decisiones, enunciado, código y datos.
+
+  Read 6 files, ran 4 shell commands (ctrl+o to expand)
+
+● Hay 82 ofertas publicables (100 menos 16 «Por revisar», O009 y O010), y 24 de
+  las 58 coincidencias están listas, correspondientes a 17 personas. Ahora
+  redacto el primer bloque sobre qué textos se escriben. · summary
+
+● Web Search("OpenAI API pricing gpt-6.1-terra input output price per million
+            tokens")
+  ⎿  Did 1 search in 5s
+
+● Answered Claude's questions:
+  ⎿  · ¿Para qué ofertas se redacta la publicación de Instagram? Hoy hay 82 
+     ofertas sin nada por confirmar, y 32 de ellas tienen al menos una persona 
+     interesada. → Todas las listas: 82 (Recomendado)
+     · ¿Para qué coincidencias se redacta el mensaje a la persona? 24 están 
+     listas en su ciudad; las demás tienen algo por confirmar (estado, precio, 
+     ciudad o una duda de la IA). → Solo las listas: 24 (Recomendado)
+     · 7 personas tienen 2 opciones listas (B001: O001 y O011). ¿Cómo se 
+     redactan sus mensajes? → Uno por pareja (Recomendado)
+     · Marta incluyó un mensaje de ejemplo para «cuando todavía no hay nada». ¿A
+     quién se le redacta? Hay 12 búsquedas sin opciones y 8 con opciones solo 
+     en otra ciudad. B007 busca un medicamento, y prometerle «te escribo apenas 
+     llegue» sería falso. → Sin opciones, excepto B007: 11 (Recomendado)
+
+● Las fuentes coinciden en US$1 de entrada y US$5 de salida por millón de tokens
+  para el redactor, aunque no pude confirmarlo en la página de OpenAI. Sigo con
+  el segundo bloque, sobre cómo se escriben y comprueban los textos. · summary
+
+● Answered Claude's questions:
+  ⎿  · Las 3 publicaciones de Marta tienen la misma estructura: frase inicial, 
+     descripción, 💰 precio, 📍 ciudad, cierre de 24 horas y hashtag. ¿Quién 
+     escribe cada parte? → IA lo creativo, código lo fijo (Recomendado)
+     · ¿Cómo se comprueba que un texto no afirma algo que no está en la oferta? 
+     Ejemplo: O017 solo dice «Estantería metálica, estado excelente», y la IA 
+     podría escribir «resistente y con cinco niveles». → Código y segunda IA 
+     (Recomendado)
+     · ¿Cómo se habla del estado del producto? Marta escribe «Está en buen 
+     estado», pero para el funcionamiento dice «Según su dueño imprime y 
+     escanea; nosotros la probamos antes de entregarla». → Estado directo, uso 
+     según su dueño (Recomendado)
+     · O001 les sirve a 3 personas (B001, B010 y B012), y cada mensaje termina 
+     en «¿Te lo aparto 24 horas?». ¿Qué se hace para no apartárselo a las tres? 
+     → Redactar todos con aviso (Recomendado)
+
+● Del 7 al 13 de diciembre llegaron 7 ofertas; O011, O012, O008 y O100 tienen
+  interesados y nada por confirmar. O010 queda fuera por las decisiones 1 y 11,
+  al tener el precio sin confirmar. · summary
+
+● Answered Claude's questions:
+  ⎿  · ¿Qué personas cuentan como interés para elegir los destacados? En la 
+     semana del 7 al 13 da igual, porque todas son de la misma ciudad. En la del
+     16 al 22 de noviembre, O043 y O099 tienen 4 interesados cada una, pero 
+     solo 1 en su ciudad. → Primero su ciudad (Recomendado)
+     · ¿Cuántos destacados hay por semana, y qué pasa si pocas ofertas tienen 
+     interesados? → Hasta 3, solo con interesados (Recomendado)
+     · Si hay empate en interesados, ¿qué va primero? Caso real: O008 (casco, 
+     estado Bueno, $90.000, 8/12) y O100 (silla, estado Excelente, $380.000, 
+     9/12) tienen 1 persona cada una y compiten por el tercer puesto. → Mejor 
+     estado, luego más reciente (Recomendado)
+     · ¿Cómo quedan los borradores en resultados/ mientras no exista la pantalla
+     (spec 03)? Los textos tienen varias líneas y emojis, y en una celda de 
+     Excel se leen mal. → CSV y una página HTML (Recomendado)
+
+● Dos frases de Marta podrían ser falsas con estos datos, así que te toca
+  decidir cuáles cambian y por qué se destacan. Con eso cierro las preguntas. 
+  · summary
+
+● Answered Claude's questions:
+  ⎿  · El mensaje de Marta sin opciones dice «Todavía no nos ha llegado la 
+     bicicleta que buscas». Pero B014 pide una lámpara LED en Medellín con tope 
+     de $150.000, y allí sí hay una (O092) de $320.000. ¿Qué se le dice? → 
+     Agregar «en tu presupuesto» (Recomendado)
+     · El mensaje al interesado dice «Hace unos días nos contaste… Nos llegó 
+     uno…». Pero O030 (patines) se publicó el 3/11 y B038 los pidió el 11/12: ya
+     estaban. Y B022 tiene fecha de hoy. ¿Qué se hace? → El código ajusta la 
+     frase (Recomendado)
+     · ¿De dónde sale la frase que justifica cada destacado? → La arma el código
+     (Recomendado)
+
+  Listed 1 directory (ctrl+o to expand)
+
+● Write(specs\02-borradores-y-destacados.md)
+  ⎿  Wrote 293 lines to specs\02-borradores-y-destacados.md
+       1 # SPEC 02 — Borradores y destacados de la semana
+       2 
+       3 > **Estado:** Borrador
+       4 > **Depende de:** SPEC 01
+       5 > **Fecha:** 2026-12-23
+       6 > **Objetivo:** Dejar en `resultados/` los borradores con la voz
+          de Marta y hasta 3 destacados de la semana, cada uno con su jus
+         tificación.
+       7 
+       8 ## Alcance
+     … +285 lines (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Bash(sed -i 's/Las 87 ofertas con descripción genérica/Las 86 ofertas con
+      descripción genérica/' specs/02-borradores-y-destacados.md && grep -n "86
+      ofertas" specs/02…)
+  ⎿  284:| Las 86 ofertas con descripción genérica dan textos muy parecidos
+      | Se acepta un texto corto y verdadero; el gancho aporta variedad |
+  ⎿  Updated specs\02-borradores-y-destacados.md +1 -1
+      281  | La segunda IA deja pasar un dato inventado | El código revis
+           a aparte números y promesas, Jorge lee la muestra y Marta revi
+           sa todo |
+      282  | La segunda IA rechaza textos buenos y faltan borradores | Se
+            ve en los avisos `sin_borrador`; la Revisión B lo detecta ant
+           es de generar los 117 |
+      283  | La IA copia datos de los ejemplos de Marta, como "madera de
+           pino" | La comprobación usa como fuente solo la oferta y la bú
+           squeda |
+      284 -| Las 87 ofertas con descripción genérica dan textos muy parec
+          -idos | Se acepta un texto corto y verdadero; el gancho aporta 
+          -variedad |                                                    
+      284 +| Las 86 ofertas con descripción genérica dan textos muy parec
+          +idos | Se acepta un texto corto y verdadero; el gancho aporta 
+          +variedad |                                                    
+      285  | Son unas 234 llamadas nuevas y el costo no está medido | El
+           paso 5 proyecta el costo con la muestra antes de seguir |
+      286  | Las respuestas guardadas ocultan un cambio de prompt | La cl
+           ave incluye el prompt, así que un cambio vuelve a preguntar |
+      287 
+
+● El spec quedó en specs/02-borradores-y-destacados.md, en estado Borrador. No
+  escribí código.
+
+  Qué produce con los datos actuales
+  - Textos: hasta 82 publicaciones, 24 mensajes a interesados y 11 mensajes de
+    "todavía no hay nada". Los que no pasen la comprobación quedan sin borrador
+    y con aviso.
+  - Destacados del 7 al 13 de diciembre: O011, O012 y O100, en ese orden.
+  - Archivos nuevos en resultados/: borradores.csv, destacados.csv y
+    borradores.html.
+
+  Qué revisar antes de aprobar
+  1. "Propuestas por la IA, sin consultar": son seis puntos que decidí yo. El
+     que más cambia lo que ve Marta es que un puede_servir cuenta como interés,
+     y por eso O011 suma 3 personas y no 2.
+  2. Frase de Marta que no se usará: su publicación 3 dice "nosotros la probamos
+     antes de entregarla". El spec la prohíbe, porque tu criterio de aceptación
+     no permite prometer que el producto fue probado.
+  3. Precio de gpt-6.1-terra: puse US$1 de entrada y US$5 de salida por millón
+     de tokens. Sale de fuentes de terceros (usagepricing
+     (https://www.usagepricing.com/ai-token-pricing/openai/gpt-6-1-terra),
+     aipricing.guru (https://www.aipricing.guru/models/gpt-6-1-terra/)). No lo
+     comprobé en la página de OpenAI
+     (https://developers.openai.com/api/docs/pricing); el paso 1 lo incluye.
+  4. Lectura a mano: el último bloque de criterios te pide leer los 24 mensajes,
+     los 11 sin opciones y al menos 20 publicaciones.
+
+  Hay tres revisiones. La B muestra cinco publicaciones reales y proyecta el
+  costo antes de generar todo.
+
+  Siguiente paso: léelo, cambia el estado a Aprobado si estás de acuerdo y
+  ejecuta /spec-impl 02-borradores-y-destacados.
+
+✻ Churned for 3m 44s · done 14:59
+
+※ recap: Estamos construyendo la aplicación de Marta; el spec de borradores y destacados de la semana está escrito, sin código aún. Sigue que lo leas y apruebes en specs/02-borradores-y-destacados.md, sobre todo la sección de propuestas de la IA sin consultar.
