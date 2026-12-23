@@ -15,6 +15,7 @@ Las tomé yo (Jorge). "No se ofrece" significa que la aplicación no propone la 
 | 9 | Modelos | Sin embeddings. OpenAI: `gpt-6-luna` juzga y `gpt-6.1-terra` redacta. | Sin motivo aparte: la tomé tras analizar los archivos. | |
 | 10 | Búsquedas que cuentan para los destacados | Todas las del archivo, no solo las de esa semana. | Elegí la opción recomendada por la IA: quien escribió antes sigue siendo un posible comprador. | Semana del 7 al 13 de diciembre |
 | 11 | Lo único disponible espera revisión | Marta ve "Hay una opción, pero debes confirmarla". No se redacta el mensaje hasta que confirme. | Elegí la opción recomendada por la IA: cumple la regla y no se pierde la oportunidad. | B013 con O022; B009 con O010 |
+| 12 | Pantalla de revisión de Marta | Streamlit (`app_streamlit.py`). Solo para revisar, corregir y aprobar; los resultados se generan aparte con `cli.py`. | Estaba en mi esqueleto inicial. La IA lo olvido. | |
 
 ## Cambios en los casos de evaluación
 

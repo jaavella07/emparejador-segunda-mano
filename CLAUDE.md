@@ -45,7 +45,7 @@ Yo decido y tú propones. No apruebo nada que no entienda o no pueda comprobar. 
 - [ ] `conversaciones_ia/` tiene todas las conversaciones completas: exportadas, o como enlaces en `enlaces.txt`.
 
 ### Calidad comprobada
-- [ ] Hay al menos 10 búsquedas resueltas a mano por mí ANTES de ver los resultados de la aplicación.
+- [x] Hay al menos 10 búsquedas resueltas a mano por mí ANTES de ver los resultados de la aplicación.
 - [ ] Precisión y recall se calculan contra esos casos y se reportan tal como salen.
 - [ ] Los casos no se modifican para que el resultado mejore.
 
@@ -68,6 +68,8 @@ Son dudas que le preguntaría a Marta. Trabajo con supuestos y los explico en la
 - [x] ¿Cuándo se dice "no hay nada que le sirva"?
 - [x] ¿Qué modelo se usa para cada tarea?
 
+- Las decisiones completas, con su motivo, están en `DECISIONES.md`.
+
 ## Límites técnicos
 
 - El presupuesto se valida con código, nunca con IA.
@@ -75,3 +77,8 @@ Son dudas que le preguntaría a Marta. Trabajo con supuestos y los explico en la
 - Al modelo no se le envían teléfonos, direcciones ni nombres de vendedores.
 - Las respuestas del modelo se validan con un esquema antes de usarlas.
 - La solución más simple que cumpla los criterios es la correcta.
+- La pantalla de Marta es `app_streamlit.py` (Streamlit). Solo muestra, corrige y aprueba: las reglas y las llamadas al modelo viven fuera de ese archivo.
+- Abrir o recargar la pantalla nunca llama al modelo.
+- Lo que Marta corrige o aprueba se guarda en `estado/` al momento, no solo en la memoria de Streamlit (`st.session_state`).
+- La aplicación no publica ni envía nada. Aprobar solo cambia el estado del borrador.
+- La pantalla usa palabras de Marta: sin términos técnicos ni errores de Python a la vista.
