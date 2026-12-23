@@ -1,0 +1,29 @@
+﻿busqueda_id;oferta_id;veredicto;motivo
+B002;O003;sirve;infantil rodada 16, buen estado, $320.000 de $400.000, Bogotá
+B002;O002;no;es estática y cuesta $450.000, supera el tope de $400.000
+B003;O002;sirve;es fija para hacer ejercicio en casa, $450.000 de $500.000, Bogotá
+B003;O003;no;es infantil y para montar en la calle, no para hacer ejercicio en casa
+B005;O005;sirve;ergonómica con soporte lumbar, $390.000 de $450.000, Bogotá
+B005;O100;sirve;regulable y con apoyo lumbar, $380.000 de $450.000, Bogotá
+B005;O025;no;cuesta $980.000 y el tope es $450.000
+B005;O082;otra_ciudad;silla de oficina nueva, $280.000 de $450.000, pero en Cali
+B005;O083;otra_ciudad;silla de oficina nueva, $50.000 de $450.000, pero en Medellín
+B006;O006;sirve;monitor de 24 pulgadas, buen estado, $520.000 de $600.000, Bogotá
+B006;O091;no;es de 27 pulgadas y pidió 24, está en Cali y supera el tope
+B007;O009;revisar;coincide y cuesta $25.000 de $50.000, pero es un medicamento: Marta debe decidir si se puede vender
+B009;O010;revisar;mesa auxiliar para sala en Bogotá, pero el precio dice $150: hay que confirmarlo
+B010;O001;sirve;escritorio para estudiar y trabajar en casa, $280.000 de $350.000, Bogotá
+B010;O011;sirve;escritorio con espacio para monitor y teclado, $300.000 de $350.000, Bogotá
+B010;O032;no;es un escritorio en Bogotá, pero cuesta $400.000 y el tope es $350.000
+B011;O012;sirve;Lenovo con 8 GB de RAM que enciende y funciona bien, $980.000 de $1.000.000, Bogotá
+B011;O004;no;la descripción dice que no prende y pidió que funcione
+B011;O013;no;es HP y pidió Lenovo
+B011;O035;no;es HP y pidió Lenovo, además está en Cali
+B013;O022;revisar;está en Cali, $800.000 de $1.000.000, falta confirmar el estado
+B013;O015;otra_ciudad;nuevo, $280.000 de $1.000.000, pero en Bogotá
+B013;O049;otra_ciudad;buen estado, $620.000 de $1.000.000, pero en Bogotá
+B016;;ninguna;la única raqueta en Medellín con precio conocido cuesta $1.070.000 y supera el tope de $600.000
+B016;O033;no;cuesta $1.070.000 y el tope es $600.000
+B016;O023;otra_ciudad;buen estado, $220.000 de $600.000, pero en Bogotá
+B016;O041;otra_ciudad;$550.000 de $600.000, pero en Bogotá y con estado por revisar
+B016;O078;otra_ciudad;$70.000 de $600.000, pero en Cali y con estado por revisar

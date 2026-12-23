@@ -1,0 +1,639 @@
+ ▐▛███▛█   Claude Code v2.1.356
+▝▜██████▀  Opus 5.6 · Claude Pro
+ ▝▝   ▝▝   ~\Documents\Dev\6. Pruebas Tecnicas\Profesional Junior IA\empare…
+
+⚠ Your login expires in 3 days · run /login to renew
+
+  ✉ You've got mail · a letter from the Claude Code team · /letter to open
+
+❯ /spec # OBJETIVO                                                              
+Desarrollar una aplicación que resuelva el pedido de Marta. Tú escribes el      
+código; yo tomo las decisiones.                                                 
+                                                                                
+# LEE PRIMERO, COMPLETO                                                         
+1. Prueba_tecnica.pdf: el enunciado. Manda sobre todo lo demás.                 
+2. CLAUDE.md: reglas de trabajo, decisiones pendientes y criterios de           
+aceptación.                                                                     
+3. datos/: ofertas.csv, busquedas.csv y publicaciones_de_marta.txt.             
+4. conversaciones_ia/: para guardar las conversaciones mantenidas durante el    
+proyecto                                                                        
+Si falta un archivo, dímelo. No supongas su contenido.                          
+                                                                                
+# EL PROBLEMA                                                                   
+Marta tiene una tienda de segunda mano con entregas en Bogotá, Medellín y Cali. 
+Hay 100 ofertas y 40 búsquedas. Necesita:                                       
+1. Saber a quién le sirve cada oferta, aunque la persona lo diga de otra forma  
+   Ejemplo claro de los datos: Busqueda: B001 Oferta: O001 ("una mesa para que  
+la niña haga las tareas" = escritorio).                                         
+2. No ofrecer algo que la persona no puede pagar.                               
+3. Publicación de Instagram y mensaje al interesado, con su propia voz.         
+4. Lo mejor que llegó cada semana.                                              
+5. Revisar, corregir y aprobar todo antes de que salga.                         
+                                                                                
+# LOGICA Y RAZONAMIENTO                                                         
+- Es emparejamiento semántico con revisión humana.                              
+- Flujo: leer y limpiar -> reglas -> significado -> motivo -> borrador ->       
+  revisión de Marta -> resultados.                                              
+- Lo exacto va en código (presupuesto). Lo ambiguo va con IA (significado,      
+textos).                                                                        
+- La categoría la llena Marta "a la carrera" y puede estar mal. Filtrar por     
+  categoría exacta podría ocultar buenas ofertas.                               
+- Un precio vacío no es 0.                                                      
+- La similitud no es una probabilidad de acierto.                               
+- Hay que medir precisión y recall contra casos resueltos por mí. A Marta le    
+duele                                                                           
+  sobre todo lo que se le pasa (recall).                                        
+- La revisión de Marta es un requisito, no un extra.                            
+- Sus decisiones se guardan aparte, para que reejecutar no las borre.           
+- No hacen falta WhatsApp real, colas ni base vectorial para 140 registros.     
+- El mayor riesgo es construir de más.                                          
+                                                                                
+# ESQUELETO (MI SUGERENCIA)                                                     
+core/             lectura, reglas, emparejar, textos, destacados, revisión      
+ia/               único lugar que llama al modelo, y los prompts                
+evaluacion/       casos.csv hechos a mano y script de medición                  
+tests/            sobre todo lectura y reglas                                   
+estado/           decisiones de Marta                                           
+resultados/       coincidencias, borradores, alertas, destacados, reporte       
+cli.py            recibe rutas de los CSV y genera resultados/                  
+app_streamlit.py  pantalla de revisión de Marta                                 
+Es un mapa, no una lista obligatoria. Propón unir módulos si simplifica.        
+                                                                                
+# ESTADO ACTUAL                                                                 
+- No hay código.                                                                
+- Sacare 10 casos a mano para pruebas, solo tengo 1.                            
+- Todas las decisiones pendientes de CLAUDE.md siguen abiertas.                 
+Si los archivos muestran que algo ya avanzó, créeles a los archivos y avísame.  
+                                                                                
+                                                                                
+# CÓMO QUIERO QUE ME GUÍES                                                      
+Avanza por etapas y no pases a la siguiente sin mi confirmación.                
+                                                                                
+Etapa 1. Mis 10 casos                                                           
+  Ayúdame a elegir búsquedas variadas, pero NO me digas qué ofertas sirven.     
+  La primera de las 10 seria:                                                   
+  B002 | O003 | infantil, rodada 16, buen estado; $320.000 de un tope de        
+$400.000; Bogotá | O002 | es estática y además cuesta $450.000, se pasa del     
+tope                                                                            
+Etapa 2. Análisis de datos                                                      
+  Muéstrame los problemas con el ID de cada fila. Separa hechos de sospechas.   
+Etapa 3. Decisiones                                                             
+  Una por una: 2 o 3 opciones, un caso real y sus consecuencias. Espera mi      
+  elección y mi motivo antes de recomendar. Regístralas en DECISIONES.md.       
+Etapa 4 & 5 . Plan & Construcción                                               
+  Usaremos Spec-Driven una skill que ayuda a la planificacion                   
+  Piezas pequeñas, con entrada, salida y cómo se comprueba cada una.            
+  Una pieza a la vez. Ejecútala, muéstrame la salida.                           
+  Yo hago el commit.                                                            
+Etapa 6. Entrega                                                                
+  Revisa los cinco entregables del PDF contra los archivos reales.              
+  RESPUESTAS.md lo redacto yo; tú señalas lo falso, confuso o sin ejemplo.      
+                                                                                
+# NO HAGAS ESTO                                                                 
+- Escribir código antes de que yo apruebe el plan.                              
+- Decidir por mí algo que cambie lo que Marta ve o recibe.                      
+- Inventar datos, resultados, métricas o motivos míos.                          
+- Decir que algo funciona sin haberlo ejecutado.                                
+- Darme la razón si estoy equivocado.                                           
+- Mostrar o guardar claves de API.                                              
+                                                                                
+# TU PRIMERA RESPUESTA                                                          
+No escribas código. Responde solo con:                                          
+1. Qué archivos leíste y cuáles faltan.                                         
+2. El objetivo en 3 líneas.                                                     
+3. Contradicciones entre el PDF, CLAUDE.md y este mensaje, si las hay.          
+
+  Searched for 1 pattern, read 2 files, listed 1 directory, ran 1 shell command (ctrl+o to expand)
+
+● 1. Archivos
+
+  Leídos completos:
+  - Prueba_tecnica.pdf y CLAUDE.md
+  - datos/ofertas.csv (100 filas), datos/busquedas.csv (40 filas) y
+    datos/publicaciones_de_marta.txt (3 publicaciones y 2 mensajes)
+  - La skill /spec, su plantilla y .gitignore
+
+  Faltan o están vacíos:
+  - conversaciones_ia/ existe, pero está vacía. Git no guarda carpetas vacías,
+    así que hoy no llegaría al repositorio. Esta conversación también debe
+    quedar ahí completa.
+  - README.md está vacío.
+  - La fecha límite está en el correo de la prueba, no en los archivos. Conviene
+    que me la digas.
+
+  No hay código, como dijiste.
+
+  2. Objetivo
+
+  1. Leer ofertas y búsquedas de cualquier CSV con esas columnas y proponer a
+     quién le sirve cada oferta por su significado, sin superar el presupuesto y
+     con un motivo claro.
+  2. Redactar con la voz de Marta la publicación y el mensaje al interesado, sin
+     inventar datos, y destacar lo mejor de cada semana.
+  3. Entregar todo como borrador: Marta revisa, corrige y aprueba, y volver a
+     ejecutar no borra sus decisiones.
+
+  3. Contradicciones
+
+  Entre los documentos
+  1. Decisiones pendientes: dices que están en CLAUDE.md, pero ese archivo no
+     tiene ninguna lista de decisiones. Habría que armarla en la Etapa 3.
+  2. Frase de la niña: "una mesa para que la niña haga las tareas" viene de la
+     carta de Marta en el PDF, no de los CSV. B001 dice: "Necesito una mesa
+     donde mi hija pueda hacer las tareas del colegio". Hay que definir con cuál
+     de las dos se comprueba el criterio.
+  3. Dirección del emparejamiento: el PDF y tu mensaje parten de la oferta
+     ("cuando llegue algo, me diga a quién le puede servir"). Los criterios de
+     CLAUDE.md y tus casos parten de la búsqueda. Son compatibles, pero cambian
+     lo que Marta ve primero.
+  4. Voz de Marta y no inventar: CLAUDE.md prohíbe afirmar algo que no esté en
+     la oferta. Sus propios textos dicen "te lo apartamos 24 horas" y "nosotros
+     la probamos antes de entregarla", y eso no sale de ninguna oferta. Tendrás
+     que decidir qué frases suyas se permiten.
+
+  Entre tus reglas y la skill /spec
+
+  5. Forma de preguntar: la skill pide bloques de 3 a 5 preguntas con mi
+     recomendación incluida. Tú pides una por una, y que recomiende solo después
+     de tu elección. Seguiré tu regla y usaré la skill para escribir el plan en
+     la Etapa 4.
+  6. specs/ está en .gitignore: los planes no quedarían en el repositorio ni en
+     su historial. El PDF no los exige, pero son evidencia de cómo trabajaste.
+     Si quieres entregarlos, quita esa línea.
+
+  Los 10 casos a mano, el recall y ocultar los datos del vendedor no están en el
+  PDF. Son exigencias tuyas y no lo contradicen.
+
+  ¿Confirmas que pasemos a la Etapa 1, donde te propongo búsquedas variadas sin
+  decirte qué ofertas sirven?
+
+✻ Crunched for 40s · done martes, 21:49
+
+※ recap: Estamos construyendo la aplicación de Marta para emparejar ofertas y búsquedas; ya leí todos los archivos y no hay código. Falta que confirmes pasar a elegir tus 10 casos a mano y decidas si specs/ sale de .gitignore. (turn off recaps in /config)
+
+❯ Contradicción                                                                 
+                                                                                
+  Añadir los siguiente, no las tenia porque son dudas que quería consultar con  
+  Marta, sin embargo, trabajare en supuestos y añadiré que son las preguntas    
+  que no estaban claras en lo que pidió Marta y dejare el cómo lo resolví.      
+                                                                                
+  Decisiones pendientes                                                         
+                                                                                
+  Decisión          Como lo resolví                                             
+  - [x] Oferta sin precio: se propone con aviso & se le pregunta al vendedor    
+  - [x] Ciudad distinta: baja la prioridad                                      
+  - [x] Categoría distinta: excluye                                             
+  - [x] Presupuesto vacío o contradictorio con el mensaje: solicitar el         
+  presupuesto es una regla                                                      
+  - [ ] ¿Cuántas ofertas se proponen como máximo por búsqueda?                  
+  - [ ] ¿Cuándo se dice "no hay nada que le sirva"?                             
+  - [x] ¿Qué significa "lo mejor de la semana" y qué fechas abarca una semana?: 
+  Lo mejor de la semana abarca las ofertas con mayor búsqueda. El perido de la  
+  semana se contempla de lunes a domingo                                        
+  - [ ] ¿Qué modelo se usa para cada tarea ?                                    
+                                                                                
+  2. El criterio a usar será que exista una oferta para la búsqueda, el PDF     
+  solo usa lenguaje natural para dar un ejemplo del problema                    
+  3. Se rige sobre el doc Prueba_tecnica.pdf, afina el Claude.md con            
+  Prueba_tecnica.pdf                                                            
+  4. Afina CLAUDE.MD con Prueba_tecnica.pdf                                     
+  5. usar la skill, omitir mi regla y seguir la skill, además afinar para que   
+  contemplen lo mismo                                                           
+  6. Corregido                                                                  
+                                                                                
+  Dejo los 10 casos, que corrección harías, tal ves las ubicaciones, Marta dice 
+  que los puntos de entrega en Bogotá, Medellín y Cali. Sera una pregunta a     
+  realizar                                                                      
+                                                                                
+  busqueda_id oferta_id veredicto motivo                                        
+                                                                                
+  B002;O003;sirve;infantil rodada 16, buen estado, $320.000 de $400.000, Bogotá 
+  B002;O002;no;es estática y cuesta $450.000, supera el tope de $400.000        
+  B003;O002;sirve;es fija para hacer ejercicio en casa, $450.000 de $500.000,   
+  Bogotá                                                                        
+  B003;O003;no;es infantil y para montar en la calle, no para hacer ejercicio   
+  en casa                                                                       
+  B005;O005;sirve;ergonómica con soporte lumbar, $390.000 de $450.000, Bogotá   
+  B005;O100;sirve;regulable y con apoyo lumbar, $380.000 de $450.000, Bogotá    
+  B005;O025;no;cuesta $980.000 y el tope es $450.000                            
+  B005;O082;otra_ciudad;silla de oficina nueva, $280.000 de $450.000, pero en   
+  Cali                                                                          
+  B005;O083;otra_ciudad;silla de oficina nueva, $50.000 de $450.000, pero en    
+  Medellín                                                                      
+  B006;O006;sirve;monitor de 24 pulgadas, buen estado, $520.000 de $600.000,    
+  Bogotá                                                                        
+  B006;O091;no;es de 27 pulgadas y pidió 24, está en Cali y supera el tope      
+  B007;O009;revisar;coincide y cuesta $25.000 de $50.000, pero es un            
+  medicamento: Marta debe decidir si se puede vender                            
+  B009;O010;revisar;mesa auxiliar para sala en Bogotá, pero el precio dice      
+  $150: hay que confirmarlo                                                     
+  B010;O001;sirve;escritorio para estudiar y trabajar en casa, $280.000 de      
+  $350.000, Bogotá                                                              
+  B010;O011;sirve;escritorio con espacio para monitor y teclado, $300.000 de    
+  $350.000, Bogotá                                                              
+  B010;O032;no;es un escritorio en Bogotá, pero cuesta $400.000 y el tope es    
+  $350.000                                                                      
+  B011;O012;sirve;Lenovo con 8 GB de RAM que enciende y funciona bien, $980.000 
+  de $1.000.000, Bogotá                                                         
+  B011;O004;no;la descripción dice que no prende y pidió que funcione           
+  B011;O013;no;es HP y pidió Lenovo                                             
+  B011;O035;no;es HP y pidió Lenovo, además está en Cali                        
+  B013;O022;revisar;está en Cali, $800.000 de $1.000.000, falta confirmar el    
+  estado                                                                        
+  B013;O015;otra_ciudad;nuevo, $280.000 de $1.000.000, pero en Bogotá           
+  B013;O049;otra_ciudad;buen estado, $620.000 de $1.000.000, pero en Bogotá     
+  B016;ninguna;;la única raqueta en Medellín supera el tope                     
+  B016;O033;no;cuesta $1.070.000 y el tope es $600.000                          
+  B016;O023;otra_ciudad;buen estado, $220.000 de $600.000, pero en Bogotá       
+  B016;O041;otra_ciudad;$550.000 de $600.000, pero en Bogotá y con estado por   
+  revisar                                                                       
+  B016;O078;otra_ciudad;$70.000 de $600.000, pero en Cali y con estado por      
+  revisar                                                                       
+
+● Antes de editar, compruebo tus 28 filas contra los CSV y releo los archivos
+  que debo alinear.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Tus 28 filas coinciden con los CSV. Ahora actualizo CLAUDE.md.
+
+● Bash(PYTHONIOENCODING=utf-8 python - <<'E'
+      p='CLAUDE.md'…)
+  ⎿  warning: in the working copy of '.gitignore', LF will be replaced by C
+     RLF the next time Git touches it
+     warning: in the working copy of 'CLAUDE.md', LF will be replaced by CR
+     … +79 lines (ctrl+o to expand)
+  ⎿  Updated CLAUDE.md +25 -9
+       8 
+       9  Yo decido y tú propones. No apruebo nada que no entienda o no p
+          ueda comprobar. Patron que usaremos Spec-Driven
+      10 
+      11 -1. No escribas código sin un plan que yo haya aprobado.        
+      12 -2. Trabaja en una sola pieza a la vez. No adelantes la siguient
+         -e.                                                             
+      13 -3. Si aparece una decisión que cambia lo que Marta ve o recibe,
+         - detente. Pregúntame cuál prefiero antes de darme tu recomendac
+         -ión.                                                           
+      11 +1. No escribas código sin un plan que yo haya aprobado: un spec
+         + en `specs/` cuyo estado cambié yo a `Aprobado`.               
+      12 +2. Trabaja en una sola pieza a la vez (un paso del spec). No ad
+         +elantes la siguiente.                                          
+      13 +3. Si aparece una decisión que cambia lo que Marta ve o recibe,
+         + detente y pregúntame. Sigue la skill `/spec`: bloques de 3 a 5
+         + preguntas concretas, con 2 a 4 opciones y tu recomendación mar
+         +cada con su porqué. Decido yo.                                 
+      14  4. Los detalles internos (nombres, formato, funciones auxiliare
+          s) los decides tú. Menciónalos en una línea.
+      15  5. No agregues dependencias, archivos ni funciones que no estén
+           en el plan aprobado.
+      16  6. Al terminar una pieza, dime qué entra, qué sale, qué pasa si
+           falla y cómo lo compruebo yo mismo.
+     ...
+      22  ## Criterios de aceptación
+      23 
+      24  ### Lo que pide Marta
+      25 -- [ ] La búsqueda "una mesa para que la niña haga las tareas" e
+         -ncuentra un escritorio, si hay uno que cumpla las reglas.      
+      25 +- [ ] Para cada oferta, Marta ve a qué personas les puede servi
+         +r. Es la vista principal: el PDF parte de "cuando llegue algo".
+      26 +- [ ] Una búsqueda escrita con otras palabras encuentra la ofer
+         +ta que le sirve, si existe una que cumpla las reglas. Ejemplo: 
+         +B001 ("una mesa donde mi hija pueda hacer las tareas") encuentr
+         +a el escritorio O001.                                          
+      27  - [ ] Ninguna oferta con precio conocido supera el presupuesto
+          de la persona. Lo comprueba una prueba automática.
+      28  - [ ] Cada coincidencia trae un motivo que Marta entiende sin a
+          yuda.
+      29  - [ ] Una búsqueda sin buenas opciones lo dice. No se fuerza un
+          a coincidencia.
+      29 -- [ ] Ningún texto afirma algo que no esté en la oferta (medida
+         -s, marca, estado, garantía).                                   
+      30 +- [ ] Cada coincidencia tiene una publicación de Instagram y un
+         + mensaje para la persona, con el estilo de `publicaciones_de_ma
+         +rta.txt`.                                                      
+      31 +- [ ] Ningún texto afirma del producto algo que no esté en la o
+         +ferta (medidas, marca, estado, garantía). Sí se permiten las fr
+         +ases habituales de la tienda ("te lo apartamos 24 horas", el ci
+         +erre, el hashtag). No se promete que el producto fue probado.  
+      32  - [ ] Ninguna publicación muestra el teléfono, la dirección ni
+          el nombre del vendedor.
+      31 -- [ ] Cada destacado de la semana se justifica en una frase.   
+      33 +- [ ] Cada semana hay destacados, y cada uno se justifica en un
+         +a frase.                                                       
+      34  - [ ] Todo nace como borrador. Solo Marta puede aprobarlo, y pu
+          ede corregirlo antes.
+      35  - [ ] Volver a ejecutar la aplicación no borra lo que Marta ya
+          corrigió o aprobó.
+      36 
+      37  ### Lo que exige la prueba
+      38  - [ ] Funciona con otros CSV de las mismas columnas sin cambiar
+           el código.
+      39  - [ ] Un valor vacío o una fila dañada genera un aviso, no un c
+          ierre inesperado.
+      40 +- [ ] El repositorio se entrega con todo su historial: enlace p
+         +úblico o `.zip` con la carpeta `.git`. No hay cambios después d
+         +el envío.                                                      
+      41  - [ ] No hay claves en el repositorio ni en su historial. Exist
+          e `.env.example`.
+      42  - [ ] `resultados/` se abre sin ejecutar nada, con capturas si
+          hay pantallas.
+      40 -- [ ] El README funciona siguiéndolo desde cero en una carpeta 
+         -limpia.                                                        
+      41 -- [ ] `RESPUESTAS.md` responde las 6 preguntas en máximo 2 pági
+         -nas.                                                           
+      42 -- [ ] `conversaciones_ia/` tiene todas las conversaciones compl
+         -etas.                                                          
+      43 +- [ ] El README dice qué instalar, qué claves necesita, cómo ej
+         +ecutarla con estos y otros CSV, dónde quedan los resultados y c
+         +ómo los revisa Marta. Funciona siguiéndolo desde cero en una ca
+         +rpeta limpia.                                                  
+     … +24 lines (ctrl+o to expand)
+
+● Bash(sed -i 's/^- \[ \] Cada coincidencia tiene una publicación de Instagram y
+      un mensaje para la persona, con el estilo/- [ ] La aplicación redacta la
+      publicación d…)
+  ⎿  30:- [ ] La aplicación redacta la publicación de Instagram de la ofert
+     a y el mensaje para la persona interesada, con el estilo de `publicaci
+     ones_de_marta.txt`.
+  ⎿  Updated CLAUDE.md +1 -1
+      27  - [ ] Ninguna oferta con precio conocido supera el presupuesto
+          de la persona. Lo comprueba una prueba automática.
+      28  - [ ] Cada coincidencia trae un motivo que Marta entiende sin a
+          yuda.
+      29  - [ ] Una búsqueda sin buenas opciones lo dice. No se fuerza un
+          a coincidencia.
+      30 -- [ ] Cada coincidencia tiene una publicación de Instagram y un
+         - mensaje para la persona, con el estilo de `publicaciones_de_ma
+         -rta.txt`.                                                      
+      30 +- [ ] La aplicación redacta la publicación de Instagram de la o
+         +ferta y el mensaje para la persona interesada, con el estilo de
+         + `publicaciones_de_marta.txt`.                                 
+      31  - [ ] Ningún texto afirma del producto algo que no esté en la o
+          ferta (medidas, marca, estado, garantía). Sí se permiten las fr
+          ases habituales de la tienda ("te lo apartamos 24 horas", el ci
+          erre, el hashtag). No se promete que el producto fue probado.
+      32  - [ ] Ninguna publicación muestra el teléfono, la dirección ni
+          el nombre del vendedor.
+      33  - [ ] Cada semana hay destacados, y cada uno se justifica en un
+          a frase.
+
+● Tus casos están bien: comparé las 28 filas con los CSV y los precios, topes y
+  ciudades coinciden. Tampoco falta en ellas ninguna oferta del mismo artículo
+  que quepa en el presupuesto. Las ubicaciones no necesitan corrección, pero sí
+  hay que aclarar qué significan otra_ciudad y revisar.
+
+  Correcciones a los casos
+
+  1. B016 se contradice. Dice ninguna, pero tiene tres filas otra_ciudad. Si
+     otra ciudad solo baja la prioridad, esas ofertas se proponen y sí hay
+     opciones.
+  2. ninguna está en la columna equivocada. Ocupa el lugar de oferta_id y deja
+     el veredicto vacío. Propongo B016;;ninguna;motivo, si la fila se queda.
+  3. El encabezado no tiene ;. Debe ser busqueda_id;oferta_id;veredicto;motivo.
+  4. "Por revisar" recibe dos veredictos. O022 está en revisar, pero O041 y
+     O078, también "por revisar", están en otra_ciudad. Una columna ciudad
+     aparte (misma u otra) lo resuelve.
+  5. Falta un caso claro de "no hay nada". Si B016 deja de serlo, no queda
+     ninguno. Puedes agregar uno.
+  6. B001 no está. Es el ejemplo de Marta, así que conviene como caso 11.
+
+  No creé ni cambié ningún archivo de casos.
+
+  Cambios en CLAUDE.md
+
+  - Agregué tus decisiones y dejé abiertas las tres sin marcar.
+  - La regla 3 ahora sigue la skill, y la vista principal parte de la oferta.
+  - Completé los entregables según el PDF.
+  - Revisa esta línea: permití "te lo apartamos 24 horas", pero no prometer que
+    el producto fue probado. El PDF no lo aclara; es mi propuesta.
+
+  specs/ ya no está en .gitignore.
+
+  No estoy de acuerdo con "categoría distinta: excluye"
+
+  Marta llena las columnas "a veces a la carrera", y tú mismo dijiste que ese
+  filtro podía ocultar buenas ofertas. En tus 28 filas no se pierde nada, porque
+  todas las categorías coinciden. Pero Hogar y Hogar y oficina se cruzan, y la
+  prueba exige funcionar con otros CSV. Un escritorio registrado en Hogar
+  quedaría oculto para B001 sin que Marta se entere. La dejé como la decidiste.
+
+  Preguntas para cerrar la Etapa 1
+
+  1. ¿Qué hacemos con la categoría distinta?
+     - a) Baja la prioridad y muestra un aviso (recomendada: no oculta nada)
+     - b) Excluye, pero Hogar y Hogar y oficina cuentan como iguales
+     - c) Excluye siempre
+  2. ¿Cómo cuenta otra_ciudad al medir?
+     - a) Como acierto, marcado "otra ciudad" (recomendada: coincide con tu 
+       decisión de bajar la prioridad)
+     - b) No cuenta ni a favor ni en contra
+     - c) Como error
+  3. ¿Cómo cuenta revisar?
+     - a) Como acierto si aparece con su aviso (recomendada: Marta debe verlo, 
+       como el precio de $150 en O010)
+     - b) No cuenta
+  4. ¿Qué hacemos con B016?
+     - a) Quitar la fila ninguna (recomendada si eliges 2a)
+     - b) Mantenerla con el sentido de "nada en su ciudad"
+
+  La pregunta para Marta sería: "¿Puedes llevar un artículo de una ciudad a
+  otra, o la persona debe recogerlo donde está?". Los CSV solo dicen "disponible
+  para entrega en" una ciudad.
+
+✻ Cogitated for 1m 23s · done martes, 22:58
+
+❯ 1 Baja la prioridad y muestra un aviso | 2. use otra_cuidad para aclara que   
+  la oferta existia pero en otra cuidad, esto lo hice solo para sacar los       
+  ejemplos no es que sea una regla fue una forma de sacar los ejemplos | 3. si  
+  use revisar en los casos que vi que marta debe revisar Y/O aprobar. Lo use    
+  justo por lo siguiente: "nada sale sin que yo lo vea." 4. b Mantenerla con el 
+  sentido de "nada en su ciudad"                                                
+
+● Bash(python - <<'E'
+      p='CLAUDE.md'…)
+  ⎿  50:- [ ] Los casos no se modifican para que el resultado mejore.
+     51-
+     52-Veredictos de los casos:
+     … +10 lines (ctrl+o to expand)
+  ⎿  Updated CLAUDE.md +7 -1
+      49  - [ ] Precisión y recall se calculan contra esos casos y se rep
+          ortan tal como salen.
+      50  - [ ] Los casos no se modifican para que el resultado mejore.
+      51 
+      52 +Veredictos de los casos:                                       
+      53 +- `sirve` y `no`: la oferta le sirve o no a la persona.        
+      54 +- `revisar`: puede servir, pero Marta debe confirmar algo antes
+         +. Es acierto si aparece con su aviso.                          
+      55 +- `otra_ciudad`: la oferta existe, pero en otra ciudad. Es una 
+         +anotación, no una regla: no cuenta a favor ni en contra.       
+      56 +- `ninguna`: no hay nada que le sirva en su ciudad.            
+      57 +                                                               
+      58  ## Decisiones pendientes
+      59 
+      60  Son dudas que le preguntaría a Marta. Trabajo con supuestos y l
+          os explico en la pregunta 2 de `RESPUESTAS.md`. Marcadas = resu
+          eltas por mí.
+      61 
+      62  - [x] **Oferta sin precio:** se propone con aviso y se le pregu
+          nta el precio al vendedor.
+      63  - [x] **Ciudad distinta:** baja la prioridad.
+      58 -- [x] **Categoría distinta:** excluye.                         
+      64 +- [x] **Categoría distinta:** baja la prioridad y muestra un av
+         +iso. No excluye.                                               
+      65  - [x] **Presupuesto vacío o contradictorio con el mensaje:** se
+           le solicita a la persona. Tener presupuesto es una regla.
+      66  - [x] **Lo mejor de la semana:** las ofertas con mayor búsqueda
+          . La semana va de lunes a domingo.
+      67  - [ ] ¿Cuántas ofertas se proponen como máximo por búsqueda?
+
+● Actualicé CLAUDE.md con tus respuestas:
+
+  1. Categoría distinta: baja la prioridad y muestra un aviso. Ya no excluye.
+  2. otra_ciudad: es una anotación tuya, no una regla. Como no elegiste cómo
+     medirla, interpreté que no cuenta a favor ni en contra. La aplicación sí
+     puede proponer esas ofertas, con menor prioridad.
+  3. revisar: Marta debe confirmar algo antes, como el precio de $150 en O010.
+     Interpreté que es acierto si aparece con su aviso. Todo pasa por la
+     aprobación de Marta, también lo marcado sirve; revisar solo añade una
+     alerta concreta.
+  4. B016: se queda, con el sentido de "nada en su ciudad".
+
+  Si 2 o 3 no reflejan lo que querías, corrígeme antes de medir.
+
+  Lo que te queda por hacer con los casos
+  - Corrige el encabezado: busqueda_id;oferta_id;veredicto;motivo
+  - Corrige la fila de B016: B016;;ninguna;la única raqueta en Medellín con 
+    precio conocido cuesta $1.070.000 y supera el tope de $600.000
+  - Guárdalos y haz el commit antes de que exista código. Así el historial
+    demuestra que los resolviste antes de ver resultados. La ruta de tu
+    esqueleto es evaluacion/casos.csv.
+
+  Límite de la medición: quedan 11 aciertos posibles (8 sirve y 3 revisar). Un
+  solo fallo baja el recall unos 9 puntos, así que en RESPUESTAS.md conviene
+  presentarlo como una muestra pequeña.
+
+  ¿Das por cerrada la Etapa 1 y pasamos a la Etapa 2, el análisis de datos con
+  el ID de cada fila y separando hechos de sospechas?
+
+✻ Brewed for 16s · done martes, 23:07
+
+❯ 1. dejar como "baja prioridad", sin embargo se realizo la pregunta a Marta    
+  para manejar el caso exacto de ciudades distintas | 2. Corrige los            
+  encabezados a busqueda_id;oferta_id;veredicto;motivo y la fila B016, cerramos 
+  Etapa 1 y realizo el commit                                                   
+
+● Bash(git status --short; git log --oneline | head -5; find . -name "casos*"
+      -not -path "./.git/*"; ls conversaciones_ia
+      [ -e evaluacion/casos.csv ] && { echo "YA EXI…)
+  ⎿   M .gitignore
+      M CLAUDE.md
+     8b496a1 se añade skill spec-drive,README.md y gitignore
+     … +12 lines (ctrl+o to expand)
+  ⎿  Created evaluacion\casos.csv +29
+       1 +<U+FEFF>busqueda_id;oferta_id;veredicto;motivo                 
+       2 +B002;O003;sirve;infantil rodada 16, buen estado, $320.000 de $4
+         +00.000, Bogotá                                                 
+       3 +B002;O002;no;es estática y cuesta $450.000, supera el tope de $
+         +400.000                                                        
+       4 +B003;O002;sirve;es fija para hacer ejercicio en casa, $450.000 
+         +de $500.000, Bogotá                                            
+       5 +B003;O003;no;es infantil y para montar en la calle, no para hac
+         +er ejercicio en casa                                           
+       6 +B005;O005;sirve;ergonómica con soporte lumbar, $390.000 de $450
+         +.000, Bogotá                                                   
+       7 +B005;O100;sirve;regulable y con apoyo lumbar, $380.000 de $450.
+         +000, Bogotá                                                    
+       8 +B005;O025;no;cuesta $980.000 y el tope es $450.000             
+       9 +B005;O082;otra_ciudad;silla de oficina nueva, $280.000 de $450.
+         +000, pero en Cali                                              
+      10 +B005;O083;otra_ciudad;silla de oficina nueva, $50.000 de $450.0
+         +00, pero en Medellín                                           
+      11 +B006;O006;sirve;monitor de 24 pulgadas, buen estado, $520.000 d
+         +e $600.000, Bogotá                                             
+      12 +B006;O091;no;es de 27 pulgadas y pidió 24, está en Cali y super
+         +a el tope                                                      
+      13 +B007;O009;revisar;coincide y cuesta $25.000 de $50.000, pero es
+         + un medicamento: Marta debe decidir si se puede vender         
+      14 +B009;O010;revisar;mesa auxiliar para sala en Bogotá, pero el pr
+         +ecio dice $150: hay que confirmarlo                            
+      15 +B010;O001;sirve;escritorio para estudiar y trabajar en casa, $2
+         +80.000 de $350.000, Bogotá                                     
+      16 +B010;O011;sirve;escritorio con espacio para monitor y teclado, 
+         +$300.000 de $350.000, Bogotá                                   
+      17 +B010;O032;no;es un escritorio en Bogotá, pero cuesta $400.000 y
+         + el tope es $350.000                                           
+      18 +B011;O012;sirve;Lenovo con 8 GB de RAM que enciende y funciona 
+         +bien, $980.000 de $1.000.000, Bogotá                           
+      19 +B011;O004;no;la descripción dice que no prende y pidió que func
+         +ione                                                           
+      20 +B011;O013;no;es HP y pidió Lenovo                              
+      21 +B011;O035;no;es HP y pidió Lenovo, además está en Cali         
+      22 +B013;O022;revisar;está en Cali, $800.000 de $1.000.000, falta c
+         +onfirmar el estado                                             
+      23 +B013;O015;otra_ciudad;nuevo, $280.000 de $1.000.000, pero en Bo
+         +gotá                                                           
+      24 +B013;O049;otra_ciudad;buen estado, $620.000 de $1.000.000, pero
+         + en Bogotá                                                     
+      25 +B016;;ninguna;la única raqueta en Medellín con precio conocido 
+         +cuesta $1.070.000 y supera el tope de $600.000                 
+      26 +B016;O033;no;cuesta $1.070.000 y el tope es $600.000           
+      27 +B016;O023;otra_ciudad;buen estado, $220.000 de $600.000, pero e
+         +n Bogotá                                                       
+      28 +B016;O041;otra_ciudad;$550.000 de $600.000, pero en Bogotá y co
+         +n estado por revisar                                           
+      29 +B016;O078;otra_ciudad;$70.000 de $600.000, pero en Cali y con e
+         +stado por revisar                                              
+  ⎿  Updated CLAUDE.md +1 -1
+      60  Son dudas que le preguntaría a Marta. Trabajo con supuestos y l
+          os explico en la pregunta 2 de `RESPUESTAS.md`. Marcadas = resu
+          eltas por mí.
+      61 
+      62  - [x] **Oferta sin precio:** se propone con aviso y se le pregu
+          nta el precio al vendedor.
+      63 -- [x] **Ciudad distinta:** baja la prioridad.                  
+      63 +- [x] **Ciudad distinta:** baja la prioridad. Supuesto mientras
+         + Marta responde si puede llevar un artículo de una ciudad a otr
+         +a.                                                             
+      64  - [x] **Categoría distinta:** baja la prioridad y muestra un av
+          iso. No excluye.
+      65  - [x] **Presupuesto vacío o contradictorio con el mensaje:** se
+           le solicita a la persona. Tener presupuesto es una regla.
+      66  - [x] **Lo mejor de la semana:** las ofertas con mayor búsqueda
+          . La semana va de lunes a domingo.
+
+● Etapa 1 cerrada: los casos están en evaluacion/casos.csv, listos para tu
+  commit.
+
+  Casos
+  - Tiene el encabezado busqueda_id;oferta_id;veredicto;motivo y la fila
+    B016;;ninguna;… corregida. Las otras 27 filas son las tuyas, sin cambios.
+  - Lo leí para comprobarlo: 28 filas, todas con 4 columnas, y 10 búsquedas
+    distintas.
+  - Hay 8 sirve, 3 revisar, 7 otra_ciudad, 9 no y 1 ninguna.
+
+  Ciudad distinta
+  - En CLAUDE.md sigue como "baja la prioridad", anotada como supuesto hasta que
+    Marta responda.
+  - Si responde que no puede llevar artículos entre ciudades, esa regla pasaría
+    a excluir. Los casos no cambiarían.
+
+  Para tu commit
+
+  Hay tres cambios: .gitignore, CLAUDE.md y evaluacion/casos.csv.
+
+  git add .gitignore CLAUDE.md evaluacion/casos.csv
+  git commit -m "casos resueltos a mano y decisiones iniciales"
+
+  Desde ese commit, los casos ya no se tocan para mejorar el resultado. Si
+  encuentras un error real, corrígelo en un commit aparte que explique el
+  porqué.
+
+  conversaciones_ia/ sigue vacía. Exporta esta conversación al terminar para que
+  quede completa.
+
+  Cuando hagas el commit, ¿empiezo la Etapa 2 con los problemas de los datos por
+  ID, separando hechos de sospechas?
+
+✻ Worked for 20s · done 8:07
+
+※ recap: Estamos construyendo la aplicación de emparejamiento de Marta; la Etapa 1, tus casos resueltos a mano, está cerrada en evaluacion/casos.csv. Falta que hagas el commit y confirmes si empiezo el análisis de datos. (turn off recaps in /config)
