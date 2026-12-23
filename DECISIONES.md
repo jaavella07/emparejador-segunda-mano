@@ -16,6 +16,16 @@ Las tomé yo (Jorge). "No se ofrece" significa que la aplicación no propone la 
 | 10 | Búsquedas que cuentan para los destacados | Todas las del archivo, no solo las de esa semana. | Elegí la opción recomendada por la IA: quien escribió antes sigue siendo un posible comprador. | Semana del 7 al 13 de diciembre |
 | 11 | Lo único disponible espera revisión | Marta ve "Hay una opción, pero debes confirmarla". No se redacta el mensaje hasta que confirme. | Elegí la opción recomendada por la IA: cumple la regla y no se pierde la oportunidad. | B013 con O022; B009 con O010 |
 | 12 | Pantalla de revisión de Marta | Streamlit (`app_streamlit.py`). Solo para revisar, corregir y aprobar; los resultados se generan aparte con `cli.py`. | Estaba en mi esqueleto inicial. La IA lo olvido. | |
+| 13 | Qué ofertas tienen publicación | Todas las listas, tengan interesados o no. | Las que nadie busca son las que más necesitan publicarse. | 82 ofertas |
+| 14 | Quién recibe mensaje | Solo coincidencias listas de su misma ciudad, un mensaje por pareja. Si el producto le sirve a varias personas, o la persona tiene varias opciones, cada mensaje lo avisa. | No se sabe si Marta puede llevar artículos a otra ciudad. Si una persona dice que no, ya está el siguiente mensaje. | O001 para B001, B010 y B012 |
+| 15 | Mensaje "todavía no hay nada" | Para las búsquedas sin opciones, salvo medicamentos. Dice "que se ajuste a tu presupuesto". | A veces sí hay una opción, pero más cara. | B014; B007 queda fuera |
+| 16 | Quién escribe qué | La IA escribe lo creativo; el código pone precio, ciudad, cierre y hashtag, y ajusta "Nos llegó" y "Hace unos días" según las fechas. | Lo fijo no se puede inventar y no hay que comprobarlo. | B038 con O030 dice "Tenemos" |
+| 17 | Comprobación de los textos | Con código y con una segunda IA. Si falla dos veces, no hay borrador y queda un aviso. | El código no detecta adjetivos inventados. | O017: "resistente" |
+| 18 | Funcionamiento del producto | El estado se dice directo; el funcionamiento, "según su dueño". | Nadie comprobó el funcionamiento. | O002, O012 |
+| 19 | Orden de los destacados | Interesados de su ciudad, luego de otras ciudades, mejor estado y más reciente. Hasta 3, sin rellenar. La justificación la arma el código. | La IA puede inventar razones. | O011, O012 y O100 |
+| 20 | Ganchos de las publicaciones | El código reparte cinco estilos según el ID de la oferta. | Elegí la opción recomendada por la IA: con un solo estilo, casi todas empezaban igual. | |
+| 21 | Dónde quedan las correcciones de Marta | `borradores.csv` se genera completo en cada ejecución. Lo que Marta corrija irá en `estado/` (spec 03). | Propuesta de la IA que aprobé con la spec 02. | |
+| 22 | Oferta sin ciudad | No tiene publicación y queda un aviso. | Propuesta de la IA que aprobé en la Revisión C de la spec 02: si no, la publicación diría "Entrega en" sin nada. | No pasa en estos datos |
 
 ## Cambios en los casos de evaluación
 

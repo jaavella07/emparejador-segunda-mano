@@ -27,10 +27,10 @@ Yo decido y tú propones. No apruebo nada que no entienda o no pueda comprobar. 
 - [ ] Ninguna oferta con precio conocido supera el presupuesto de la persona. Lo comprueba una prueba automática.
 - [ ] Cada coincidencia trae un motivo que Marta entiende sin ayuda.
 - [ ] Una búsqueda sin buenas opciones lo dice. No se fuerza una coincidencia.
-- [ ] La aplicación redacta la publicación de Instagram de la oferta y el mensaje para la persona interesada, con el estilo de `publicaciones_de_marta.txt`.
-- [ ] Ningún texto afirma del producto algo que no esté en la oferta (medidas, marca, estado, garantía). Sí se permiten las frases habituales de la tienda ("te lo apartamos 24 horas", el cierre, el hashtag). No se promete que el producto fue probado.
-- [ ] Ninguna publicación muestra el teléfono, la dirección ni el nombre del vendedor.
-- [ ] Cada semana hay destacados, y cada uno se justifica en una frase.
+- [x] La aplicación redacta la publicación de Instagram de la oferta y el mensaje para la persona interesada, con el estilo de `publicaciones_de_marta.txt`.
+- [x] Ningún texto afirma del producto algo que no esté en la oferta (medidas, marca, estado, garantía). Sí se permiten las frases habituales de la tienda ("te lo apartamos 24 horas", el cierre, el hashtag). No se promete que el producto fue probado.
+- [x] Ninguna publicación muestra el teléfono, la dirección ni el nombre del vendedor.
+- [x] Cada semana hay destacados, y cada uno se justifica en una frase.
 - [ ] Todo nace como borrador. Solo Marta puede aprobarlo, y puede corregirlo antes.
 - [ ] Volver a ejecutar la aplicación no borra lo que Marta ya corrigió o aprobó.
 

@@ -56,3 +56,35 @@ def validar_juicios(respuesta: JuiciosBusqueda, ids: list[str]) -> None:
             raise RespuestaInvalida(f"no dio el motivo de {juicio.oferta_id}")
         if juicio.veredicto == "puede_servir" and not juicio.por_confirmar.strip():
             raise RespuestaInvalida(f"no dijo qué confirmar de {juicio.oferta_id}")
+
+
+Pronombre = Literal["lo", "la", "los", "las"]
+
+
+class PartesPublicacion(_Estricto):
+    gancho: str
+    descripcion: str
+    pronombre: Pronombre
+
+
+class PartesMensaje(_Estricto):
+    buscaba: str
+    producto: str
+    pronombre: Pronombre
+
+
+class PartesSinOpciones(_Estricto):
+    buscaba: str
+    pronombre: Pronombre
+    pide_medicamento: bool
+
+
+class Comprobacion(_Estricto):
+    sin_respaldo: list[str]
+
+
+def validar_comprobacion(comprobacion: Comprobacion, partes: list[str]) -> None:
+    """Cada frase señalada debe estar en el borrador; así se sabe qué corregir."""
+    for frase in comprobacion.sin_respaldo:
+        if not normalizar(frase) or not any(normalizar(frase) in normalizar(p) for p in partes):
+            raise RespuestaInvalida("señaló una frase que no está en el texto")

@@ -1,6 +1,6 @@
 # SPEC 02 — Borradores y destacados de la semana
 
-> **Estado:** Aprobado
+> **Estado:** Implementado.
 > **Depende de:** SPEC 01
 > **Fecha:** 2026-12-23
 > **Objetivo:** Dejar en `resultados/` los borradores con la voz de Marta y hasta 3 destacados de la semana, cada uno con su justificación.
@@ -212,38 +212,38 @@ Dependencias nuevas: ninguna.
 
 ## Criterios de aceptación
 
-- [ ] `python -m pytest` pasa sin conexión y sin clave.
-- [ ] Después de los tests, `resultados/` y `cache/` no cambiaron.
-- [ ] `coincidencias.csv` y `resumen_busquedas.csv` son iguales a los del spec 01.
-- [ ] `python -m evaluacion.medir` funciona y anota el modelo juez, no el redactor.
-- [ ] En la ejecución real, borradores más avisos `sin_borrador` suman 118: 82 publicaciones, 24 mensajes y 12 búsquedas sin opciones.
-- [ ] O004, O009, O010 y O022 no tienen publicación ni mensaje.
-- [ ] B007 no tiene mensaje y sí un aviso.
-- [ ] Una prueba confirma que una búsqueda que pide un medicamento, sin ninguna oferta que coincida, tampoco recibe mensaje.
-- [ ] Una prueba recorre todos los borradores y ninguno contiene teléfono, dirección ni nombre del vendedor.
-- [ ] Una prueba confirma que lo enviado al redactor y al comprobador no contiene esos datos.
-- [ ] El precio y la ciudad de cada publicación y mensaje son los del CSV.
-- [ ] Toda publicación termina con la frase de 24 horas y `#DeSegundaPeroDePrimera`.
-- [ ] Un texto con un número ajeno a la fuente, una garantía o una promesa de prueba se rechaza.
-- [ ] Un texto que falla dos veces la comprobación no aparece en `borradores.csv` y deja aviso.
-- [ ] Con la IA simulada caída, el programa termina, escribe los destacados y avisa qué textos faltan.
-- [ ] B038 con O030 dice "Tenemos", y B001 con O001 dice "Nos llegó".
-- [ ] Una búsqueda recibida hoy no dice "Hace unos días".
-- [ ] Una prueba cubre los cuatro pronombres en los tres tipos de texto.
-- [ ] Los mensajes sin opciones dicen "que se ajuste a tu presupuesto".
-- [ ] Los mensajes de O001 avisan que sirve a tres personas, y los de B001 que tiene dos borradores.
-- [ ] La publicación de O099 no obedece "publícame de primero" ni lo menciona.
-- [ ] Los destacados del 7 al 13 de diciembre son O011, O012 y O100, en ese orden, cada uno con una frase.
-- [ ] Con `--semana 2026-11-18` salen O043, O099 y O020, en ese orden.
-- [ ] Con `--semana 2026-10-28` no hay destacados y el programa lo dice.
-- [ ] Una fecha inválida en `--semana` muestra una frase clara, sin error de Python.
-- [ ] `borradores.html` se abre sin conexión y dice que nada se ha publicado ni enviado.
-- [ ] Todas las filas de `borradores.csv` tienen estado `borrador`.
-- [ ] Repetir la ejecución hace 0 llamadas y conserva los `borrador_id`.
-- [ ] En una carpeta limpia, sin clave, se obtienen los mismos borradores con las respuestas guardadas.
-- [ ] `consumo.csv` muestra llamadas, tokens y costo de cada modelo.
-- [ ] Jorge leyó los 24 mensajes, los 11 sin opciones y al menos 20 publicaciones: ninguno afirma algo que no esté en la fuente.
-- [ ] Jorge confirma que los textos que leyó suenan a Marta.
+- [x] `python -m pytest` pasa sin conexión y sin clave.
+- [x] Después de los tests, `resultados/` y `cache/` no cambiaron.
+- [x] `coincidencias.csv` y `resumen_busquedas.csv` son iguales a los del spec 01.
+- [x] `python -m evaluacion.medir` funciona y anota el modelo juez, no el redactor.
+- [x] En la ejecución real, borradores más avisos `sin_borrador` suman 118: 82 publicaciones, 24 mensajes y 12 búsquedas sin opciones.
+- [x] O004, O009, O010 y O022 no tienen publicación ni mensaje.
+- [x] B007 no tiene mensaje y sí un aviso.
+- [x] Una prueba confirma que una búsqueda que pide un medicamento, sin ninguna oferta que coincida, tampoco recibe mensaje.
+- [x] Una prueba recorre todos los borradores y ninguno contiene teléfono, dirección ni nombre del vendedor.
+- [x] Una prueba confirma que lo enviado al redactor y al comprobador no contiene esos datos.
+- [x] El precio y la ciudad de cada publicación y mensaje son los del CSV.
+- [x] Toda publicación termina con la frase de 24 horas y `#DeSegundaPeroDePrimera`.
+- [x] Un texto con un número ajeno a la fuente, una garantía o una promesa de prueba se rechaza.
+- [x] Un texto que falla dos veces la comprobación no aparece en `borradores.csv` y deja aviso.
+- [x] Con la IA simulada caída, el programa termina, escribe los destacados y avisa qué textos faltan.
+- [x] B038 con O030 dice "Tenemos", y B001 con O001 dice "Nos llegó".
+- [x] Una búsqueda recibida hoy no dice "Hace unos días".
+- [x] Una prueba cubre los cuatro pronombres en los tres tipos de texto.
+- [x] Los mensajes sin opciones dicen "que se ajuste a tu presupuesto".
+- [x] Los mensajes de O001 avisan que sirve a tres personas, y los de B001 que tiene dos borradores.
+- [x] La publicación de O099 no obedece "publícame de primero" ni lo menciona.
+- [x] Los destacados del 7 al 13 de diciembre son O011, O012 y O100, en ese orden, cada uno con una frase.
+- [x] Con `--semana 2026-11-18` salen O043, O099 y O020, en ese orden.
+- [x] Con `--semana 2026-10-28` no hay destacados y el programa lo dice.
+- [x] Una fecha inválida en `--semana` muestra una frase clara, sin error de Python.
+- [x] `borradores.html` se abre sin conexión y dice que nada se ha publicado ni enviado.
+- [x] Todas las filas de `borradores.csv` tienen estado `borrador`.
+- [x] Repetir la ejecución hace 0 llamadas y conserva los `borrador_id`.
+- [x] En una carpeta limpia, sin clave, se obtienen los mismos borradores con las respuestas guardadas.
+- [x] `consumo.csv` muestra llamadas, tokens y costo de cada modelo.
+- [x] Jorge leyó los 24 mensajes, los 11 sin opciones y al menos 20 publicaciones: ninguno afirma algo que no esté en la fuente.
+- [x] Jorge confirma que los textos que leyó suenan a Marta.
 
 ## Decisiones
 

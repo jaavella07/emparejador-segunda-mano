@@ -31,7 +31,7 @@ class Comparacion:
     sin_evaluar: dict[str, str] = field(default_factory=dict)  # oferta_id -> qué pasó
 
 
-def _datos_oferta(oferta: Oferta) -> dict[str, str]:
+def datos_oferta(oferta: Oferta) -> dict[str, str]:
     """Lo único que la IA ve de una oferta. Sin precio, ciudad ni datos del vendedor."""
     def limpio(texto: str) -> str:
         return tapar(texto, oferta.vendedor, oferta.telefono_contacto, oferta.direccion_retiro)
@@ -45,7 +45,7 @@ def _datos_oferta(oferta: Oferta) -> dict[str, str]:
     }
 
 
-def _datos_busqueda(busqueda: Busqueda) -> dict[str, str]:
+def datos_busqueda(busqueda: Busqueda) -> dict[str, str]:
     return {
         "mensaje": tapar(busqueda.mensaje),
         "categoria": tapar(busqueda.categoria_preferida),
@@ -53,7 +53,7 @@ def _datos_busqueda(busqueda: Busqueda) -> dict[str, str]:
     }
 
 
-def _en_paralelo(funcion, elementos: list) -> list:
+def en_paralelo(funcion, elementos: list) -> list:
     """Como map, en el mismo orden. Al interrumpir, no empieza consultas nuevas."""
     grupo = ThreadPoolExecutor(CONSULTAS_A_LA_VEZ)
     try:
@@ -66,7 +66,7 @@ def revisar_ofertas(ofertas: list[Oferta], ia: ClienteIA) -> Revisiones:
     ofertas = [o for o in ofertas if o.comparable]
 
     def revisar(oferta: Oferta) -> RevisionOferta | str:
-        datos = _datos_oferta(oferta)
+        datos = datos_oferta(oferta)
         textos = [datos[c] for c in ("titulo", "descripcion", "categoria", "subcategoria")]
         try:
             return ia.preguntar(REVISION, datos, RevisionOferta,
@@ -75,7 +75,7 @@ def revisar_ofertas(ofertas: list[Oferta], ia: ClienteIA) -> Revisiones:
             return str(error)
 
     revisiones = Revisiones()
-    for oferta, resultado in zip(ofertas, _en_paralelo(revisar, ofertas)):
+    for oferta, resultado in zip(ofertas, en_paralelo(revisar, ofertas)):
         destino = revisiones.fallidas if isinstance(resultado, str) else revisiones.por_oferta
         destino[oferta.oferta_id] = resultado
     return revisiones
@@ -92,7 +92,7 @@ def comparar(busquedas: list[Busqueda], ofertas: list[Oferta],
 
     def comparar_lote(par: tuple[Busqueda, list[Oferta]]) -> JuiciosBusqueda | str:
         busqueda, lote = par
-        datos = {"busqueda": _datos_busqueda(busqueda), "ofertas": [_datos_oferta(o) for o in lote]}
+        datos = {"busqueda": datos_busqueda(busqueda), "ofertas": [datos_oferta(o) for o in lote]}
         ids = [o.oferta_id for o in lote]
         try:
             return ia.preguntar(COMPARACION, datos, JuiciosBusqueda,
@@ -101,7 +101,7 @@ def comparar(busquedas: list[Busqueda], ofertas: list[Oferta],
             return str(error)
 
     comparaciones = {b.busqueda_id: Comparacion() for b in busquedas}
-    for (busqueda, lote), resultado in zip(lotes, _en_paralelo(comparar_lote, lotes)):
+    for (busqueda, lote), resultado in zip(lotes, en_paralelo(comparar_lote, lotes)):
         comparacion = comparaciones[busqueda.busqueda_id]
         if isinstance(resultado, str):
             comparacion.sin_evaluar.update({o.oferta_id: resultado for o in lote})
@@ -167,6 +167,15 @@ class ResumenBusqueda:
     incompleto: bool
 
 
+def avisos_de_oferta(o: Oferta, revision: RevisionOferta, duplicados: dict[str, list[str]]) -> list[str]:
+    avisos = []
+    if o.oferta_id in duplicados:
+        avisos.append(f"Posible duplicado de {', '.join(duplicados[o.oferta_id])}")
+    if revision.trae_instrucciones:
+        avisos.append("El texto de la oferta trae una instrucción, que no se obedeció")
+    return avisos
+
+
 def _crear_coincidencia(o: Oferta, b: Busqueda, juicio: Juicio, revision: RevisionOferta,
                         duplicados: dict[str, list[str]]) -> Coincidencia:
     por_confirmar = pendientes_de_oferta(o)
@@ -184,10 +193,7 @@ def _crear_coincidencia(o: Oferta, b: Busqueda, juicio: Juicio, revision: Revisi
     if not misma_categoria and o.categoria and b.categoria_preferida:
         avisos.append(f"Categoría distinta: la oferta es de {o.categoria} "
                       f"y pidió {b.categoria_preferida}")
-    if o.oferta_id in duplicados:
-        avisos.append(f"Posible duplicado de {', '.join(duplicados[o.oferta_id])}")
-    if revision.trae_instrucciones:
-        avisos.append("El texto de la oferta trae una instrucción, que no se obedeció")
+    avisos += avisos_de_oferta(o, revision, duplicados)
 
     tope = pesos(b.presupuesto_max_cop)
     if o.precio_cop is None:

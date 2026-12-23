@@ -307,6 +307,16 @@
   "tokens_entrada": 1737,
   "tokens_salida": 722
  },
+ "02d2af4aff241c66a6746c4d22ac9d0a0f30a227ca35115b4a275eecfdcde81a": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una mesa para que tu hija haga las tareas del colegio",
+   "producto": "un escritorio compacto de madera para hacer tareas y trabajar desde casa, en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1294,
+  "tokens_salida": 88
+ },
  "02d90f6ea11a76c058ab1be23c2653dc5edec5e8f53d32857a65de08309e271e": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -458,6 +468,46 @@
   "tokens_entrada": 395,
   "tokens_salida": 54
  },
+ "03e289996e0c97ec029b65b3f4c4f080f563275a7f96ceaf7985ab3cd0a67bc3": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Colchoneta para yoga. Está en excelente estado.",
+   "gancho": "¡Llegó! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1123,
+  "tokens_salida": 93
+ },
+ "048c136018c91906dae611ca8e02324b588b3d1f915169960a6c0e519361db9c": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Organizador de escritorio. Está nuevo.",
+   "gancho": "¡Esos días de papeles por todo el escritorio! 😅",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1126,
+  "tokens_salida": 90
+ },
+ "05b7da5989a06877ce36fea85199283b9b45e182d94ee6c24f969bda9bb27dc1": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "unos patines en línea",
+   "producto": "unos patines en línea nuevos",
+   "pronombre": "los"
+  },
+  "tokens_entrada": 1292,
+  "tokens_salida": 62
+ },
+ "05d542ffbef960efe5008ccd54de0f49515b1cf5b471aea558aa30d1f1fb8317": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Colchoneta para yoga. Está en buen estado.",
+   "gancho": "¡Ya llegó! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1123,
+  "tokens_salida": 75
+ },
  "063d438e604149016f93ac2b51a7b7d22a78659d0316e1b563a094f200e47af0": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -490,6 +540,16 @@
   },
   "tokens_entrada": 921,
   "tokens_salida": 204
+ },
+ "067880565991a543a2e3e689c789c648030ab1f2f1534605fb20d77d03baf306": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una lámpara de escritorio led",
+   "pide_medicamento": false,
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1157,
+  "tokens_salida": 36
  },
  "06a9700ae8ee02c2236ddfed10f2acee3f5162a4d1a2be991d7d5f005530797e": {
   "modelo": "gpt-6-luna",
@@ -524,6 +584,24 @@
   "tokens_entrada": 891,
   "tokens_salida": 203
  },
+ "06edd9f372cbe341318541b086694809cb4dc40225bef6060bb49de03cc763ea": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un escritorio para trabajar desde casa",
+   "producto": "un escritorio compacto de madera para hacer tareas y trabajar desde casa, en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1259,
+  "tokens_salida": 90
+ },
+ "07a15be2f5d6d904e9cf0960f36132a5d4e21b5b5e05cd2a9923897a2c5a0d55": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 588,
+  "tokens_salida": 41
+ },
  "07af453a44085173cd45e8ee10fb1d6876aa524102021c438025919bc1552c0e": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -534,6 +612,14 @@
   },
   "tokens_entrada": 406,
   "tokens_salida": 59
+ },
+ "0881a5f38cd58293c41a71c10ec7ad97c601bb08c28b0c5719d6bb7467baeec0": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 565,
+  "tokens_salida": 115
  },
  "08c1ae263e536fef1d9b73e935fdff113ecfe7bf434b74432bd296ec981fe6c4": {
   "modelo": "gpt-6-luna",
@@ -567,6 +653,52 @@
   },
   "tokens_entrada": 405,
   "tokens_salida": 64
+ },
+ "0990a064522291035543ceaaa698fea0fd1fcc6e5ee3c65c97522a6734caa239": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una pantalla externa de 24 pulgadas para tu computador",
+   "producto": "un monitor LED Dell de 24 pulgadas y resolución Full HD, en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1253,
+  "tokens_salida": 98
+ },
+ "09a15b19d1803451b94bcda5ad8a96b80395517613172d4a0823cf4551afc782": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una pantalla externa de 24 pulgadas para tu computador",
+   "producto": "un monitor LED Dell de 24 pulgadas, resolución Full HD, en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1283,
+  "tokens_salida": 49
+ },
+ "0a3b13e050a09296145a3b668e9e9ab2001886b84d56f2ddaf9a641365000b30": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 543,
+  "tokens_salida": 42
+ },
+ "0a9f90da1a91e2d3aa4e16e31f9dcaf101a31c3bb4103cea7b09bbcc0679064c": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 584,
+  "tokens_salida": 16
+ },
+ "0aa0f472fd32ff11bf7a7b4701c2f2a599256c10f73af135dacb2c46988abb4d": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un mouse óptico inalámbrico",
+   "pide_medicamento": false,
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1158,
+  "tokens_salida": 37
  },
  "0b065de873ffa9a5b4b5023f8b83403819124d4bf9f5c1cc2ff308cd815f2066": {
   "modelo": "gpt-6-luna",
@@ -697,6 +829,24 @@
   "tokens_entrada": 2008,
   "tokens_salida": 1065
  },
+ "0b58af6930fe8190bc33245a5d4f426bc3acd0689c8d479154fe7ec74ddaad28": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 573,
+  "tokens_salida": 43
+ },
+ "0bcd2008584ada8ad3734633f43c207ecbc98565bbd8d3d5683d89a25631078e": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una lámpara de escritorio LED",
+   "producto": "una lámpara de escritorio LED en buen estado",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1296,
+  "tokens_salida": 38
+ },
  "0c5d5ca727721111c061478979633bdcb591abed4e82e616c73483e97ad28b9d": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -771,6 +921,14 @@
   },
   "tokens_entrada": 1395,
   "tokens_salida": 450
+ },
+ "0cccd6392dca4949955ea2b8f3dfe21bdfd9595fbb4a1852b6310163d0776e37": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 498,
+  "tokens_salida": 43
  },
  "0cf52477d5290381618b4e6443641f1322346b4bcb2d2383a5a2509a7fec1f40": {
   "modelo": "gpt-6-luna",
@@ -976,6 +1134,14 @@
   "tokens_entrada": 1931,
   "tokens_salida": 780
  },
+ "0d785eff390abe8211424314a48b4934c3a267d55c73ac0c4e703650d61cb804": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 498,
+  "tokens_salida": 34
+ },
  "0dea5dab648c4e1818121c7e1510a640fcce60ebb9d50a9e548a7ed4dbba8c79": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -1115,6 +1281,22 @@
   },
   "tokens_entrada": 406,
   "tokens_salida": 56
+ },
+ "0fe72b3db57b1e5645c75a3baae1fb80850d3d5ff054798bb57d55f161e502ef": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 605,
+  "tokens_salida": 53
+ },
+ "0febb983c1e193299aa04eba9bd750e859d165b299887a5f810f12e4c6e285d3": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 605,
+  "tokens_salida": 61
  },
  "1060c55ab5447c7733be53b52ba2b67d7c0eebf6bea32874b7110b5fe125f3b6": {
   "modelo": "gpt-6-luna",
@@ -1407,6 +1589,14 @@
   "tokens_entrada": 405,
   "tokens_salida": 59
  },
+ "13c6e5aec107b04babb7f9bcd055f7c3a8e1927938b4e3825b83a5ad35f3f90d": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 547,
+  "tokens_salida": 42
+ },
  "14051da19439347ac9abf48cd95f8e1d83da2a009531a2d409160b0b4a40719d": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -1428,6 +1618,14 @@
   },
   "tokens_entrada": 406,
   "tokens_salida": 69
+ },
+ "16038bc18f4d503abfbb878a1981889614cd3bf93230000089ea4ba75e4824f1": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 571,
+  "tokens_salida": 16
  },
  "16a36762976e389b33dd112873ceae1f881c12872a14569c666e6a0c5ae25d41": {
   "modelo": "gpt-6-luna",
@@ -1621,6 +1819,14 @@
   "tokens_entrada": 2058,
   "tokens_salida": 797
  },
+ "172b4b2a9df43ce60446de3b3f285229aaa685d5a3dccee88fbd3b9522efb8f0": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 581,
+  "tokens_salida": 33
+ },
  "184063d1da0fd30606667f8a6564497164bc97695aac47c4e9992a34811fa41e": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -1696,6 +1902,16 @@
   "tokens_entrada": 1396,
   "tokens_salida": 474
  },
+ "189eb05728fbc2b18f22e4d9ce04437ecdeda56db8d5a94ca19bd51cce12cadb": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Mancuernas ajustables. Están en buen estado.",
+   "gancho": "¿Buscabas mancuernas ajustables? 💪",
+   "pronombre": "las"
+  },
+  "tokens_entrada": 1122,
+  "tokens_salida": 117
+ },
  "18a430ddb27481f08414aeb0adee085e7b26d861ae4e46fc6595fe54b9e1bb09": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -1746,6 +1962,14 @@
   },
   "tokens_entrada": 1110,
   "tokens_salida": 349
+ },
+ "1aad975814906dd0cd8da1ebe6a5d4ccd38b2b87bff30928b327c6b7aca64510": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 551,
+  "tokens_salida": 98
  },
  "1aaffcb146e0e39b5e9f50e0d74efb4f11d59195d1d1ee30ad13a2b45f810de3": {
   "modelo": "gpt-6-luna",
@@ -1821,6 +2045,52 @@
   "tokens_entrada": 405,
   "tokens_salida": 53
  },
+ "1b67e91a7d2207a252d395dc612fb0cdb88b57a960fb10198c607fa8c1283fae": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 596,
+  "tokens_salida": 43
+ },
+ "1c55e4ec32f761c6d0af50c0fbeeb058485b2864866f7bbbc22f6bf7511e08c2": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Estantería metálica. Está en excelente estado.",
+   "gancho": "¿Buscabas estantería? ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1072,
+  "tokens_salida": 43
+ },
+ "1c5a86a3d98cc93a88ab36a421d8e3d089da5e5033f791919d239012193eeb59": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 549,
+  "tokens_salida": 108
+ },
+ "1d877e51a6e8149f6d387654b46c9f97c4fb7e8c0737653f2c66fe6e745b9795": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Escritorio de madera. Está en buen estado.",
+   "gancho": "¿Buscabas escritorio? ✨",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1070,
+  "tokens_salida": 71
+ },
+ "1dd1d5f79a3ea44f54cb3c6c450aa82baa59987343931038c115cae194e87c13": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Archivador metálico. Está nuevo.",
+   "gancho": "¡Cuando los papeles se toman el escritorio! 📂",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1125,
+  "tokens_salida": 121
+ },
  "1deaee06bac159ac94675e33ff4917bb22e515991086e05fc03be05026b3aeaf": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -1831,6 +2101,40 @@
   },
   "tokens_entrada": 404,
   "tokens_salida": 59
+ },
+ "1e337c373e1b2fbc3b3d3e4bc1fe86f37a1409ee0ee696e832d6a0810c82d622": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 550,
+  "tokens_salida": 43
+ },
+ "1e936e4097556a5d94b6e8ac0a578bea5b66b6cd242e97abf4b07ac8a674bab7": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 540,
+  "tokens_salida": 59
+ },
+ "1f1d9e854ff47cfb6119cbe9cd504311ccf487a6e5d0061ae5d139a52d4fd53f": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 545,
+  "tokens_salida": 38
+ },
+ "1f58023f4ab7a13b880b30537cec3b5b0f545d90e84e8279b058a5ddb0be3628": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un escritorio pequeño para estudiar",
+   "producto": "un escritorio compacto de madera para hacer tareas y trabajar desde casa, en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1288,
+  "tokens_salida": 95
  },
  "1faedf0b268ee13a5adcc7d4bab11b4b75fc90f7a9579f5dd87d79658d696fe8": {
   "modelo": "gpt-6-luna",
@@ -1961,6 +2265,24 @@
   "tokens_entrada": 1953,
   "tokens_salida": 800
  },
+ "1fdf6986b4ff3203cdb78ce092b3f44b9afb8ae9fccf8ff33fe1e49561efa1a9": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un mouse óptico inalámbrico",
+   "producto": "un mouse óptico inalámbrico que está en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1267,
+  "tokens_salida": 99
+ },
+ "20e296572095e60c2a3ff26f74cde99a909dc2d9dfaa148f8f6edaacab44a5fa": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 543,
+  "tokens_salida": 48
+ },
  "2119a77a71b056d0bb248849f805405e488fd3d13f52c67e9e1a8a9dc05c67f4": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -2090,6 +2412,22 @@
   "tokens_entrada": 1935,
   "tokens_salida": 789
  },
+ "21464b8496f8c83a0d42998ff0d6cf89e049b161ce15697fedc71229a4c40232": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 584,
+  "tokens_salida": 45
+ },
+ "219e32dc5811522e0db2663269b9fe570c1d592188d225ce924a863131611ad2": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 540,
+  "tokens_salida": 60
+ },
  "2201a578f38cd81e56e72139d5912a47f6fd5c2f419ac8f3a672eb99b878b269": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -2100,6 +2438,22 @@
   },
   "tokens_entrada": 406,
   "tokens_salida": 73
+ },
+ "2234db2e96b78c9d16aa5664337c89f81b07e0a437b36bb62fb901dd3d005ce6": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 545,
+  "tokens_salida": 60
+ },
+ "226c7a94c6600fa3095515c51912739722ea707da8e108c21f84311085624d92": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 541,
+  "tokens_salida": 33
  },
  "22babc67702cacc6615e6ccc472ee8da9094f130764c66f35a4c953c44b00e81": {
   "modelo": "gpt-6-luna",
@@ -2335,6 +2689,32 @@
   "tokens_entrada": 1705,
   "tokens_salida": 711
  },
+ "230156c390b817410519f4958bd28421e74659f85a065184e38e6a5c95af82d1": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Escritorio auxiliar. Está en buen estado.",
+   "gancho": "¿Organizando tu espacio? ✨",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1125,
+  "tokens_salida": 98
+ },
+ "23309d4a929d2b65ac5bfbbffa2fdfce5cc16b8e31930772f159dad6a9adff52": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 545,
+  "tokens_salida": 38
+ },
+ "23e268cd72f01a04649ef6f1645a54156ced3d2a729cc0f8bcbe9f2084f5d80d": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 546,
+  "tokens_salida": 40
+ },
  "2567be8ca8d2c18e1d118df89fb327926e2293474d428fa903187cd795476360": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -2345,6 +2725,30 @@
   },
   "tokens_entrada": 403,
   "tokens_salida": 56
+ },
+ "25972edf774410ff24cd77dc1d70c9bddce7d9b2e001e0106d507a38fb41e3c3": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 545,
+  "tokens_salida": 49
+ },
+ "25e855fe4d2b8304acd2c1a56e164479eed8d39d54b28ca53f8d5f808efed12d": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 598,
+  "tokens_salida": 58
+ },
+ "25f6d2e44c3aff9bd8a052fae7be7a4b3bed5ff71c70de6ac8af356355087522": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 564,
+  "tokens_salida": 39
  },
  "2667f28803c0e8a29fdbe8c158344a143ba544acabc82e8b485e861b10278621": {
   "modelo": "gpt-6-luna",
@@ -2475,6 +2879,14 @@
   "tokens_entrada": 1971,
   "tokens_salida": 957
  },
+ "2679ca8cc9a0b3502974728491f8a80d79cf92e946f1636aad182ca278850af7": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 548,
+  "tokens_salida": 40
+ },
  "268158d7b63072ac8f561163a652f72385e5ec7fa2e50fa5480c793da93d7706": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -2604,6 +3016,68 @@
   "tokens_entrada": 2089,
   "tokens_salida": 830
  },
+ "26ccd5d12abe062be9f186faad3e45dad09ff2f7c07609b8265a412a7cdcb194": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una mesa de comedor para cuatro personas",
+   "pide_medicamento": false,
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1158,
+  "tokens_salida": 37
+ },
+ "272efece5df86d34341c6e5b192f3d5841605c38f53e90c9ef615b8300068262": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Estantería metálica. Está nueva.",
+   "gancho": "¿Buscabas estantería? ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1118,
+  "tokens_salida": 88
+ },
+ "273e5c2cd26b821e52525147287a8209bc10d783b6c1541cc68ce6fda07ab073": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Mouse óptico inalámbrico. Está en buen estado.",
+   "gancho": "¿Día frente al computador? 🖱️",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1127,
+  "tokens_salida": 92
+ },
+ "274ee043c38a4bcb8a1888352a0f6240545f2af5e936e0d2d006ae3d1badc648": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 562,
+  "tokens_salida": 66
+ },
+ "276010e2ea47d773239e3479f21c5f6e55377991e75656ba94660244f4780fa3": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 496,
+  "tokens_salida": 35
+ },
+ "279b9506aecc1976e63bc2c68263fb2639df6040c55cf0b0cbb89b0496dfa5f5": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 553,
+  "tokens_salida": 55
+ },
+ "27d2751f177dc0173d967a86b5c13976824eb3c0266382f10fe51228af1a1504": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 585,
+  "tokens_salida": 53
+ },
  "27d310aea3a6e680dbd7df84c64e52b6ddb1998fd94dbe6fdf113b42b568e3de": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -2626,6 +3100,16 @@
   "tokens_entrada": 405,
   "tokens_salida": 53
  },
+ "280209ce99fe743f882366e61cc61075e88ca00e73f2f0d9c876517f00b3f99d": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Patines en línea talla 39, con ruedas cambiadas hace poco. Están en buen estado.",
+   "gancho": "¡Para quienes patinan! 🛼",
+   "pronombre": "los"
+  },
+  "tokens_entrada": 1124,
+  "tokens_salida": 122
+ },
  "281a1c3a620d99bed516df852543f20f2d48b8e8b31fc6f1a376d50c7c2739f6": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -2636,6 +3120,26 @@
   },
   "tokens_entrada": 405,
   "tokens_salida": 60
+ },
+ "2833511bc657bb01b06620a25f7756aa13322fb71f26bbe3472c5d4d2ae3f0d4": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un casco de segunda para moto",
+   "producto": "un casco de motocicleta usado, con visor transparente y en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1276,
+  "tokens_salida": 43
+ },
+ "283c23aafd40ad343159842b198129b2d22a9c87232a6673b76855f5b22005b5": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Lámpara de escritorio LED. Está nueva.",
+   "gancho": "¡Para quienes buscan una lámpara de escritorio! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1119,
+  "tokens_salida": 140
  },
  "28434f98ad27e72616f36ee6c5cf62a33b6f3be7b9e815639f80410f90a7573c": {
   "modelo": "gpt-6-luna",
@@ -2658,6 +3162,14 @@
   },
   "tokens_entrada": 404,
   "tokens_salida": 63
+ },
+ "290264599eddfae00f263e8dcd8839bbcf16e0f104b8786b758ecddf44f99aa0": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 555,
+  "tokens_salida": 70
  },
  "2913408c9bb1b29cd3d8c540c16de704daef944485a1fcc829d274c118c97d6e": {
   "modelo": "gpt-6-luna",
@@ -2862,6 +3374,16 @@
   "tokens_entrada": 403,
   "tokens_salida": 69
  },
+ "2bb4abd8aa5adeaa3e44ad70bd62f38edb47aa430219472dae8620d526d9f38a": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Colchoneta para yoga. Está en buen estado.",
+   "gancho": "¡Para quienes practican yoga! 🧘",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1118,
+  "tokens_salida": 91
+ },
  "2bfb74ff3bcee24b24e1a27f3237b7a02fc8abd2b37e17fbb6819de0ec78d8ad": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -3034,6 +3556,32 @@
   },
   "tokens_entrada": 2051,
   "tokens_salida": 726
+ },
+ "2d6733194c4e59b173a36c211628d6a09a645add431e5bede022cd144cddbe77": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 543,
+  "tokens_salida": 41
+ },
+ "2dde2182dde344f9686f3fd3c0e08f552233c59ddb543fca94a42cb9c19c3420": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 547,
+  "tokens_salida": 82
+ },
+ "2de648a2e145f80a91f1cca0b2ec03c4d3f5e73558068ab0d640dd7bc771dd55": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Mancuernas ajustables. Están en excelente estado.",
+   "gancho": "¿Buscabas mancuernas ajustables? 💪",
+   "pronombre": "las"
+  },
+  "tokens_entrada": 1121,
+  "tokens_salida": 144
  },
  "2e271b837f997b7d6a99a8c1d97e9df6996425d34874c48eabd1be4e49f29d6f": {
   "modelo": "gpt-6-luna",
@@ -3293,6 +3841,22 @@
   "tokens_entrada": 2090,
   "tokens_salida": 883
  },
+ "2ed44469ba193a5689d038a727c5d7ca8f3c927cf0bf42bb5be70375b4b36eae": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 590,
+  "tokens_salida": 42
+ },
+ "2edbd2a86960c6f37859e07f53ffa78130a805e78d53c009071035338d1a887d": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 548,
+  "tokens_salida": 77
+ },
  "305d105d1f06db81941eefcef21fcba01fa1c7b2f29670008d476094d9d07dfc": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -3433,6 +3997,22 @@
   "tokens_entrada": 1957,
   "tokens_salida": 729
  },
+ "310060af6687028af5ae8cca7de2aafcdf1c3ae28bd66a53b10a7e478ee55f6c": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 548,
+  "tokens_salida": 82
+ },
+ "31f7d0a02087c84a44549e80346ca0e2c62fb5ae0571b1ea4126ddeb45ff8a44": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 588,
+  "tokens_salida": 41
+ },
  "3311cd7ee402763d5eac3200c03f232a12fd9b6f0f0bdf0b20485d9901ecbf67": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -3562,6 +4142,26 @@
   "tokens_entrada": 2058,
   "tokens_salida": 891
  },
+ "332cb2afc1bbe4ad5191cb1c586cfbc06952fb6096e167e9edcb9526d94a384c": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una laptop Lenovo que funcione y tenga al menos 8 GB de RAM",
+   "producto": "un portátil Lenovo ThinkPad con 8 GB de RAM y SSD de 256 GB, en buen estado; según su dueño, enciende y funciona bien",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1265,
+  "tokens_salida": 169
+ },
+ "335164309fcac01fd6547cdcfd82cf5286cc6636231c6b0f2de7adeedb9bc0de": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un tablero acrílico",
+   "pide_medicamento": false,
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1158,
+  "tokens_salida": 35
+ },
  "3456d0c8af1d6c49a7b1f4a1ad26f2dafdc3c6bf9591dac7145618a52dfdf0fd": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -3612,6 +4212,60 @@
   },
   "tokens_entrada": 1053,
   "tokens_salida": 313
+ },
+ "348efac5b09d5d1771424d5c6e124445abd489689746313c52aec2fe7cc558a6": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Bicicleta infantil rodada 16, para niña o niño. Está en buen estado. Según su dueño, los frenos funcionan.",
+   "gancho": "¿Buscabas bicicleta infantil? 🚲",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1120,
+  "tokens_salida": 147
+ },
+ "349ae3fee28e216b82cfd7fb790bf8e7bb68a7256db72c21ef8df0713e04769d": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 550,
+  "tokens_salida": 49
+ },
+ "34aa4c9300da62409e4d5d95165b1b0f692b975d877e15094fb478481d272c82": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Raqueta de tenis. Está en excelente estado.",
+   "gancho": "¿Pensando en una partida de tenis? 🎾",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1124,
+  "tokens_salida": 105
+ },
+ "35935532e1c95df513e039864cdc2f74eb6492c7d6b1c58c0646dbadab668f2a": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 424,
+  "tokens_salida": 130
+ },
+ "362f09a3693f22838ca7e33f4cef992a2b47c48669a6381c78ca882e7e5589c5": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 591,
+  "tokens_salida": 49
+ },
+ "3758dc8f06452923526c6fc51854c15ad113e7bdfabd633b59f418a4b71f4362": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Estantería metálica. Está en excelente estado.",
+   "gancho": "¡Para quienes quieren una estantería! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1123,
+  "tokens_salida": 122
  },
  "38ab5e0d2913919879159f741ffb3584b39470cd75b7f5b3c8aab1c44afea377": {
   "modelo": "gpt-6-luna",
@@ -3805,6 +4459,16 @@
   "tokens_entrada": 1208,
   "tokens_salida": 428
  },
+ "393e664ce23e64ffd308414a43628e621cf72b470a9d95e8a658c0b252f6659c": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Mesa de comedor para cuatro personas. Está en excelente estado.",
+   "gancho": "¿Buscabas mesa de comedor? ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1121,
+  "tokens_salida": 89
+ },
  "3ab98596383f4c4965a9ec21e16774c14dd3613364eae9681963b8cca9680425": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -3878,6 +4542,40 @@
   },
   "tokens_entrada": 407,
   "tokens_salida": 56
+ },
+ "3b58a62bc1dc3f8062aee80e044911dda147053ed88fe0dfc3a4be71a23e5c26": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 540,
+  "tokens_salida": 42
+ },
+ "3c83151f2e4cab3b7d1aa966152736ab30eeb2160b91234ee87c81226835ed0e": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 548,
+  "tokens_salida": 76
+ },
+ "3d57a2cbd606eab3519f9d29830fe31a372c78eec06cce98b0142620b0b2498b": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 544,
+  "tokens_salida": 51
+ },
+ "3d8351e90220ce5322cdb1170b1860cdbabd2be5261354f3b8d817d0b2fcc1cf": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una laptop Lenovo que funcione y tenga al menos 8 GB de RAM",
+   "producto": "una laptop Lenovo ThinkPad con 8 GB de RAM y SSD de 256 GB, en buen estado y que, según su dueño, enciende y funciona bien",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1295,
+  "tokens_salida": 159
  },
  "3d981f6574d1b4997addfd69c33744b633e11cc8c0a7ed265813968b59dc642e": {
   "modelo": "gpt-6-luna",
@@ -3953,6 +4651,60 @@
   },
   "tokens_entrada": 1427,
   "tokens_salida": 515
+ },
+ "3e4f2c215524d6eb3e680cfd0552c7d0adb6dba705f15bde2939c03525f635e4": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 471,
+  "tokens_salida": 42
+ },
+ "3f33d9e2e9fdd72908be07bffa45ddcaabb57dd422cb7b4089d2905948f36bfb": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 598,
+  "tokens_salida": 43
+ },
+ "3fb20fac4dd6ee57c2559b9494b0315160e6aaddbe77040576e55668e6644665": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un monitor Samsung de 27 pulgadas",
+   "pide_medicamento": false,
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1157,
+  "tokens_salida": 37
+ },
+ "3fd044c1e2868307fefcb5b1c768dd065ad83670b140a1fb58fb5e424a6df1e4": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Mancuernas ajustables. Están nuevas.",
+   "gancho": "¡Ya llegaron! 🎉",
+   "pronombre": "las"
+  },
+  "tokens_entrada": 1125,
+  "tokens_salida": 90
+ },
+ "3fe42cd3c14bd754d853fecb59ea148291e3b26950bbdc361f9ccb562634b029": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Escritorio auxiliar. Está en excelente estado.",
+   "gancho": "¡Miren lo que tenemos por aquí! ✨",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1122,
+  "tokens_salida": 92
+ },
+ "40349b489beec798f44662f9a9e0fa388443de565d823ae60dc5a3980d33caa7": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 551,
+  "tokens_salida": 45
  },
  "40acd23997daf6390e0c3e9079cedfe9dfbbc316b228068d9befb28754a77c28": {
   "modelo": "gpt-6-luna",
@@ -4223,6 +4975,16 @@
   "tokens_entrada": 1931,
   "tokens_salida": 789
  },
+ "41e26f249dc67f2ef763ec9c47d047f8ad21b91d608e0d778540927faeac5482": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una silla cómoda para trabajar muchas horas frente al computador",
+   "producto": "una silla de oficina regulable en altura, con apoyo lumbar y en excelente estado",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1263,
+  "tokens_salida": 125
+ },
  "41f1c77173fd96943323dd7adff9400bae32275244db0cf247ddbddc69979877": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -4351,6 +5113,26 @@
   },
   "tokens_entrada": 2045,
   "tokens_salida": 775
+ },
+ "41fa5a492c4d650b641eabe30d3b17be9dec8b614ef193ef92b147e7e0da4a7a": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Lámpara de escritorio LED. Está en buen estado.",
+   "gancho": "¿Una tarde de pendientes en el escritorio? ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1126,
+  "tokens_salida": 96
+ },
+ "42581789f036ef0bce2133e64800b23e3a4fb0e1ec142270041e6725277c0374": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Cuna de madera para bebé con colchón. Está en buen estado.",
+   "gancho": "¡Ya llegó! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1108,
+  "tokens_salida": 43
  },
  "4259b70d8a0160b24b97d403140899321af14ca7c744cf7f60018c7e526ae6ae": {
   "modelo": "gpt-6-luna",
@@ -4492,6 +5274,34 @@
   "tokens_entrada": 404,
   "tokens_salida": 65
  },
+ "43fabd0798e1421f5a9d8a5005571a62b803f5d361db9e53990376b35b3f3185": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Patines en línea. Están en buen estado.",
+   "gancho": "¿Buscabas patines en línea? 🛼",
+   "pronombre": "los"
+  },
+  "tokens_entrada": 1118,
+  "tokens_salida": 45
+ },
+ "4438eed7eda782a10f54035410e4aa4611f745f59d7d22d72bc886a299faa25c": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 553,
+  "tokens_salida": 75
+ },
+ "449cc169d4bb446cc47fc9f6a2fc2ce66a1ade33d3a4043b45fea3068066564a": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Bicicleta estática. Está en buen estado. Según su dueño, funciona bien.",
+   "gancho": "¿Buscabas bicicleta estática? 🚴",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1062,
+  "tokens_salida": 105
+ },
  "453424aa8a73a275bee77f12754e2dd979fcafdf119b7b4d01f61e653b07d871": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -4566,6 +5376,14 @@
   "tokens_entrada": 403,
   "tokens_salida": 65
  },
+ "459e8d0bf01c695b0502b74465985e40441b7f04aa30e6c70f203119906a6a91": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 496,
+  "tokens_salida": 35
+ },
  "46363aab471133647a2cde888be26f898d772a662650d3a2ce56b292982fe994": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -4576,6 +5394,24 @@
   },
   "tokens_entrada": 407,
   "tokens_salida": 64
+ },
+ "465a5a7cf6dc3989c5fa3b233246abb3b16953d6a33cddcae2492b5447d41b52": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Organizador de escritorio. Está en buen estado.",
+   "gancho": "¡Mira lo que llegó! ✨",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1123,
+  "tokens_salida": 41
+ },
+ "47708012a4951ee9ec45a73ceb29c81b8e65be58cf2bdc4c6cb37967f849a14f": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 565,
+  "tokens_salida": 69
  },
  "47c63cfadf3329652f78705ba20e2c64266697f5189b1416986c36d6a38a6757": {
   "modelo": "gpt-6-luna",
@@ -4588,6 +5424,22 @@
   "tokens_entrada": 404,
   "tokens_salida": 72
  },
+ "47f585d2e9b4cdef400073b09a875dba7a53a621c58f0b227bbbb751f72acc58": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 546,
+  "tokens_salida": 82
+ },
+ "48ac868e4c580ae72b6acaea23e92e32f10fe933bb3d11ca030eb4676fea83e5": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 545,
+  "tokens_salida": 45
+ },
  "48bd04fcfa36b896318e1d67b1ce089893ebc52e65bc1cd35b6cb8216099b838": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -4598,6 +5450,36 @@
   },
   "tokens_entrada": 408,
   "tokens_salida": 65
+ },
+ "492877498cb9f7cd02e9116febd47f597c0c87bb2e2b45993209f9c6c7a23177": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una bicicleta pequeña para que tu hija aprenda a montar",
+   "producto": "una bicicleta infantil rodada 16, en buen estado y con frenos que, según su dueño, funcionan",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1268,
+  "tokens_salida": 217
+ },
+ "4948adf3694e6d3db2fddf96267d4b3a2b4ad94b04c623969b7ae3abdc64f913": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Sofá de dos puestos. Está en buen estado.",
+   "gancho": "¡Mira lo que llegó! ✨",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1124,
+  "tokens_salida": 79
+ },
+ "4a1c7b2547d608eecc409c197fd3ee6ac0f5b7d6ead7a78f7b5812d8e3ef9ba7": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un computador portátil para estudiar",
+   "producto": "un portátil Lenovo ThinkPad con 8 GB de RAM y SSD de 256 GB, en buen estado; según su dueño, enciende y funciona bien",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1255,
+  "tokens_salida": 117
  },
  "4a48662c2b2852e17e7f014c485a2bb160b8af57473e80fc8a6db2d6985c32cf": {
   "modelo": "gpt-6-luna",
@@ -4857,6 +5739,16 @@
   "tokens_entrada": 2083,
   "tokens_salida": 802
  },
+ "4a7201106a8e338a143cc8039af50e2dda720c37ac5b86b7e37b5c930993edf1": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un escritorio para trabajar desde casa",
+   "producto": "un escritorio compacto de madera para hacer tareas y trabajar desde casa, en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1289,
+  "tokens_salida": 92
+ },
  "4b40a15e4b4a3b6614e34f6ba99d0e38fc086b55a82614b65775a6c9dd63eb42": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -4867,6 +5759,14 @@
   },
   "tokens_entrada": 406,
   "tokens_salida": 62
+ },
+ "4bacfa7f6628e6acddad88c652050961c6213f20f16e32405a995d9752babbab": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 619,
+  "tokens_salida": 41
  },
  "4be5db7d609c6ae3108da500277ffe0d7c076b45c051bb15ff53a5201766d904": {
   "modelo": "gpt-6-luna",
@@ -4972,6 +5872,24 @@
   },
   "tokens_entrada": 1793,
   "tokens_salida": 747
+ },
+ "4ca160a37dece479040228e342e36e5f56346c217b8c4e511da79428b95a9e94": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Lámpara de escritorio LED. Está en buen estado.",
+   "gancho": "¡Ya llegó! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1124,
+  "tokens_salida": 40
+ },
+ "4d6a55a093fd84f5ffdf32da06d05a51220f03382f943cd06c66063ef4c3c7d7": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 488,
+  "tokens_salida": 63
  },
  "4dce348edb26d314eea07610dfeb993b6c3d43a752888f80f82894ad2561dc72": {
   "modelo": "gpt-6-luna",
@@ -5112,6 +6030,16 @@
   },
   "tokens_entrada": 405,
   "tokens_salida": 62
+ },
+ "4e120891fb6d5f279c707cf949fb54d1ee50c9b27fda98330491d2d287b97422": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una mesa para que tu hija haga las tareas del colegio",
+   "producto": "un escritorio para computador, con espacio para monitor y teclado, en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1257,
+  "tokens_salida": 100
  },
  "4f6a4c11407962654623a015983685532251fde95e747855109ba10ce77145f2": {
   "modelo": "gpt-6-luna",
@@ -5323,6 +6251,24 @@
   "tokens_entrada": 1704,
   "tokens_salida": 670
  },
+ "511167e6c4b6411e9f88270c35f41475d4b141051db5da215830b04e1763e1bc": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 548,
+  "tokens_salida": 33
+ },
+ "52b971e80b61aa0b8e872bbf7093c61b72d010910fb4642d58931bec118e3b90": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Portátil HP de 14 pulgadas. Está en buen estado.",
+   "gancho": "¿Buscabas portátil? 💻",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1120,
+  "tokens_salida": 83
+ },
  "52cad91253c9bbb22cc23581ae5729ef9c6571a09440ae72db4a6c38e606fbf1": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -5515,6 +6461,24 @@
   "tokens_entrada": 1255,
   "tokens_salida": 371
  },
+ "53f61f3a9e40309167212def4c283e713003e00567ee3a71475609ef11c1698e": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Portátil HP de 14 pulgadas. Está nuevo.",
+   "gancho": "¿Buscabas portátil? 💻",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1120,
+  "tokens_salida": 78
+ },
+ "54bae1b127ba0c56f4a7247c88530a89f04f35a8b1fee228d45abe3d574893b4": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 548,
+  "tokens_salida": 46
+ },
  "54fd6b44b7b1585c31b998fa1f32d68a9757aed7a0e12c9f866d7b16a097bc54": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -5559,6 +6523,22 @@
   "tokens_entrada": 921,
   "tokens_salida": 215
  },
+ "55c855f69365e5da74939d1c14b5ccccbc4f0e6ec88d4b5cdc049238ec06a6a7": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 552,
+  "tokens_salida": 50
+ },
+ "56049101e305bc9dad56b0a68ea69e0da0c9373f3e2cd9ea45f33302817566b2": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 544,
+  "tokens_salida": 60
+ },
  "5658be5fecc2c5d1641a8014dfd664c8086b3aaee6cb4f05446ac0ac3001559f": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -5602,6 +6582,16 @@
   },
   "tokens_entrada": 394,
   "tokens_salida": 54
+ },
+ "57115090b017d5a55891fa9653dc4c1744ed011fe8636667dc51cb3e8d5de857": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Silla de oficina. Está nueva.",
+   "gancho": "¡Entre pendientes y días de oficina! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1125,
+  "tokens_salida": 97
  },
  "581752e5ccec17553063f192c53d29b8b8e5c099a5dfd1b9bd6ccd348bed5960": {
   "modelo": "gpt-6-luna",
@@ -5731,6 +6721,14 @@
   },
   "tokens_entrada": 1968,
   "tokens_salida": 856
+ },
+ "5848fa7869910b78aa9d894c89fb8e92300f78304fe79cd415d66af4d2710b29": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 589,
+  "tokens_salida": 39
  },
  "58df00b18da0d57953f24133c2bb61d96ef1099c96f1c6869feab3d3dd69ec35": {
   "modelo": "gpt-6-luna",
@@ -6001,6 +6999,14 @@
   "tokens_entrada": 406,
   "tokens_salida": 62
  },
+ "599593b3afb2d5df9c87978206333ed0eda84621f0cbdefaa67af6c64819df8e": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 552,
+  "tokens_salida": 48
+ },
  "59b4dc495ced27480288c1d62f2fb7d3ac100a56ace4af577e6e4b1dfa55c050": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -6141,6 +7147,50 @@
   "tokens_entrada": 407,
   "tokens_salida": 57
  },
+ "59fbba8bc84bbf3cad91215f2d5c866debc51aa567dbffa7f28e76232d451f3e": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Casco de motocicleta usado, con visor transparente. Está en buen estado.",
+   "gancho": "¡Para quienes van en moto! 🏍️",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1105,
+  "tokens_salida": 99
+ },
+ "5abab115322989a5704360afc007a75c51d9d692e60adc295c70dfa8dc8c44d3": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 591,
+  "tokens_salida": 42
+ },
+ "5bc5a76ffe63f073789faedd69d9f6192b0b7c1e1329429f1e929cbf107ed962": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 588,
+  "tokens_salida": 42
+ },
+ "5bd3660ae50a1f5fee3253e7d2d2935c65c125ea9d32986ebb163b0d3264545e": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Patines en línea talla 39, con ruedas cambiadas hace poco. Están en buen estado.",
+   "gancho": "¿Buscabas patines? 🛼",
+   "pronombre": "los"
+  },
+  "tokens_entrada": 1078,
+  "tokens_salida": 53
+ },
+ "5bdd8efbc74e0b6dd05354d8caf54df964129230f282ea1ccce742c9640c3335": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 553,
+  "tokens_salida": 78
+ },
  "5be0ea8e3c4362e15289d2d7b48274c57d7642b31bfc22c237f72942a0068241": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -6162,6 +7212,24 @@
   },
   "tokens_entrada": 405,
   "tokens_salida": 60
+ },
+ "5c27c9000de4958d4dd0ae449c327095985a6b28cb7f130709f0905c2016c861": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 555,
+  "tokens_salida": 59
+ },
+ "5c6f018bb44d490046bc52440454e5cc06a63d9918febbe155d39d761d21190f": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Patines en línea talla 39, con ruedas cambiadas hace poco. Están en buen estado.",
+   "gancho": "¡Para quienes disfrutan patinar! 🛼",
+   "pronombre": "los"
+  },
+  "tokens_entrada": 1129,
+  "tokens_salida": 54
  },
  "5ca4d4fca49ac58c96ba32486635d1c4e50c1b080aa9bba06a7464ee65100353": {
   "modelo": "gpt-6-luna",
@@ -6278,6 +7346,16 @@
   },
   "tokens_entrada": 1737,
   "tokens_salida": 676
+ },
+ "5d423b2c1b99ccd3a49ad3cc29e691db57af5179adc563b07584d2e742a0e1bf": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un sofá de dos puestos",
+   "producto": "un sofá de dos puestos en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1295,
+  "tokens_salida": 36
  },
  "5db386d14a0888866742075d58efe36bda5c370828e26996f0626796d004370e": {
   "modelo": "gpt-6-luna",
@@ -6408,6 +7486,16 @@
   "tokens_entrada": 2057,
   "tokens_salida": 831
  },
+ "5e3db58dfae3db4bf668a101ae674c2d24722b5023de8cc741a4982e35b2a25f": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un sofá de dos puestos",
+   "producto": "un sofá de dos puestos que está en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1265,
+  "tokens_salida": 98
+ },
  "5e7298b9ade415c138d84123047488ac214fd1ff406c4096c55cc10c695712c0": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -6536,6 +7624,26 @@
   },
   "tokens_entrada": 2038,
   "tokens_salida": 758
+ },
+ "5f3c40ad62c7e09e598923fcd3059b2e117d723ca894b9e7db05d80c1cefe928": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Mesa de comedor para cuatro personas. Está en buen estado.",
+   "gancho": "¡A reunirnos para comer! 🍽️",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1127,
+  "tokens_salida": 85
+ },
+ "5feecdc60b4277cf26c37b1f1909ad8804bce86bc2f6fbd672535782b72e55a8": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "unas mancuernas ajustables",
+   "pide_medicamento": false,
+   "pronombre": "las"
+  },
+  "tokens_entrada": 1158,
+  "tokens_salida": 37
  },
  "6040ccca2e2ca972c56055f5830085b387632b7b5145ff241a9fef56deb37f93": {
   "modelo": "gpt-6-luna",
@@ -6750,6 +7858,14 @@
   "tokens_entrada": 407,
   "tokens_salida": 54
  },
+ "63b9be04f3b932c094ae77f2933242cefe0542e44f7cc41c2199cbef5b9b182a": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 546,
+  "tokens_salida": 41
+ },
  "63e3e879322e4c981d3c4c2f67d252a2f5f26dc611a6b906140cc315c977b8b1": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -6782,6 +7898,16 @@
   },
   "tokens_entrada": 889,
   "tokens_salida": 238
+ },
+ "6437af82d53953a1623d95f736cc8704f87e33fa3cfa436ed0750429b5b41020": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un organizador de escritorio",
+   "producto": "un organizador de escritorio nuevo",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1295,
+  "tokens_salida": 34
  },
  "643bdf528ad718601e26ef25a94948e0d23109d07da52752bf20695275fd02ab": {
   "modelo": "gpt-6-luna",
@@ -6873,6 +7999,62 @@
   },
   "tokens_entrada": 402,
   "tokens_salida": 69
+ },
+ "64dc7c19797ba3d9bb398a6f746664fb565737619f93b042dd1a9ade59ceb206": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Portátil HP de 14 pulgadas. Está en excelente estado.",
+   "gancho": "¡Llegó! 🎉",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1124,
+  "tokens_salida": 198
+ },
+ "64eb633170b58d710671f012681515dacff53b1ca7b3ee1b1f6bf18ad261f18c": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un sofá de dos puestos",
+   "producto": "un sofá de dos puestos, nuevo",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1295,
+  "tokens_salida": 65
+ },
+ "6503d58fc4945ecda5adc02d9629f5852dc454de83953275bd2eea1f48ed5b08": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Escritorio auxiliar. Está nuevo.",
+   "gancho": "¡Ya llegó! ✨",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1123,
+  "tokens_salida": 79
+ },
+ "664648aa4708fc7b90848aa1b75f631e230559d0536d86082f3a2a238bdb4595": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 549,
+  "tokens_salida": 69
+ },
+ "67ba80971e0bf6c2b5a12241f0db13cf0056247131b03f68aae568f36592e53f": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Tablero acrílico. Está en buen estado.",
+   "gancho": "¡Esas ideas que aparecen de repente! ✨",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1127,
+  "tokens_salida": 94
+ },
+ "67da064ac56852f40575745da6234c2c892b131dc6c6c795580d4baa4e9fe45a": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 550,
+  "tokens_salida": 39
  },
  "67e3684d94e19736432daf9dc073a020102e29461fcc7d51a97465e92e246e27": {
   "modelo": "gpt-6-luna",
@@ -7003,6 +8185,62 @@
   "tokens_entrada": 1936,
   "tokens_salida": 781
  },
+ "688598e685ff5b29c2c97c483e25ba43e3ac08fda189b24b0559e8d878cad3f2": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un computador portátil para estudiar",
+   "producto": "un portátil HP de 14 pulgadas en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1289,
+  "tokens_salida": 38
+ },
+ "6898b33dbe60d4c5f5f974472fd5bbe7c38a8f09592d3d1beeff212698f81321": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una mesa",
+   "producto": "un escritorio para computador, con espacio para monitor y teclado, en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1320,
+  "tokens_salida": 77
+ },
+ "68f28a49036a41c2cb2da905bb0c86304ede1dacd8987f8ae5f9a235daa748ec": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un casco de segunda para moto",
+   "producto": "un casco de motocicleta usado, con visor transparente, que está en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1246,
+  "tokens_salida": 115
+ },
+ "697bb2b5a18473cfe37b7f01d91b2478d023952bd593fa233a369b601b77cc0e": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Mancuernas ajustables. Están nuevas.",
+   "gancho": "¿Buscabas mancuernas ajustables? 💪",
+   "pronombre": "las"
+  },
+  "tokens_entrada": 1121,
+  "tokens_salida": 87
+ },
+ "69c434959358d1e3e486d1b75feeb9077ce78886154d5625a824a0f53182ff10": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 496,
+  "tokens_salida": 37
+ },
+ "69ccdc4dc9649ffb22f146787339f29a22fa7eb2db4dbf18a65596a3ee9415b5": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 587,
+  "tokens_salida": 47
+ },
  "6a4e383899f56d070cc2a1fe9b18d4b232dc8ac357c816e298ef23c8e1d077d0": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -7014,6 +8252,70 @@
   "tokens_entrada": 404,
   "tokens_salida": 66
  },
+ "6a5c25eb536d01a33ee3590ea4e7d7b4b1e85dab19e7f71d4aa793825155a852": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Raqueta de tenis. Está en buen estado.",
+   "gancho": "¡Miren lo que tenemos por aquí! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1119,
+  "tokens_salida": 43
+ },
+ "6b105b0b864b7b1ed880e7c5d4089e6703abb2d02a11f2f15062d2de44156cc3": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 582,
+  "tokens_salida": 42
+ },
+ "6b5cc1162224136ccfbcad75cec282bb06f615564f62ef4fa2636561d768f581": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Patines en línea. Están en buen estado.",
+   "gancho": "¿Pensando en una tarde de patinaje? 🛼",
+   "pronombre": "los"
+  },
+  "tokens_entrada": 1123,
+  "tokens_salida": 106
+ },
+ "6bbf39908ec9e29011e8612ca3383678b13173646055ca1e8b6573be7e271c40": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 546,
+  "tokens_salida": 75
+ },
+ "6c28575fb0d6f2d1ba528c4e99ec241810d353b0772c6fcc2cbee213e9e807c7": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 546,
+  "tokens_salida": 39
+ },
+ "6c5d3eb90e6460b12bc43fa400f5145bb58cfd5728a88e3a7e57bc8160823391": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un escritorio pequeño para estudiar",
+   "producto": "un escritorio compacto de madera para hacer tareas y trabajar desde casa, en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1258,
+  "tokens_salida": 85
+ },
+ "6ca7c825ad321f072608df3976ef6e5e89f27eabaffa5da5173a1c3f76662107": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un mouse óptico inalámbrico",
+   "producto": "un mouse óptico inalámbrico nuevo",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1297,
+  "tokens_salida": 38
+ },
  "6cc6aeb55a52cab9ff4a011b979532bbbd0dbb12f492a02a31994f67c83addce": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -7024,6 +8326,24 @@
   },
   "tokens_entrada": 405,
   "tokens_salida": 54
+ },
+ "6d31f98e6349ae9de3b5d3a65e91d75a34363613183ed790c2d683ff1fa6f215": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Mancuernas ajustables. Están nuevas.",
+   "gancho": "¿Buscabas mancuernas ajustables? 💪",
+   "pronombre": "las"
+  },
+  "tokens_entrada": 1121,
+  "tokens_salida": 94
+ },
+ "6d3514015c78859f6901eeaadc7c0743c034f59428d78153b1b9a0f9b224a968": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 543,
+  "tokens_salida": 50
  },
  "6e2896364e99c83d68ad72a56c0e5c2320f41619ff17aba11c6b049756d3e65f": {
   "modelo": "gpt-6-luna",
@@ -7154,6 +8474,34 @@
   "tokens_entrada": 1961,
   "tokens_salida": 935
  },
+ "6ee31b6c64515ee5f445b0f66f8273d8324b17a1eeed32c326ccc5958e91fd7e": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Colchoneta para yoga. Está nueva.",
+   "gancho": "¿Buscabas colchoneta para yoga? 🧘",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1119,
+  "tokens_salida": 109
+ },
+ "6ee4b15388e91d59cdd44db1a2953e56be1ceb02bd9fdeae454c6a0476b4daf0": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 564,
+  "tokens_salida": 42
+ },
+ "6fb23b653e1ebe49dc84f2dd8448e84a9ffd608a15521db67ecef78b3d790f99": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un teclado inalámbrico Logitech",
+   "pide_medicamento": false,
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1158,
+  "tokens_salida": 36
+ },
  "6fdb4d4188789047fb0e461fc08b5e061cc5f0a781a2b59ad62f1fbb0fce607d": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -7204,6 +8552,16 @@
   "tokens_entrada": 404,
   "tokens_salida": 62
  },
+ "709ae6ef18be1472cdfffa38b43c5321628afc5f76fa906d58f18a655fc3168e": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Silla de oficina. Está en excelente estado.",
+   "gancho": "¡Miren lo que tenemos por aquí! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1121,
+  "tokens_salida": 129
+ },
  "710de6fd104a98b622c58b9f400376d509841423d153fc3575d4e69eedd91119": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -7231,6 +8589,50 @@
   "tokens_entrada": 809,
   "tokens_salida": 201
  },
+ "71cf1c224845c914f844eab24b76b518768fd6bb389e7bc37ecb97f4c5676f0f": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 475,
+  "tokens_salida": 52
+ },
+ "71d6068a3d2d49c1a933faf25c62b0ad6bba4af40f32e98ec520232344f6f115": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un organizador de escritorio",
+   "producto": "un organizador de escritorio nuevo",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1265,
+  "tokens_salida": 34
+ },
+ "71d6dad88b9a9070d0007fd3ab5f59ffbf30e069ffe40d195d425a60dfe12f68": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 507,
+  "tokens_salida": 56
+ },
+ "720fc14e50831e160db1b5c6940e22ddcfae75daf6b478c33ef28caba6e09114": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 549,
+  "tokens_salida": 44
+ },
+ "724053c306a788e14c32755b88a086a15e96bc37615483c1897591018304fad7": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Lámpara de escritorio LED. Está en excelente estado.",
+   "gancho": "¡Ya llegó! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1125,
+  "tokens_salida": 106
+ },
  "724be51cf961d42928f526839fc83dfae4bb4f11a3eaf76657ae08641f19651d": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -7241,6 +8643,16 @@
   },
   "tokens_entrada": 405,
   "tokens_salida": 65
+ },
+ "73cb92d1976b93c7af33e311eb4921c0aff56bebd7ea6c28d2f7cf1581d2315d": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una mesa para que tu hija haga las tareas del colegio",
+   "producto": "un escritorio para computador con espacio para monitor y teclado, en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1287,
+  "tokens_salida": 48
  },
  "73d191bcba7cf1d78aad68f507ae41f6f801d17624a25d048c259b5d0469a13b": {
   "modelo": "gpt-6-luna",
@@ -7475,6 +8887,14 @@
   "tokens_entrada": 1648,
   "tokens_salida": 852
  },
+ "74fe572f8b9297c3fb8ae18db29c765c17734a8bafed7aa3aa74fbe548b55986": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 550,
+  "tokens_salida": 96
+ },
  "755e410b5eadd70f3d8c0de594855d6dcf7c7d30f5d0e36e94ea08d14d6f5350": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -7507,6 +8927,24 @@
   },
   "tokens_entrada": 921,
   "tokens_salida": 205
+ },
+ "75759521e0dedbb8e2382f0efe047ac9c0f7e145552adab74394e138cc5429ed": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Bicicleta estática para ejercicio cardiovascular en casa. Está en buen estado. Según su dueño funciona bien.",
+   "gancho": "¿Buscabas bicicleta estática? 🚴",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1109,
+  "tokens_salida": 115
+ },
+ "75b1e7938d4d66d7217d51e8a4d2bc71c1c390ca49ae64351e7289b10cfa14b7": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 497,
+  "tokens_salida": 46
  },
  "76c2d3db509d834adda8cc9c0e03486e09785a1e0014fcf73cb5acea7c256ffe": {
   "modelo": "gpt-6-luna",
@@ -7636,6 +9074,16 @@
   },
   "tokens_entrada": 2056,
   "tokens_salida": 813
+ },
+ "76d6dbcb62a2c3ad04a409da5c91061125e8042fae9786d0ec68cbb9924e53b2": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Impresora multifuncional Epson. Está en buen estado.",
+   "gancho": "¡Para quienes buscan impresora! 🖨️",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1121,
+  "tokens_salida": 96
  },
  "76f95d5cc4ea181432e26aaa34fb4aa21e71ad13a21898474383ca347a570db3": {
   "modelo": "gpt-6-luna",
@@ -7968,6 +9416,14 @@
   },
   "tokens_entrada": 1965,
   "tokens_salida": 788
+ },
+ "779ba4a66b29c8029aa56adbbd3df9f21ce46099aa109cc261f3d6c23516aeb9": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 549,
+  "tokens_salida": 81
  },
  "779e6ce653fb3eb6c0fbc5b7806a56c60746e3eaeba5ef3d9bea6aef8dbb8576": {
   "modelo": "gpt-6-luna",
@@ -8406,6 +9862,14 @@
   "tokens_entrada": 1240,
   "tokens_salida": 423
  },
+ "795430a31a4f5259608e5e9af5044b2a0ddc89cee50c415405bb476823292d21": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 548,
+  "tokens_salida": 43
+ },
  "799cc490cc3e31610896a6d9cd1bed4aff7b32f9dbbcfa95c36fccd9652e06a1": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -8521,6 +9985,24 @@
   },
   "tokens_entrada": 406,
   "tokens_salida": 67
+ },
+ "7ac7d9cfded73ae36a6ba35b9d9bab8fa48bcb3c7a6704ac884b4fa3ca8100ea": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Mancuernas ajustables. Están en buen estado.",
+   "gancho": "¡Ya llegaron! ✨",
+   "pronombre": "las"
+  },
+  "tokens_entrada": 1125,
+  "tokens_salida": 110
+ },
+ "7ad33101f957078e94c13c714ec3467badf608c934edfab3570d1cc1d5526dfd": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 541,
+  "tokens_salida": 53
  },
  "7bd9265d05db2d20d7d0385c0f9eef38baf084b8a556e41786fc0cd0bdf24e49": {
   "modelo": "gpt-6-luna",
@@ -8651,6 +10133,16 @@
   "tokens_entrada": 2070,
   "tokens_salida": 846
  },
+ "7c8ef6fd85a9db651e736b90c0c2565b3bb87508ecb52d5b58b71e8643fb24ce": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Portátil HP de 14 pulgadas. Está en buen estado.",
+   "gancho": "¿Buscabas portátil? 💻",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1120,
+  "tokens_salida": 83
+ },
  "7d6a60e33a9c722aae72dfad1340b7211398931786c852c46d01ca6255d63666": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -8661,6 +10153,24 @@
   },
   "tokens_entrada": 405,
   "tokens_salida": 60
+ },
+ "7dd672573ac21d0d02f60c7ebd77b9eda479ffe7ec208a5ed767ebcdfd56db51": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 555,
+  "tokens_salida": 33
+ },
+ "7e322f229b95e4d74cb937c22a10788bba54ddf855930a8b8914e4f48b922810": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una mesa para que tu hija haga las tareas del colegio",
+   "producto": "un escritorio compacto de madera, en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1248,
+  "tokens_salida": 92
  },
  "7e72dcf85ae6f4609ed55e7dd739bd203b0e8e3712fe1c4622c2cf6e9aee8004": {
   "modelo": "gpt-6-luna",
@@ -9251,6 +10761,14 @@
   "tokens_entrada": 402,
   "tokens_salida": 68
  },
+ "8544a14ec23a4df8311d857a427bb1f1a9d1e06e7952af021581bfdb3b8d9ba9": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 554,
+  "tokens_salida": 42
+ },
  "865a4c8e87cf2a753a4b37cc5f045a8eddee8dfad9b83f630ab5a628a359bc69": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -9413,6 +10931,42 @@
   "tokens_entrada": 923,
   "tokens_salida": 206
  },
+ "869be86fcbb03e8923f9fc4b6b3389f7a23bb3c5a11fd500dbf07f2ab871bd12": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 588,
+  "tokens_salida": 43
+ },
+ "86efaf83a3710f1d6a3241d221a721b49ab982ff1eeb47584a8b3164288089a8": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una silla cómoda para trabajar muchas horas frente al computador",
+   "producto": "una silla ergonómica de oficina, ajustable, con soporte lumbar y en excelente estado",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1286,
+  "tokens_salida": 126
+ },
+ "87c301191b7ab6a61c190b9efecf682614309636507399b3c28865771c71efe8": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Balón de fútbol tamaño 5. Está en buen estado.",
+   "gancho": "¿Buscabas balón de fútbol? ⚽",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1123,
+  "tokens_salida": 86
+ },
+ "87f044c95d02037c3c7eb6ccd56cd6575ce5a9d3e3e6b4ef38f30645821331ea": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 549,
+  "tokens_salida": 56
+ },
  "880caaeb0dda22b4be348bca71341c035dbf30a4f2a6b14192bb7d62279ee79c": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -9552,6 +11106,16 @@
   },
   "tokens_entrada": 1935,
   "tokens_salida": 899
+ },
+ "89a39faceaaefb79a5622311eec0cf258ecdd30ac17a01202b4749da842c642a": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una bicicleta pequeña para que tu hija aprenda a montar",
+   "producto": "una bicicleta infantil rodada 16, en buen estado, con frenos que, según su dueño, funcionan",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1298,
+  "tokens_salida": 135
  },
  "8a106b9bea3b5d21a340fe094a7ce40645035827c1d4d81b310508780dc2070b": {
   "modelo": "gpt-6-luna",
@@ -9962,6 +11526,16 @@
   "tokens_entrada": 405,
   "tokens_salida": 64
  },
+ "8d4405d59413ddbcf324816a3e021655458631e7c0b1427d6f5236057defa916": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un sofá de dos puestos",
+   "producto": "un sofá de dos puestos, nuevo",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1265,
+  "tokens_salida": 65
+ },
  "8da5ac1ba58a7197c96955c5b479e6aa1b1494a207a3972074999f72d17be3f0": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -10205,6 +11779,16 @@
   "tokens_entrada": 2045,
   "tokens_salida": 721
  },
+ "8e321cdbf70a2f0db1f59a1441a29725a3a291d445f2bb2d4cbfe54b9ffcd2fe": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Raqueta de tenis. Está en buen estado.",
+   "gancho": "¿Buscabas raqueta de tenis? 🎾",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1117,
+  "tokens_salida": 43
+ },
  "8e95f5921358281833178133383b77201481304c6ff91ffde1dc1f967e7a0f5e": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -10333,6 +11917,24 @@
   },
   "tokens_entrada": 1936,
   "tokens_salida": 712
+ },
+ "8ee1e82e90f0f71a275de254b67a14e46f61d051a3e876cc16d1126cc42f0fd9": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 498,
+  "tokens_salida": 43
+ },
+ "8f546207a4d44bfc8c70b2d8bf132586f22c0a600549dda934448f7a1d10ac1d": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Biblioteca de madera. Está en buen estado.",
+   "gancho": "¡Miren lo que tenemos por aquí! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1119,
+  "tokens_salida": 43
  },
  "903814043481106dbd4f4b990bf56ef5617d824825ea3915553b41611d7fd1ac": {
   "modelo": "gpt-6-luna",
@@ -10592,6 +12194,14 @@
   "tokens_entrada": 2007,
   "tokens_salida": 944
  },
+ "90b552251fe36dcc3ec5c337e50469d1317efc1254bf40c586907b81915f7127": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 583,
+  "tokens_salida": 59
+ },
  "9122d03661b9cb20d6182ff331c986325a6838623f3b6bef0902701083fa5007": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -10653,6 +12263,14 @@
   },
   "tokens_entrada": 1142,
   "tokens_salida": 321
+ },
+ "91ea0df4aedcf4a9d7c45111d9a3de526df12c096d2f14d8188d906ef2cddd25": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 550,
+  "tokens_salida": 45
  },
  "927cb654dd2bcc0b42102cde7a9c5aa2ab227d10f1a29404db5b6e7b39d762c4": {
   "modelo": "gpt-6-luna",
@@ -10783,6 +12401,14 @@
   "tokens_entrada": 1965,
   "tokens_salida": 815
  },
+ "92818d16e50dced9a2b92d6c17e28c895ece683867eb8e8cd8626dfbecbfb949": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 496,
+  "tokens_salida": 45
+ },
  "92a283884aa473bf9c484500824dab4a27909bbfeede0482ebf32c8b28eb3883": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -10911,6 +12537,14 @@
   },
   "tokens_entrada": 1963,
   "tokens_salida": 786
+ },
+ "9307845b9e9a8f08f23175cc11535c3952e9f89df6703153f9f10fceeeaa12db": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 589,
+  "tokens_salida": 47
  },
  "93592b1203782170bb5740521c3e209dad9eaa230d35f15995a9efc8c5ae43ca": {
   "modelo": "gpt-6-luna",
@@ -11213,6 +12847,22 @@
   },
   "tokens_entrada": 1939,
   "tokens_salida": 828
+ },
+ "96d96dfd117c69b2b6d9b0a71032d2565f9c60be14c9ece3d439f4c04a7d07e6": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 579,
+  "tokens_salida": 48
+ },
+ "978abb6c3f4ab959d8c65392518e6eb1ae22625395f6f436adba44bddb81808b": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 578,
+  "tokens_salida": 41
  },
  "97dd23ed9295cae3dbdbd8b36d1958fd585a40930f0f472d490dab6502596635": {
   "modelo": "gpt-6-luna",
@@ -12071,6 +13721,26 @@
   "tokens_entrada": 1426,
   "tokens_salida": 516
  },
+ "9c6425b00ae3cbb7875ca684cde6c0904dbf8b9f94c772c28e1e7b33d85f5c8d": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una lámpara de escritorio LED",
+   "producto": "una lámpara de escritorio LED; está en buen estado",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1266,
+  "tokens_salida": 110
+ },
+ "9c6a66b9f888ecc81661174f99ce1f4db2a978aebc13212a134a1a67e724f53e": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un escritorio para trabajar desde casa",
+   "producto": "un escritorio para computador con espacio para monitor y teclado, en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1282,
+  "tokens_salida": 76
+ },
  "9cba845d39d833a91e94bb3d25fe82164f27ca5c043a0f90ba6d87057cd672f5": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -12081,6 +13751,16 @@
   },
   "tokens_entrada": 404,
   "tokens_salida": 68
+ },
+ "9cecd387a907c2402cc8dcf57ed26ac32dd0a405db7502a5e62235e29baa74fc": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Impresora multifuncional Epson. Está nueva.",
+   "gancho": "¡Mira lo que llegó! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1127,
+  "tokens_salida": 92
  },
  "9d74b276a0a7cb25775d4867ffd13799eff0bf09e742cf8335ede5d4dd1664e1": {
   "modelo": "gpt-6-luna",
@@ -12415,6 +14095,16 @@
   "tokens_entrada": 2050,
   "tokens_salida": 790
  },
+ "9e2ea18af34192e722d2124b3610cccba99955a6d636d9641ef80269fc517624": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un computador portátil para estudiar",
+   "producto": "un portátil HP de 14 pulgadas que está en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1259,
+  "tokens_salida": 98
+ },
  "9e4fb2a9406a1a744cacdcb28ebd0c7bcd5813a52246f1144d44526e2dbb6ec1": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -12425,6 +14115,24 @@
   },
   "tokens_entrada": 404,
   "tokens_salida": 59
+ },
+ "9e765bc95035eb20082e1682ad7fb06ca2002126402fb302b47805733f0f3f61": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 579,
+  "tokens_salida": 44
+ },
+ "9ec436ee8a59efbe620852c05d38c72221307effb5b72ef073b04d220000a31c": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Portátil HP de 14 pulgadas. Está en buen estado.",
+   "gancho": "¡Para quienes buscan portátil! 💻",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1119,
+  "tokens_salida": 89
  },
  "9f2892c5a445479b4f3858e03bd5157eaaf70e8b9478999683c5a7ff35d30a00": {
   "modelo": "gpt-6-luna",
@@ -12739,6 +14447,78 @@
   "tokens_entrada": 408,
   "tokens_salida": 62
  },
+ "a1fd367aeb844a4a806959d2e7edb9cf24c8859bbee3a5e6129d23a8882f48cf": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 581,
+  "tokens_salida": 41
+ },
+ "a2cfe2c0bfe5f3b6a27ea19746ef189d88f07bd91a80a7557020efc18cbc4556": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Silla de oficina. Está en excelente estado.",
+   "gancho": "¡Para quienes trabajan en oficina! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1119,
+  "tokens_salida": 143
+ },
+ "a32123acfa6f84442bfce9f5e61137cfe4dbdff34736c538dad9e6da1b21cc40": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 517,
+  "tokens_salida": 73
+ },
+ "a3b2c2174b8ba75694f9577b218801410288880ae1fd2305e1d021b23ed1d981": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Mesa de comedor para cuatro personas. Está en excelente estado.",
+   "gancho": "¡Miren lo que tenemos por aquí! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1122,
+  "tokens_salida": 132
+ },
+ "a40081477475ad1281996f66f5f356097916efa4f34c01cd5d6cf2ac7ed8e230": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 532,
+  "tokens_salida": 47
+ },
+ "a474062b5c19d5ddc17492a5436e81b290dac68f47cf104f0c95bcdea5368ea2": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 545,
+  "tokens_salida": 43
+ },
+ "a4cd0f5ad41748ad8141aa639966b1c0d9532622b2651a704e9a47c3227b214d": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Bicicleta estática para ejercicio cardiovascular en casa. Está en buen estado. Según su dueño funciona bien.",
+   "gancho": "¡Para quienes hacen cardio en casa! 🚴",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1113,
+  "tokens_salida": 126
+ },
+ "a5b19217127de5b94b29035cb427888c93f10e6b63c47c1eabbce8aca9a65328": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Impresora multifuncional Epson. Está en buen estado.",
+   "gancho": "¿Buscabas impresora? 🖨️",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1122,
+  "tokens_salida": 96
+ },
  "a6406236562d86f3e36949520b74315745b5449281790f3264363960ab91af9c": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -12749,6 +14529,22 @@
   },
   "tokens_entrada": 406,
   "tokens_salida": 54
+ },
+ "a68f8e42007cc379971870ad5e827dc2c25f3b6f19d63b3a4aae2bf23ab4dc65": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 548,
+  "tokens_salida": 81
+ },
+ "a7af82f82c8e492bd55ce03da8e8739416c336569dd87105a181d5d3c1b7f681": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 546,
+  "tokens_salida": 34
  },
  "a826735ff2ab47968a5611d205c495c4cb6b4139e263bf61eb4723d75c6ad88a": {
   "modelo": "gpt-6-luna",
@@ -12855,6 +14651,14 @@
   "tokens_entrada": 1737,
   "tokens_salida": 768
  },
+ "a8ac9deb41c06bcc906ed109074fdb7b2e61c64f4dd6c15312d5c8131e7d6e6a": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 583,
+  "tokens_salida": 40
+ },
  "a90ec7f1ab263bda5e2792d5fa50b8aa9a8c2f676dd911e2f78fb676ea35e941": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -12865,6 +14669,14 @@
   },
   "tokens_entrada": 403,
   "tokens_salida": 59
+ },
+ "a917b04fdbde9c3230fe1bc0251bafa4781725ee67876c5462c359edb85c34fe": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 597,
+  "tokens_salida": 54
  },
  "a939a8b55311eeb5d06b7fd0a7f5ff88131ebf65ab74ae62482ea57d2546898b": {
   "modelo": "gpt-6-luna",
@@ -12982,6 +14794,24 @@
   "tokens_entrada": 1736,
   "tokens_salida": 753
  },
+ "aaf248b6ca867b3360abe58da4789a25aa2789bc2816e914b74fe4a34f3f7bc0": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 584,
+  "tokens_salida": 42
+ },
+ "ab9ee65bf50114b1430a681771da4c892644a77848d332e08f688e813f43cd9b": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Monitor Samsung de 27 pulgadas. Está en buen estado.",
+   "gancho": "¡Para quienes buscan monitor! 🖥️",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1117,
+  "tokens_salida": 83
+ },
  "ac9a601ce8d61784962b00a7e72492ccc4d6ad90045ea314840bdb8af64d1a1e": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -12992,6 +14822,60 @@
   },
   "tokens_entrada": 408,
   "tokens_salida": 67
+ },
+ "aef8cdff250c38180cf745298c62d1a497dd615b3852b456472bade8890f68de": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Mancuernas ajustables. Están en buen estado.",
+   "gancho": "¡Cuando llega la hora de moverse! 💪",
+   "pronombre": "las"
+  },
+  "tokens_entrada": 1127,
+  "tokens_salida": 164
+ },
+ "b0bbc95ec92024d3637cc8c1cd8c3f61c8f05968b5e30c15eee5afc0a29aefe1": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 552,
+  "tokens_salida": 42
+ },
+ "b0c82c9478ed1a88ce38973e5a914f3e8db490b70350e66d6134f41bde8c920d": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Escritorio compacto de madera para estudiar, hacer tareas y trabajar desde casa. Está en buen estado.",
+   "gancho": "¡Ya llegó! ✨",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1121,
+  "tokens_salida": 101
+ },
+ "b26f1ddd0952b6638bc66dd2bf52923d8202779e649ef21a0c6dc06bb4aa1669": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "unos patines en línea",
+   "producto": "unos patines en línea talla 39, con ruedas cambiadas hace poco y en buen estado",
+   "pronombre": "los"
+  },
+  "tokens_entrada": 1269,
+  "tokens_salida": 89
+ },
+ "b3d1da97ce65d30de339958819499afc9b6f7e5ceb877f8b3a2489dcd30f311e": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 551,
+  "tokens_salida": 67
+ },
+ "b4e0de3d4cba5cd279a440b67d6714f60adeef5f15a2de49dd27a749ecf68ad7": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 551,
+  "tokens_salida": 60
  },
  "b512f3256e5459a621cb084bb844624a6f04fcf8af1442f0e4c7f080eeebdbce": {
   "modelo": "gpt-6-luna",
@@ -13380,6 +15264,52 @@
   "tokens_entrada": 1968,
   "tokens_salida": 871
  },
+ "b6c537ba2d13b38e5ce27e2b22e11a217253817f01a350da40abb2276a4258f4": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Portátil Lenovo ThinkPad con 8 GB de RAM y SSD de 256 GB. Está en buen estado. Según su dueño funciona bien.",
+   "gancho": "¿Buscabas portátil? 💻",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1069,
+  "tokens_salida": 103
+ },
+ "b6f6d52a24275797ef6bbb18f9ea5da5d436ee850b2f11fd5d3f003aa80bbf33": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 549,
+  "tokens_salida": 46
+ },
+ "b7260f071f58e1e85c647e299c7648fd0b8ab9b4e090a96cdfb1f91dc395f006": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Impresora multifuncional Epson. Está en buen estado.",
+   "gancho": "¡Mira lo que llegó! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1127,
+  "tokens_salida": 88
+ },
+ "b82f7f305a85dd4786a279748f965ac639abdddff8ac65e34d001aa80346e4f5": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una mesa para que tu hija haga las tareas",
+   "producto": "un escritorio para computador, con espacio para monitor y teclado, en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1241,
+  "tokens_salida": 85
+ },
+ "b8cce51c78eb6b8cbc60ca2687fd7856eeece62b0debd82a0b97169cb188aacc": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 598,
+  "tokens_salida": 40
+ },
  "b952c2d7abcfe3db06333e5bbae0621835a0c87634da03d5596a6a02e1b3b87b": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -13584,6 +15514,16 @@
   "tokens_entrada": 2058,
   "tokens_salida": 752
  },
+ "ba01c50572321855b9efad19a0e524f292a68a98f3e61fdfdd01b12696a8d395": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Impresora multifuncional Epson. Está en buen estado.",
+   "gancho": "¿Buscabas impresora? 🖨️",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1122,
+  "tokens_salida": 82
+ },
  "bbd72dcc6a47496dd63fba30367939789ba216588f9db774dc9e92e8dc88effc": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -13688,6 +15628,34 @@
   },
   "tokens_entrada": 1704,
   "tokens_salida": 625
+ },
+ "bc5e1e6157bcc0180a381bc7f9e560ffb69f41e64cb3f647d220034c3ec01cde": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Balón de fútbol tamaño 5. Está en buen estado.",
+   "gancho": "¡Para los que juegan fútbol! ⚽",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1122,
+  "tokens_salida": 98
+ },
+ "bd23183d7189e46ec2b9209800122ede5037f3a88eeaa265db9fed6cc6e458e0": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Monitor LED Dell de 24 pulgadas, con resolución Full HD. Está en buen estado.",
+   "gancho": "¿Día de mil ventanas abiertas? ¡Mira esto! ✨",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1115,
+  "tokens_salida": 168
+ },
+ "be1313fb4e36831ada11f9d2519e0146b9764d49839daa92b5ceb45e942effca": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 550,
+  "tokens_salida": 44
  },
  "be34f377afee4a5694c7dc336d558b21acf8a679fad9afc6b507299cc43f9b2c": {
   "modelo": "gpt-6-luna",
@@ -14010,6 +15978,26 @@
   "tokens_entrada": 1966,
   "tokens_salida": 769
  },
+ "c01f26d5dd42513bf4e1395aea68344b3cc0dd0600a769aab471ebba1cd60077": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "unos patines en línea",
+   "producto": "unos patines en línea en buen estado",
+   "pronombre": "los"
+  },
+  "tokens_entrada": 1261,
+  "tokens_salida": 66
+ },
+ "c03d45440484ee81e18ecbfca498be8d066cbc19689b31e145305825d2cc8833": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Silla ergonómica de oficina, ajustable y con soporte lumbar. Está en excelente estado.",
+   "gancho": "¡Miren lo que tenemos por aquí! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1112,
+  "tokens_salida": 133
+ },
  "c0b23146bd7ee29475d1a636e898d3b42f96e9ae3362ecd1357562e164ccef8d": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -14172,6 +16160,14 @@
   "tokens_entrada": 2090,
   "tokens_salida": 817
  },
+ "c11c423e9d95b41a3b9d1dae2af27a67afde1469c4d4ec703b91c14ce8fee673": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 586,
+  "tokens_salida": 33
+ },
  "c166e1844248638cdc466b21b17612833fedfcc57d472496277e6d51d90ea1f8": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -14312,6 +16308,14 @@
   "tokens_entrada": 2082,
   "tokens_salida": 919
  },
+ "c2a96bd5a501d0eab7e7806456f7dddc16bcc13e7a3f6b33d0d88b412f353e23": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 586,
+  "tokens_salida": 43
+ },
  "c309ec8bc003879c1f811dd9afc06bb425692769e8d6f0621262017686046ae2": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -14440,6 +16444,16 @@
   },
   "tokens_entrada": 2084,
   "tokens_salida": 925
+ },
+ "c31b2fba7a823c0fb830853dcab935f8a16113efa8905e2c7cbbbbcb80a73f7a": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Organizador de escritorio. Está nuevo.",
+   "gancho": "¡Miren lo que llegó! ✨",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1121,
+  "tokens_salida": 105
  },
  "c3879b64c79da4fa87a8094bff8cc5ff08eb3d1877424f1b2d0abd1a8f67b301": {
   "modelo": "gpt-6-luna",
@@ -14633,6 +16647,24 @@
   "tokens_entrada": 1987,
   "tokens_salida": 813
  },
+ "c486c078e37bb6ac0ef93ba343d411cfc169278fa4b628d058108ce48f7cc3d7": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 598,
+  "tokens_salida": 40
+ },
+ "c4d3aaf3f1960fe4104f5e53f8cc8ebffbe433bd0bd353bde0ea58cabcb5abe5": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Lámpara de escritorio LED. Está nueva.",
+   "gancho": "¡Ya llegó! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1124,
+  "tokens_salida": 84
+ },
  "c509fb95c3e90ff3fcaaead7367c2976b49dafb9025e75aa655bf95fe2e80d61": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -14762,6 +16794,14 @@
   "tokens_entrada": 2050,
   "tokens_salida": 764
  },
+ "c511111327434e63a91a2b1976c3fe423bc5d28d83e15627e0684428f1daaad1": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 545,
+  "tokens_salida": 76
+ },
  "c52ef9f50badb2086cf906003f50e5fde2f68367eedd45ad0e92f9451310faaa": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -14813,6 +16853,14 @@
   "tokens_entrada": 1105,
   "tokens_salida": 316
  },
+ "c7054b51a423b0b14e346a2090edf3a51033c1d1b24774deeb37c24e859481f8": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 548,
+  "tokens_salida": 44
+ },
  "c82b01177924801fc39b47f008af8d7e74a2327376a3b3f93151b353ac332892": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -14856,6 +16904,70 @@
   },
   "tokens_entrada": 408,
   "tokens_salida": 63
+ },
+ "c8f7ed8b31420429ad2e7a6abbf26617631e988912779e8209bc8c112c265349": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Lámpara de escritorio LED. Está en excelente estado.",
+   "gancho": "¡Para quienes pasan tiempo en su escritorio! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1119,
+  "tokens_salida": 207
+ },
+ "ca99dca78443360b4a3539feb170bacf88702e35e64f77e13cc7fbf2600602d8": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 579,
+  "tokens_salida": 39
+ },
+ "cab70c52397afde12693bd3b3db37aeec46b8c42579a060eaa388f1425407003": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 552,
+  "tokens_salida": 50
+ },
+ "cb55cd00bf352145e447f4d4de7fefb0f29eb52bfadd056fd2f1ca7846767a3e": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 578,
+  "tokens_salida": 41
+ },
+ "cbabc6cd4e4c71819c9282ac73424d1e6238ad3e02f1fd1b579546de20f05600": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Balón de fútbol tamaño 5. Está en buen estado.",
+   "gancho": "¡Para quienes disfrutan el fútbol! ⚽",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1122,
+  "tokens_salida": 92
+ },
+ "cbaee66e613463d23629b49bab7240a04a4220fd6c399afc0f7cc4d59ef34ece": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Colchoneta para yoga. Está nueva.",
+   "gancho": "¡Miren lo que tenemos por aquí! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1121,
+  "tokens_salida": 105
+ },
+ "cbb00bc0a5f57facc9120184dc0654a0bbbaa15c86a6f27676803fd67414ef0f": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una lámpara de escritorio led",
+   "pide_medicamento": false,
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1141,
+  "tokens_salida": 36
  },
  "cc4e69f4c685ac15202aaa33fd2fa4afc30eeb6aafedc3dd607e25567bc76be2": {
   "modelo": "gpt-6-luna",
@@ -14993,6 +17105,44 @@
   },
   "tokens_entrada": 406,
   "tokens_salida": 62
+ },
+ "cdbf0b2e5f9529b5939953b6f2681bbc464c3bed59a1decebb321b2205ac17c0": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 473,
+  "tokens_salida": 56
+ },
+ "ced8c898839774ad56860210594b7afeb7b2a14bb34d4024fbe438305ef235d0": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Silla de oficina regulable en altura, con apoyo lumbar. Está en excelente estado, como nueva.",
+   "gancho": "¡Esas jornadas frente al escritorio! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1123,
+  "tokens_salida": 178
+ },
+ "cf0c6723fa399e57790a72c145db221f724c4f498677d88b58f0dcfac6a87ba1": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Balón de fútbol tamaño 5. Está en buen estado.",
+   "gancho": "¿Buscabas un balón de fútbol? ⚽",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1123,
+  "tokens_salida": 89
+ },
+ "cf18336ac3ed745046d5a97e067907f0e295510cf079bce02d0792e58a5f267f": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una mesa de comedor para cuatro personas",
+   "producto": "una mesa de comedor para cuatro personas; está en buen estado",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1267,
+  "tokens_salida": 116
  },
  "cf427a97e15d0f70d2aa1bd5b52684376579096447d7870af163038ebdc5dbd6": {
   "modelo": "gpt-6-luna",
@@ -15274,6 +17424,54 @@
   "tokens_entrada": 405,
   "tokens_salida": 58
  },
+ "d03b8500b5285d6865307dd2c913dc7da3818bf9edb3b36878904b3cdaf71a92": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una bicicleta para hacer ejercicio sin salir de casa",
+   "producto": "una bicicleta estática para ejercicio cardiovascular en casa, en buen estado que, según su dueño, funciona correctamente",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1282,
+  "tokens_salida": 107
+ },
+ "d074fefeb0e6de5f082266b6dca9a74ee652f57899f50b690c277e0bf6fe094a": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Escritorio para computador, con espacio para monitor y teclado. Está en buen estado.",
+   "gancho": "¿Organizando tu espacio de trabajo? ✨",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1116,
+  "tokens_salida": 109
+ },
+ "d14dd8410bd07f8e9ca7ec5368aae91d3b463286b8701afaf95166261ade0c41": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 546,
+  "tokens_salida": 47
+ },
+ "d1cf0b87e732c2d98ae4cd56d855a1f26a9ef1217cc49bc37e038332b683484b": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Patines en línea. Están en buen estado.",
+   "gancho": "¡Ya llegaron! ✨",
+   "pronombre": "los"
+  },
+  "tokens_entrada": 1121,
+  "tokens_salida": 94
+ },
+ "d26243f91e0c11b5d08876376532029856422daea8637877ce0fd2ecdcc554f8": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Sofá de dos puestos. Está nuevo.",
+   "gancho": "¡Miren lo que tenemos por aquí! ✨",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1123,
+  "tokens_salida": 128
+ },
  "d2d0549c08769fec40c5b7b2fb7e7c58093b5a5b7e0cc0cac2dc4a08baa14a1d": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -15336,6 +17534,14 @@
   },
   "tokens_entrada": 1238,
   "tokens_salida": 409
+ },
+ "d57de7ed6132847adfe0ec4e9983ab99b57c30e1ee0989bf339b2c48920e2c10": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 587,
+  "tokens_salida": 39
  },
  "d64c030c98e56246168d8d6c1ee52a398e80f2b9cc51374d48c9c863271b2866": {
   "modelo": "gpt-6-luna",
@@ -15466,6 +17672,14 @@
   "tokens_entrada": 1967,
   "tokens_salida": 917
  },
+ "d68a338bd4085eca5a34d21590322640ad635e9ee90d00ce61568fb226ce41a9": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 544,
+  "tokens_salida": 49
+ },
  "d69507b26c768985e0f750bba7038fefb4c9bb380429cf94375aa78a1e0ebdd4": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -15582,6 +17796,34 @@
   "tokens_entrada": 1705,
   "tokens_salida": 589
  },
+ "d6a65ac22ae0d2d425c038f07ee2108fb5b33fafe402fc491ffb68ca04077df4": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 546,
+  "tokens_salida": 50
+ },
+ "d79365ed84061958b690eaee10a6f4fc10702cec527f9b33ee08277daffb8bd3": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un mouse óptico inalámbrico",
+   "producto": "un mouse óptico inalámbrico, nuevo",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1267,
+  "tokens_salida": 85
+ },
+ "d7f2f6cf2819deb7c4718a4726319078f3b2c59edd40ea81a5472347da4781e3": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una mesa para que tu hija haga las tareas del colegio",
+   "producto": "un escritorio compacto de madera para hacer tareas y trabajar desde casa, que está en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1264,
+  "tokens_salida": 150
+ },
  "d85ae93263c913dd9bcfe23d3c8f3a65e86b66d20ba037d445fb5554e695df6d": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -15656,6 +17898,60 @@
   "tokens_entrada": 395,
   "tokens_salida": 56
  },
+ "da6e0e8eefe17e18d7d82705c3efc0518a56752042beaf82494310316729e63a": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 553,
+  "tokens_salida": 40
+ },
+ "dae2bbb4810a3790a4be4d43bc4341fc0bd706c78a7fa600ef2c37af9264b0cf": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Biblioteca de madera. Está nueva.",
+   "gancho": "¡Para quienes buscan una biblioteca! 📚",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1115,
+  "tokens_salida": 102
+ },
+ "dbd8a9b2a1ff6b29bda67c6d468b85d74aa4ed40c554d5b6fca828213d3e130e": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 550,
+  "tokens_salida": 32
+ },
+ "dc488e8876a2f4b51ea5d9bea9d97e9fdb288da3fb07ab125a9033ccfe7baa01": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 548,
+  "tokens_salida": 55
+ },
+ "dc78ed1e6741338960d08c627f53ad11e6a3ea1670138e892b2cf14226d180b7": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Lámpara de escritorio LED. Está en buen estado.",
+   "gancho": "¿Buscabas lámpara de escritorio? 💡",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1121,
+  "tokens_salida": 45
+ },
+ "dc99f4fb051b1eb1cb5c02f6477c1bbd54a7cf85f074d01791d1f79e6239c712": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una silla para trabajar muchas horas frente al computador",
+   "producto": "una silla ergonómica de oficina, ajustable, con soporte lumbar y en excelente estado",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1256,
+  "tokens_salida": 120
+ },
  "dd4a2be163d45100680e408a7fcb557a06941c12eaf7a254635a6dcf348b4a7d": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -15666,6 +17962,22 @@
   },
   "tokens_entrada": 405,
   "tokens_salida": 67
+ },
+ "dd9915161927e9e06790dd00ff6f0bfa7195790007b1a1201c40380c29661309": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 545,
+  "tokens_salida": 42
+ },
+ "ddd9390e530e37d1934e8703aa9b6666b789da2c4dd6f332ad7f9cfc13e2537a": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 547,
+  "tokens_salida": 65
  },
  "de6bb1029b11157830a13f426d11710beec81f398c607daadf5378d65fb4789e": {
   "modelo": "gpt-6-luna",
@@ -15980,6 +18292,24 @@
   "tokens_entrada": 404,
   "tokens_salida": 35
  },
+ "e215d036d4cc0cc907aef28b9c37f652a09825566826dac54bdd3e219da5c23c": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 550,
+  "tokens_salida": 86
+ },
+ "e268213584f1ad817d2da33cd68f1ba07544a4999dae6ef288bcbacc44e6573c": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Portátil Lenovo ThinkPad con 8 GB de RAM y SSD de 256 GB. Está en buen estado. Según su dueño, enciende y funciona bien.",
+   "gancho": "¿Buscabas portátil? 💻",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1116,
+  "tokens_salida": 134
+ },
  "e28ec66e720e3880d399d2283f05c7450721a8f51fb66729b22bcf03b8663b52": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -16065,6 +18395,26 @@
   },
   "tokens_entrada": 1430,
   "tokens_salida": 562
+ },
+ "e2ae1042a250b77ba9175b30cc9c202350d5d0a6904b7ba7b593d89979f19e15": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Sofá de dos puestos. Está en buen estado.",
+   "gancho": "¿Buscabas sofá? 🛋️",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1121,
+  "tokens_salida": 44
+ },
+ "e37fad4dacb9e51f42791a3a12522b13b56aa8f0110b1ca4e9df47c2065b441d": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Mouse óptico inalámbrico. Está nuevo.",
+   "gancho": "¡Ya llegó! ✨",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1125,
+  "tokens_salida": 82
  },
  "e3cfef30e4e279242a5963172ffac765967766df99754ccf7804d9de87b75955": {
   "modelo": "gpt-6-luna",
@@ -16171,6 +18521,14 @@
   "tokens_entrada": 1735,
   "tokens_salida": 653
  },
+ "e42d3981443a7e7c0255cde178501b133e02e522d9f52e61b027e13ea3266ba8": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 549,
+  "tokens_salida": 62
+ },
  "e4a24c872ae536c1d37b1ae20368a38d82a7382df09ebd65e08650579a096621": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -16181,6 +18539,14 @@
   },
   "tokens_entrada": 406,
   "tokens_salida": 61
+ },
+ "e523b8c94f40c4ab7ca481fb10290c6b71c925927c35603acd6f26e7c42217b9": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 550,
+  "tokens_salida": 49
  },
  "e57dcd9ad1447c46bd86dea207e3fefc4bb7febcdc134a927c936b32c52e091c": {
   "modelo": "gpt-6-luna",
@@ -16250,6 +18616,26 @@
   },
   "tokens_entrada": 1278,
   "tokens_salida": 436
+ },
+ "e585bb660fa66d0e1c90340ed6bd6438f84ac5e14f28309931dad8b66174bfcc": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un escritorio para trabajar desde casa",
+   "producto": "un escritorio para computador, con espacio para monitor y teclado, en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1252,
+  "tokens_salida": 44
+ },
+ "e6127f1b3d4f8bcd0921921d8ab20765a584e618a327d6ff66f93fca41a69d9c": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Mancuernas ajustables. Están en buen estado.",
+   "gancho": "¡Mira lo que llegó! ✨",
+   "pronombre": "las"
+  },
+  "tokens_entrada": 1125,
+  "tokens_salida": 73
  },
  "e6c4f7377ca978f261b667e1b719d0d95371c1aaabb18d3fdf70e213ed349fb5": {
   "modelo": "gpt-6-luna",
@@ -16356,6 +18742,22 @@
   "tokens_entrada": 1736,
   "tokens_salida": 749
  },
+ "e739f5ddfef72959737860fa9636ce24c368e8a2cbfae4149b3913066c857c0a": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 491,
+  "tokens_salida": 65
+ },
+ "e75f1e4843876ba3999b74db49270f908be4b1925d3e5a9f0f421e91f64ab950": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 497,
+  "tokens_salida": 38
+ },
  "e8a593d56741a383b258cd10588d8c181b754d23c9ca339263909f8b52073f30": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -16366,6 +18768,26 @@
   },
   "tokens_entrada": 402,
   "tokens_salida": 54
+ },
+ "e91707ef63cbeb42be94b8176cf0e0e519539258a31fbe43cea29a9c8192181a": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un mouse óptico inalámbrico",
+   "producto": "un mouse óptico inalámbrico en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1297,
+  "tokens_salida": 40
+ },
+ "e97218222d96c8f43c95113cfbb986b7ca12c7d405ed929b192f233ab40283df": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un archivador metálico",
+   "pide_medicamento": false,
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1158,
+  "tokens_salida": 35
  },
  "e994255e3abeef3b6a3344e28201c7fc38d7ea0b8d735a6f64d534134c84f326": {
   "modelo": "gpt-6-luna",
@@ -16496,6 +18918,14 @@
   "tokens_entrada": 1931,
   "tokens_salida": 757
  },
+ "eaf80534a19909ae3546a0f5ff2cd38e858fd815c18b95f54faed9e77e9ae285": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 548,
+  "tokens_salida": 46
+ },
  "eafd7adffb52f3fa90c7027b6d67f9d0f772cb4ea68218d8d29aa83db3f41f8c": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -16522,6 +18952,40 @@
   },
   "tokens_entrada": 777,
   "tokens_salida": 177
+ },
+ "eb4cc7cc8eb86ada21372c5060ededbaefe2b5cd4adb5e6a00078d5000e949ee": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un organizador de escritorio",
+   "pide_medicamento": false,
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1158,
+  "tokens_salida": 35
+ },
+ "eb8e91c2e825e1a3b609e029365dd5031a51bcabbb7ac19c5303c469103d5f8b": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 553,
+  "tokens_salida": 85
+ },
+ "ebc14c34cdcdda521ad805a74196b60a15f06dcf019b3b44fd81863f3a957336": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 547,
+  "tokens_salida": 64
+ },
+ "ec73c5aaa3425637ddd8a6e660b0dafacb04a75b499727519fdea779be41d03c": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 554,
+  "tokens_salida": 115
  },
  "ec9e0ae075b15c4819d63351865d2c52e752353f9997660b2181210174ccdaf2": {
   "modelo": "gpt-6-luna",
@@ -16608,6 +19072,58 @@
   },
   "tokens_entrada": 401,
   "tokens_salida": 56
+ },
+ "ed32457631ae11b639cd55e11bc6466235f863cd3c1a8c696b72cd559f130d51": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 594,
+  "tokens_salida": 59
+ },
+ "ed8fdf987501f4ded9e90145e000e6c1e99cb806782a90bfa7f08f28cd36bbda": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 544,
+  "tokens_salida": 85
+ },
+ "eed8b72d83fe8f04040a575cddc02104544e19fcc4ae7e9c8956d2b19872cd08": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Escritorio compacto de madera para hacer tareas y trabajar desde casa. Está en buen estado.",
+   "gancho": "¡Para las tareas y el trabajo en casa! ✨",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1121,
+  "tokens_salida": 127
+ },
+ "ef136f1aa9e7dd505013fe4dfcb6c68ff87748f2d616a2f21f73231a431568eb": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 587,
+  "tokens_salida": 38
+ },
+ "ef784791e7f6f27e97569e97e6755f0cb5c8f08084e8504914858e8212c2e60d": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 617,
+  "tokens_salida": 52
+ },
+ "ef9553791d851833b017eb6ba6f0be8fa749917e34ec0bb1fb91edd60d0b59af": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Mancuernas ajustables. Están nuevas.",
+   "gancho": "¡Ya llegaron! 🎉",
+   "pronombre": "las"
+  },
+  "tokens_entrada": 1126,
+  "tokens_salida": 100
  },
  "efbb9c93a221e02dda23d423c23fe85da37f23cb2bf213df1f642fa62ef13be7": {
   "modelo": "gpt-6-luna",
@@ -16760,6 +19276,26 @@
   "tokens_entrada": 2082,
   "tokens_salida": 863
  },
+ "f191633e2afdf136b7d65fe4915f5b4bddd45000867274e2a6817a108ac82b7b": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": [
+    "una mesa para que tu hija haga las tareas"
+   ]
+  },
+  "tokens_entrada": 514,
+  "tokens_salida": 162
+ },
+ "f1e0032c781561f8a7627b9eb967c49bcaef47f40efee767c3cc514b4cdf6bd1": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una mesa de comedor para cuatro personas",
+   "producto": "una mesa de comedor para cuatro personas, en buen estado",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1297,
+  "tokens_salida": 41
+ },
  "f1fba64dd7abb08fd42700a907570963ec1e58c86e37ca99b47676c8524a562c": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -16781,6 +19317,16 @@
   },
   "tokens_entrada": 407,
   "tokens_salida": 62
+ },
+ "f230e556d6d9963c0a428b4e6995053059ea32c28fa6139a50854f69d29c1ccf": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Estantería metálica. Está en excelente estado.",
+   "gancho": "¡Miren lo que tenemos por aquí! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1121,
+  "tokens_salida": 99
  },
  "f32342101ac57a22d5c6fe7f9ee287cf319419ab6d98ec485670e585c9c49ac2": {
   "modelo": "gpt-6-luna",
@@ -16986,6 +19532,16 @@
   "tokens_entrada": 1427,
   "tokens_salida": 530
  },
+ "f38b8bf24fa60181fd864e53429954c20b1f8828498c4938e399237fcd1dc03d": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "unos patines en línea",
+   "producto": "unos patines en línea talla 39, con ruedas cambiadas hace poco, en buen estado",
+   "pronombre": "los"
+  },
+  "tokens_entrada": 1299,
+  "tokens_salida": 47
+ },
  "f39180f123754a0669a7fbfa2b08cb3cd474ddb4f7df731e5b3224d07a4494ff": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -17115,6 +19671,16 @@
   "tokens_entrada": 2044,
   "tokens_salida": 731
  },
+ "f3f7a3b15c78127f574f6ad65def6dd2437a9ba89bae038d90bb131d0412fbd2": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Archivador metálico. Está en buen estado.",
+   "gancho": "¡Mira lo que llegó! ✨",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1123,
+  "tokens_salida": 80
+ },
  "f4c14bdda54fd7824372030a58ac1638e5677b05f395c85cd0daaa83a8908dca": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -17125,6 +19691,14 @@
   },
   "tokens_entrada": 408,
   "tokens_salida": 62
+ },
+ "f50b40529294843d6940b748ad1eeec7084bf5f8539cc79c6ca003eb5bf28b4a": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 545,
+  "tokens_salida": 40
  },
  "f51a49270c32506a715221894d5330f9603a03a2432377cd614bbf72f3102441": {
   "modelo": "gpt-6-luna",
@@ -17317,6 +19891,22 @@
   },
   "tokens_entrada": 1976,
   "tokens_salida": 878
+ },
+ "f5725b61ade93d4fc6d2f5b3b9a13e42f126726941fe758ce40fe37a596802bf": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 547,
+  "tokens_salida": 42
+ },
+ "f6b155812cff1e9cf24e55c06da377b7a3848f3237f9adba4e0f2f802e2a7581": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 577,
+  "tokens_salida": 36
  },
  "f6b232aee6b492bd07fabfdc76dfeaa882a6edb77671d3b4b169ebc6560b7980": {
   "modelo": "gpt-6-luna",
@@ -17719,6 +20309,34 @@
   "tokens_entrada": 1616,
   "tokens_salida": 686
  },
+ "f7b881acc8410a634acb36c826e6968f26d7f350dd10a98d9aa4796484a48ce6": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un computador portátil para estudiar",
+   "producto": "un portátil Lenovo ThinkPad con 8 GB de RAM y SSD de 256 GB, en buen estado que, según su dueño, enciende y funciona bien",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1285,
+  "tokens_salida": 121
+ },
+ "f8eb793dadd9e7ae4ebdfb1e16dfa4947516a26c4b07b8dec38871a74c4b4ec5": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 548,
+  "tokens_salida": 63
+ },
+ "f91125749a3efc717690c7fd023eef5136b8bc2312faa0c8791581b65954f28c": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "unos patines en línea",
+   "producto": "unos patines en línea, nuevos",
+   "pronombre": "los"
+  },
+  "tokens_entrada": 1262,
+  "tokens_salida": 87
+ },
  "f96202b168db865ec2d5b228af068b8393feed4ebac727ee982320f334301b5c": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -18082,6 +20700,42 @@
   "tokens_entrada": 1963,
   "tokens_salida": 884
  },
+ "fa506f7d023577364fbaa44a0054ce291f878303282fab8a6b7293bba33be2be": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 553,
+  "tokens_salida": 51
+ },
+ "fa79360fd993de7bc5237b2d46fb3e3b11b59d6b2b81f93ce29df6f778c6a0be": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una bicicleta para hacer ejercicio en casa",
+   "producto": "una bicicleta estática para ejercicio cardiovascular en casa, en buen estado; según su dueño funciona bien",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1252,
+  "tokens_salida": 125
+ },
+ "fad76ddfa29d5b25954001f7ee6549da200a68fa4109db7fc4d1331778eb3107": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Organizador de escritorio. Está en excelente estado.",
+   "gancho": "¿Buscabas un organizador de escritorio? ✨",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1119,
+  "tokens_salida": 128
+ },
+ "fc2803d9ec27e94588cff4e7ff9bd1ba35f837b892398a6e8ce956568719942d": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 548,
+  "tokens_salida": 83
+ },
  "fc649030e26014f88861fd59705952d46f6c80e739d207b28960b044daf7e199": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -18208,6 +20862,36 @@
   },
   "tokens_entrada": 406,
   "tokens_salida": 63
+ },
+ "fddace8267bceb130f892f62eef0cfb655fe4f889f0d9a65abc809aad0fd55e6": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "una silla cómoda para trabajar muchas horas frente al computador",
+   "producto": "una silla de oficina regulable en altura, con apoyo lumbar y en excelente estado",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1293,
+  "tokens_salida": 99
+ },
+ "fde42f75a6dd07575cc857256738df734d432a51949d492c1f6856a127ef4dc0": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Silla de oficina. Está nueva.",
+   "gancho": "¡Ya llegó! ✨",
+   "pronombre": "la"
+  },
+  "tokens_entrada": 1124,
+  "tokens_salida": 109
+ },
+ "fee81ca5b5ce72243077ac13f7fe268b6e2d9a75bb7ce0f7e65022548767446a": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Portátil Lenovo ThinkPad con 8 GB de RAM y SSD de 256 GB. Está en buen estado. Según su dueño, enciende y funciona bien.",
+   "gancho": "¡Para quienes buscan portátil! 💻",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1120,
+  "tokens_salida": 148
  },
  "feeed34b623b45a09f9eb51c3764d626a7e0b9d0e1a065acda4f763ecae1f762": {
   "modelo": "gpt-6-luna",
@@ -18348,5 +21032,25 @@
   },
   "tokens_entrada": 2045,
   "tokens_salida": 784
+ },
+ "ff77307f9fedb2a0892991fba8c549e2f0959d96e56ca2e3394bd0624e7b239a": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "unos patines en línea",
+   "producto": "unos patines en línea en buen estado",
+   "pronombre": "los"
+  },
+  "tokens_entrada": 1291,
+  "tokens_salida": 36
+ },
+ "ff7c0ded01a396b1ca3c89cc03576dd7d8cae69c6b2972706cf882918d270cf3": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Patines en línea. Están nuevos.",
+   "gancho": "¿Pensando en una tarde de patinaje? 🛼",
+   "pronombre": "los"
+  },
+  "tokens_entrada": 1124,
+  "tokens_salida": 116
  }
 }
