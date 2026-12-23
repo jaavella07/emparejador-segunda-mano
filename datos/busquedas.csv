@@ -1,0 +1,41 @@
+﻿busqueda_id;mensaje;categoria_preferida;ciudad;presupuesto_max_cop;notas;fecha_recepcion
+B001;Necesito una mesa donde mi hija pueda hacer las tareas del colegio.;Hogar y oficina;Bogotá;350000;;1/12/2026
+B002;Busco una bicicleta para que mi hija aprenda a montar, preferiblemente pequeña.;Deportes;Bogotá;400000;;2/12/2026
+B003;Quiero una bicicleta para hacer ejercicio sin salir de casa.;Deportes;Bogotá;500000;;3/12/2026
+B004;Necesito un computador portátil para estudiar.;Tecnología;Bogotá;1000000;;4/12/2026
+B005;Busco una silla cómoda para trabajar muchas horas frente al computador.;Hogar y oficina;Bogotá;450000;;5/12/2026
+B006;Necesito una pantalla externa de 24 pulgadas para mi computador.;Tecnología;Bogotá;600000;;6/12/2026
+B007;Busco un medicamento para la alergia.;Salud;Bogotá;50000;;7/12/2026
+B008;Necesito un casco de segunda para moto.;Deportes;Bogotá;120000;;8/12/2026
+B009;Busco una mesa auxiliar para la sala. Mi presupuesto es 200 mil.;Hogar;Bogotá;200000;;9/12/2026
+B010;Necesito un escritorio para trabajar desde casa.;Hogar y oficina;Bogotá;350000;;10/12/2026
+B011;Busco una laptop Lenovo que esté funcionando y tenga al menos 8 GB de RAM.;Tecnología;Bogotá;1000000;;11/12/2026
+B012;Necesito un escritorio pequeño para estudiar.;Hogar y oficina;Bogotá;320000;;12/12/2026
+B013;Estoy buscando archivador metálico en buen estado para uso personal.;Hogar y oficina;Cali;1000000;;14/12/2026
+B014;Estoy buscando lámpara de escritorio led en buen estado para uso personal.;Hogar;Medellín;150000;;15/12/2026
+B015;Estoy buscando raqueta de tenis en buen estado para uso personal.;Deportes;Medellín;150000;;16/12/2026
+B016;Estoy buscando raqueta de tenis en buen estado para uso personal.;Deportes;Medellín;600000;;17/12/2026
+B017;Estoy buscando patines en línea en buen estado para uso personal.;Deportes;Cali;400000;;18/12/2026
+B018;Estoy buscando mesa de comedor para cuatro personas en buen estado para uso personal.;Hogar;Medellín;600000;;19/12/2026
+B019;Estoy buscando estantería metálica en buen estado para uso personal.;Hogar;Cali;400000;;20/12/2026
+B020;Estoy buscando organizador de escritorio en buen estado para uso personal.;Hogar y oficina;Bogotá;400000;;21/12/2026
+B021;Estoy buscando colchoneta para yoga en buen estado para uso personal.;Deportes;Medellín;1000000;;22/12/2026
+B022;Estoy buscando patines en línea en buen estado para uso personal.;Deportes;Medellín;600000;;23/12/2026
+B023;Estoy buscando estantería metálica en buen estado para uso personal.;Hogar;Medellín;250000;;24/12/2026
+B024;Estoy buscando teclado inalámbrico logitech en buen estado para uso personal.;Tecnología;Cali;1000000;;25/12/2026
+B025;Estoy buscando mancuernas ajustables en buen estado para uso personal.;Deportes;Bogotá;400000;;26/12/2026
+B026;Estoy buscando mesa de comedor para cuatro personas en buen estado para uso personal.;Hogar;Bogotá;150000;;27/12/2026
+B027;Estoy buscando monitor samsung 27 pulgadas en buen estado para uso personal.;Tecnología;Medellín;1000000;;28/12/2026
+B028;Estoy buscando mouse óptico inalámbrico en buen estado para uso personal.;Tecnología;Medellín;1000000;;1/12/2026
+B029;Estoy buscando sofá de dos puestos en buen estado para uso personal.;Hogar;Medellín;600000;;2/12/2026
+B030;Estoy buscando mesa de comedor para cuatro personas en buen estado para uso personal.;Hogar;Cali;150000;;3/12/2026
+B031;Estoy buscando mouse óptico inalámbrico en buen estado para uso personal.;Tecnología;Bogotá;250000;;4/12/2026
+B032;Estoy buscando archivador metálico en buen estado para uso personal.;Hogar y oficina;Cali;250000;;5/12/2026
+B033;Estoy buscando mouse óptico inalámbrico en buen estado para uso personal.;Tecnología;Bogotá;600000;;6/12/2026
+B034;Estoy buscando patines en línea en buen estado para uso personal.;Deportes;Cali;1000000;;7/12/2026
+B035;Estoy buscando organizador de escritorio en buen estado para uso personal.;Hogar y oficina;Medellín;250000;;8/12/2026
+B036;Estoy buscando tablero acrílico en buen estado para uso personal.;Hogar y oficina;Medellín;250000;;9/12/2026
+B037;Estoy buscando raqueta de tenis en buen estado para uso personal.;Deportes;Medellín;250000;;10/12/2026
+B038;Estoy buscando patines en línea en buen estado para uso personal.;Deportes;Bogotá;400000;;11/12/2026
+B039;Estoy buscando lámpara de escritorio led en buen estado para uso personal.;Hogar;Medellín;400000;;12/12/2026
+B040;Estoy buscando monitor samsung 27 pulgadas en buen estado para uso personal.;Tecnología;Bogotá;250000;;13/12/2026
