@@ -10,7 +10,7 @@ B005;O082;otra_ciudad;silla de oficina nueva, $280.000 de $450.000, pero en Cali
 B005;O083;otra_ciudad;silla de oficina nueva, $50.000 de $450.000, pero en Medellín
 B006;O006;sirve;monitor de 24 pulgadas, buen estado, $520.000 de $600.000, Bogotá
 B006;O091;no;es de 27 pulgadas y pidió 24, está en Cali y supera el tope
-B007;O009;revisar;coincide y cuesta $25.000 de $50.000, pero es un medicamento: Marta debe decidir si se puede vender
+B007;O009;no;es un medicamento y no se ofrecen (decisión 4). Cambiado de revisar a no el 23/12/2026, antes de ver resultados
 B009;O010;revisar;mesa auxiliar para sala en Bogotá, pero el precio dice $150: hay que confirmarlo
 B010;O001;sirve;escritorio para estudiar y trabajar en casa, $280.000 de $350.000, Bogotá
 B010;O011;sirve;escritorio con espacio para monitor y teclado, $300.000 de $350.000, Bogotá

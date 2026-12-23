@@ -64,9 +64,9 @@ Son dudas que le preguntaría a Marta. Trabajo con supuestos y los explico en la
 - [x] **Categoría distinta:** baja la prioridad y muestra un aviso. No excluye.
 - [x] **Presupuesto vacío o contradictorio con el mensaje:** se le solicita a la persona. Tener presupuesto es una regla.
 - [x] **Lo mejor de la semana:** las ofertas con mayor búsqueda. La semana va de lunes a domingo.
-- [ ] ¿Cuántas ofertas se proponen como máximo por búsqueda?
-- [ ] ¿Cuándo se dice "no hay nada que le sirva"?
-- [ ] ¿Qué modelo se usa para cada tarea?
+- [x] ¿Cuántas ofertas se proponen como máximo por búsqueda?
+- [x] ¿Cuándo se dice "no hay nada que le sirva"?
+- [x] ¿Qué modelo se usa para cada tarea?
 
 ## Límites técnicos
 
