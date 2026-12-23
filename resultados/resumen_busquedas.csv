@@ -1,0 +1,41 @@
+﻿busqueda_id;resultado;explicacion;total_opciones;incompleto
+B001;con_opciones;Hay 2 opciones listas en su ciudad.;2;no
+B002;con_opciones;Hay 1 opción lista en su ciudad.;1;no
+B003;con_opciones;Hay 1 opción lista en su ciudad.;1;no
+B004;con_opciones;Hay 2 opciones listas en su ciudad. Además hay 1 por confirmar. O004 coincide, pero parece que no funciona y no se ofrece.;7;no
+B005;con_opciones;Hay 2 opciones listas en su ciudad.;4;no
+B006;con_opciones;Hay 1 opción lista en su ciudad.;1;no
+B007;sin_opciones;No hay nada que le sirva entre las ofertas que caben en su presupuesto. Hay un medicamento que coincide (O009), pero no se ofrece.;0;no
+B008;con_opciones;Hay 1 opción lista en su ciudad.;1;no
+B009;por_confirmar;Hay una opción, pero debes confirmarla.;1;no
+B010;con_opciones;Hay 2 opciones listas en su ciudad.;2;no
+B011;con_opciones;Hay 1 opción lista en su ciudad. O004 coincide, pero parece que no funciona y no se ofrece.;1;no
+B012;con_opciones;Hay 1 opción lista en su ciudad. Además hay 1 por confirmar.;2;no
+B013;por_confirmar;Hay una opción, pero debes confirmarla. También hay 2 en otra ciudad.;3;no
+B014;sin_opciones;No hay nada que le sirva entre las ofertas que caben en su presupuesto.;0;no
+B015;solo_otra_ciudad;En su ciudad no hay nada. Hay 1 opción en otra ciudad.;1;no
+B016;solo_otra_ciudad;En su ciudad no hay nada. Hay 3 opciones en otra ciudad.;3;no
+B017;solo_otra_ciudad;En su ciudad no hay nada. Hay 3 opciones en otra ciudad.;3;no
+B018;con_opciones;Hay 1 opción lista en su ciudad.;1;no
+B019;por_confirmar;Hay una opción, pero debes confirmarla.;1;no
+B020;con_opciones;Hay 1 opción lista en su ciudad.;1;no
+B021;solo_otra_ciudad;En su ciudad no hay nada. Hay 3 opciones en otra ciudad.;3;no
+B022;con_opciones;Hay 1 opción lista en su ciudad.;3;no
+B023;solo_otra_ciudad;En su ciudad no hay nada. Hay 1 opción en otra ciudad.;1;no
+B024;sin_opciones;No hay nada que le sirva entre las ofertas que caben en su presupuesto.;0;no
+B025;sin_opciones;No hay nada que le sirva entre las ofertas que caben en su presupuesto.;0;no
+B026;sin_opciones;No hay nada que le sirva entre las ofertas que caben en su presupuesto.;0;no
+B027;sin_opciones;No hay nada que le sirva entre las ofertas que caben en su presupuesto.;0;no
+B028;con_opciones;Hay 2 opciones listas en su ciudad.;2;no
+B029;con_opciones;Hay 2 opciones listas en su ciudad.;2;no
+B030;sin_opciones;No hay nada que le sirva entre las ofertas que caben en su presupuesto.;0;no
+B031;sin_opciones;No hay nada que le sirva entre las ofertas que caben en su presupuesto.;0;no
+B032;sin_opciones;No hay nada que le sirva entre las ofertas que caben en su presupuesto.;0;no
+B033;solo_otra_ciudad;En su ciudad no hay nada. Hay 1 opción en otra ciudad.;1;no
+B034;solo_otra_ciudad;En su ciudad no hay nada. Hay 4 opciones en otra ciudad.;4;no
+B035;sin_opciones;No hay nada que le sirva entre las ofertas que caben en su presupuesto.;0;no
+B036;sin_opciones;No hay nada que le sirva entre las ofertas que caben en su presupuesto.;0;no
+B037;solo_otra_ciudad;En su ciudad no hay nada. Hay 2 opciones en otra ciudad.;2;no
+B038;con_opciones;Hay 2 opciones listas en su ciudad.;3;no
+B039;con_opciones;Hay 1 opción lista en su ciudad.;1;no
+B040;sin_opciones;No hay nada que le sirva entre las ofertas que caben en su presupuesto.;0;no
