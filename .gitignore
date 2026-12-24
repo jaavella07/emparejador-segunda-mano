@@ -13,3 +13,5 @@ __pycache__/
 # Ajustes personales de Claude Code
 .claude/settings.local.json
 
+# Lo que Marta corrige, aprueba y confirma: es de su computador
+/estado/

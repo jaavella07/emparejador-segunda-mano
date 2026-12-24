@@ -3,7 +3,7 @@
 import argparse
 import sys
 from collections import Counter
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 from dotenv import dotenv_values
@@ -11,13 +11,14 @@ from dotenv import dotenv_values
 from core.borradores import (
     Borrador, Encargo, avisos_sin_borrador, por_redactar, redactar,
 )
-from core.destacados import Destacado, Semana, elegir_destacados, semana_de, ultima_semana
+from core.destacados import Destacado, Semana, elegir_destacados, semana_de, semanas_con_ofertas
 from core.emparejar import (
     Coincidencia, ResumenBusqueda, avisos_de_comparacion, avisos_de_revision, comparar,
     etiquetar, revisar_ofertas,
 )
+from core.estado import aplicar_confirmaciones, leer_confirmaciones, leer_textos
 from core.lectura import (
-    Aviso, Busqueda, ErrorDeArchivo, leer_busquedas, leer_fecha, leer_ofertas, leer_texto,
+    Aviso, Busqueda, ErrorDeArchivo, huella, leer_busquedas, leer_fecha, leer_ofertas, leer_texto,
 )
 from core.reglas import avisos_de_reglas, candidatas, pesos
 from core.resultados import escribir_resultados
@@ -27,6 +28,7 @@ RAIZ = Path(__file__).parent
 RUTA_ENV = RAIZ / ".env"
 RUTA_CACHE = RAIZ / "cache" / "ia.json"
 RUTA_SALIDA = RAIZ / "resultados"
+RUTA_ESTADO = RAIZ / "estado"
 RUTA_EJEMPLOS = RAIZ / "datos" / "publicaciones_de_marta.txt"
 
 
@@ -60,6 +62,12 @@ def leer_semana(texto: str) -> Semana:
         except OverflowError:
             pass
     raise ErrorDeArchivo(f"No entiendo la fecha «{texto}» de --semana. Escríbela así: 2026-11-18.")
+
+
+def ruta_guardable(ruta: str) -> str:
+    """Relativa si está dentro del proyecto, para que sirva en otro computador."""
+    completa = Path(ruta).resolve()
+    return (completa.relative_to(RAIZ) if completa.is_relative_to(RAIZ) else completa).as_posix()
 
 
 def mostrar_avisos(avisos: list[Aviso]) -> None:
@@ -130,14 +138,22 @@ def ejecutar(args: argparse.Namespace) -> None:
     configuracion = leer_configuracion()
     semana = leer_semana(args.semana) if args.semana is not None else None
     ejemplos = leer_texto(RUTA_EJEMPLOS)
+    estado = Path(args.estado) if args.estado else RUTA_ESTADO
+    confirmaciones = leer_confirmaciones(estado)
+    leer_textos(estado)  # no se usan aquí, pero si están dañados es mejor saberlo antes de seguir
     hoy = date.today()
     ofertas, avisos = leer_ofertas(args.ofertas, hoy)
     busquedas, avisos_busquedas = leer_busquedas(args.busquedas, hoy)
     avisos += avisos_busquedas
     archivo_ofertas, archivo_busquedas = Path(args.ofertas).name, Path(args.busquedas).name
+    huella_csv = huella(ofertas, busquedas)
+    ofertas, aplicadas, avisos_confirmaciones = aplicar_confirmaciones(
+        ofertas, confirmaciones, archivo_ofertas)
+    avisos += avisos_confirmaciones
     parejas = sum(len(candidatas(b, ofertas)) for b in busquedas)
     print(f"Ofertas leídas: {len(ofertas)}")
     print(f"Búsquedas leídas: {len(busquedas)}")
+    print(f"Confirmaciones de Marta aplicadas: {len(aplicadas)}")
     print(f"Parejas que pasan el presupuesto: {parejas} de {len(ofertas) * len(busquedas)}")
 
     if args.solo:
@@ -171,22 +187,30 @@ def ejecutar(args: argparse.Namespace) -> None:
         mostrar_avisos([a for a in avisos if a.tipo == "sin_evaluar" or a.id in {args.solo, *nombradas}])
     else:
         salida = Path(args.salida) if args.salida else RUTA_SALIDA
-        semana = semana or ultima_semana(ofertas, hoy)
-        destacados = (elegir_destacados(ofertas, coincidencias, resumenes, revisiones, semana)
-                      if semana else [])
+        def elegir(semana: Semana) -> list[Destacado]:
+            return elegir_destacados(ofertas, coincidencias, resumenes, revisiones, semana)
+
+        semanas = semanas_con_ofertas(ofertas, hoy)
+        destacados = [d for s in semanas for d in elegir(s)]
+        semana = semana or (semanas[0] if semanas else None)
+        de_la_semana = elegir(semana) if semana else []
         mostrar_encargos(encargos)
         print("Redactando y comprobando los textos…", flush=True)
         borradores, fallidos = redactar(encargos, ejemplos, ia, configuracion["MODELO_REDACTOR"], hoy)
         faltantes += fallidos
         avisos += avisos_sin_borrador(faltantes, archivo_ofertas, archivo_busquedas)
+        ejecucion = {"version": 1, "fecha": datetime.now().isoformat(timespec="seconds"),
+                     "ofertas": ruta_guardable(args.ofertas),
+                     "busquedas": ruta_guardable(args.busquedas),
+                     "huella": huella_csv, "confirmaciones": aplicadas}
         escribir_resultados(salida, coincidencias, resumenes, avisos, borradores, destacados, semana,
-                            ia, precios)
+                            de_la_semana, ejecucion, ia, precios)
         print(f"\nCoincidencias: {len(coincidencias)}")
         for resultado, cantidad in Counter(r.resultado for r in resumenes).most_common():
             print(f"  {resultado}: {cantidad} búsquedas")
         if incompletas := sum(r.incompleto for r in resumenes):
             print(f"  Incompletas: {incompletas}. Vuelve a ejecutar para completar lo que faltó.")
-        mostrar_destacados(destacados, semana)
+        mostrar_destacados(de_la_semana, semana)
         print(f"\nBorradores: {len(borradores)}. Nada se ha publicado ni enviado.")
         if faltantes:
             print(f"  Sin borrador: {len(faltantes)}. El motivo de cada uno está en avisos.csv.")
@@ -205,9 +229,11 @@ def main(argumentos: list[str] | None = None) -> int:
     parser.add_argument("--solo", metavar="ID",
                         help="muestra en pantalla una sola búsqueda, sin escribir resultados")
     parser.add_argument("--semana", metavar="FECHA",
-                        help="destacados de la semana que contiene ese día, por ejemplo 2026-11-18 "
-                             "(por defecto, la última con ofertas)")
+                        help="muestra los destacados de la semana que contiene ese día, por ejemplo "
+                             "2026-11-18 (por defecto, la última con ofertas)")
     parser.add_argument("--salida", help="carpeta donde quedan los resultados (por defecto, resultados)")
+    parser.add_argument("--estado", help="carpeta con lo que Marta decidió en la pantalla; aquí solo "
+                                         "se lee (por defecto, estado)")
     args = parser.parse_args(argumentos)
     try:
         ejecutar(args)

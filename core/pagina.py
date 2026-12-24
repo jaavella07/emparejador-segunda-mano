@@ -86,6 +86,7 @@ def armar_pagina(borradores: list[Borrador], faltan: int, destacados: list[Desta
 <h1>Borradores para revisar</h1>
 <p class="dato">Preparados el {datetime.now():%d/%m/%Y a las %H:%M}. Son {len(borradores)} textos.</p>
 <p class="nota"><strong>Nada se ha publicado ni enviado.</strong> Todo es un borrador hasta que lo revises.</p>
+<p class="dato">Esta página muestra las propuestas de la aplicación. No incluye lo que Marta corrigió o aprobó en su pantalla.</p>
 {aviso_faltan}<nav><a href="#destacados">Destacados</a><a href="#ofertas">Ofertas</a><a href="#sin-opciones">Todavía no hay nada</a></nav>
 <h2 id="destacados">Destacados de la semana</h2>
 {_destacados(destacados, semana)}<h2 id="ofertas">Ofertas</h2>

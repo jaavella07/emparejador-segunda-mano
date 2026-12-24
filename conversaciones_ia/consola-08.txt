@@ -1,0 +1,1681 @@
+ ▐▛███▛█   Claude Code v2.1.357
+▝▜██████▀  Opus 5.6 · Claude Pro
+ ▝▝   ▝▝   ~\Documents\Dev\6. Pruebas Tecnicas\Profesional Junior IA\empare…
+
+‼ Your login expires in 3 days · run /login to renew
+
+  ✉ You've got mail · a letter from the Claude Code team · /letter to open
+
+> /clear                                                                        
+
+> /spec-impl SPEC 03 — Pantalla de Marta                                        
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● ✅ Listo para implementar.
+
+  Spec:   specs/03-pantalla-de-marta.md
+  Rama:   spec-03-pantalla-de-marta  (activa, creada desde main)
+  Estado: Aprobado
+
+  Resumen de la spec
+
+  Objetivo: darle a Marta una pantalla en Streamlit para ver a quién le sirve
+  cada oferta, corregir y aprobar los textos, y confirmar datos, sin que se
+  pierda nada al volver a ejecutar.
+
+  Entra
+  - app_streamlit.py con cinco pestañas: Ofertas, Personas, Destacados, Por
+    confirmar y Avisos.
+  - Corregir, aprobar y descartar cada texto, y deshacerlo.
+  - Confirmar el precio o el estado de una oferta, o "No ofrecerla".
+  - Guardar todo en estado/ al momento. cli.py lo usa en la siguiente ejecución.
+  - Destacados de todas las semanas, README completo y capturas.
+
+  No entra
+  - Ejecutar la IA desde la pantalla.
+  - Resolver duplicados, dudas de pareja o presupuestos.
+  - Marcar textos como enviados, descargarlos, o cambiar los destacados a mano.
+  - RESPUESTAS.md y conversaciones_ia/.
+  - Publicar o enviar.
+
+  Plan
+
+  ┌──────┬────────────────────────────────────────────────────────┬──────────┐
+  │ Paso │                      Qué se hace                       │ Revisión │
+  ├──────┼────────────────────────────────────────────────────────┼──────────┤
+  │ 1    │ ejecucion.json, destacados de todas las semanas y nota │          │
+  │      │  en borradores.html                                    │          │
+  ├──────┼────────────────────────────────────────────────────────┼──────────┤
+  │ 2    │ core/estado.py: guardar y leer decisiones, archivo     │          │
+  │      │ dañado, cambios en los datos                           │          │
+  ├──────┼────────────────────────────────────────────────────────┼──────────┤
+  │ 3    │ cli.py --estado y medir.py usan lo confirmado          │ A        │
+  ├──────┼────────────────────────────────────────────────────────┼──────────┤
+  │ 4    │ Pantalla de solo lectura (instala streamlit==1.69.0)   │          │
+  ├──────┼────────────────────────────────────────────────────────┼──────────┤
+  │ 5    │ Corregir, aprobar, descartar y copiar                  │          │
+  ├──────┼────────────────────────────────────────────────────────┼──────────┤
+  │ 6    │ Por confirmar                                          │ B        │
+  ├──────┼────────────────────────────────────────────────────────┼──────────┤
+  │ 7    │ Recorrido real con la IA, en carpetas temporales       │          │
+  ├──────┼────────────────────────────────────────────────────────┼──────────┤
+  │ 8    │ README, capturas y DECISIONES.md                       │ C        │
+  └──────┴────────────────────────────────────────────────────────┴──────────┘
+
+  Criterios de aceptación: son 41, en cinco grupos.
+  - Pantalla (11): abre con 39 ofertas, 7 semanas de destacados y 17 por
+    confirmar. El contacto del vendedor solo aparece en "Por confirmar".
+  - Decisiones de Marta (12): lo corregido sobrevive al cierre, cli.py no toca
+    estado/ y un precio nuevo devuelve el texto a borrador.
+  - Confirmaciones (6): O022 genera sus textos, y O010 respeta el tope de B009.
+  - Fallos y límites (7): los tests pasan sin conexión ni clave, no se ven
+    errores de Python y solo abre en localhost.
+  - Entrega (7): los tres CSV quedan iguales a los de la spec 02 con 0 llamadas,
+    y el README funciona desde cero.
+
+  Cómo voy a trabajar
+
+  - Sigo el plan tal como está. La skill pide pausar después de cada paso, pero
+    tu spec marca tres revisiones y tu CLAUDE.md le da prioridad. Por eso me 
+    detengo en A, B y C, y muestro la salida ejecutada de cada paso.
+  - Si aparece una decisión que cambie lo que Marta ve o recibe, me detengo
+    antes y te pregunto.
+  - No hago commits (AutoCommitSteps: false).
+  - El paso 7 es el único que gasta dinero, porque llama a la IA real. Te
+    informaré el costo.
+
+  ¿Empiezo con los pasos 1, 2 y 3, hasta la Revisión A?
+
+✻ Baked for 16s · done 18:54
+
+> sí, empieza con los pasos 1, 2 y 3                                            
+
+  Read 3 files, listed 2 directories, ran 1 shell command (ctrl+o to expand)
+
+● Desde ahora divido la suite de tests en partes que corren a la vez. Leo lo que
+  falta antes de escribir código.
+
+  Ran 4 shell commands (ctrl+o to expand)
+
+● Ya tengo 163 tests pasando y guardé una copia de los resultados actuales para
+  comparar; ahora empiezo con los pasos 1 y 3 y con core/estado.py. · summary
+
+● Bash(file core/*.py cli.py evaluacion/medir.py tests/conftest.py .gitignore |
+      cut -c1-110
+      cat > core/estado.py <<'EOF'…)
+  ⎿  core/borradores.py:  Python script, Unicode text, UTF-8 text executabl
+     e, with CRLF line terminators
+     core/destacados.py:  Python script, Unicode text, UTF-8 text executabl
+     … +40 lines (ctrl+o to expand)
+  ⎿  Created core\estado.py +224
+        1 +"""Lee y guarda en estado/ lo que Marta decide, y dice qué sig
+          +ue vigente cuando cambian los datos."""                       
+        2 +                                                              
+        3 +import os                                                     
+        4 +import threading                                              
+        5 +import time                                                   
+        6 +from dataclasses import dataclass, field, replace             
+        7 +from datetime import datetime                                 
+        8 +from pathlib import Path                                      
+        9 +from typing import Literal                                    
+       10 +                                                              
+       11 +from pydantic import BaseModel, ConfigDict, Field, ValidationE
+          +rror                                                          
+       12 +                                                              
+       13 +from core.lectura import Aviso, ErrorDeArchivo, Oferta, normal
+          +izar                                                          
+       14 +                                                              
+       15 +BORRADOR, APROBADO, DESCARTADO = "borrador", "aprobado", "desc
+          +artado"                                                       
+       16 +_CANDADO = threading.Lock()  # dos ventanas de la misma pantal
+          +la no guardan a la vez                                        
+       17 +                                                              
+       18 +                                                              
+       19 +class _Estricto(BaseModel):                                   
+       20 +    model_config = ConfigDict(extra="forbid", strict=True)    
+       21 +                                                              
+       22 +                                                              
+       23 +class DatosTexto(_Estricto):                                  
+       24 +    """Lo que decían la oferta y la búsqueda cuando Marta deci
+          +dió. None: el texto no usa ese dato."""                       
+       25 +    titulo: str | None = None                                 
+       26 +    descripcion: str | None = None                            
+       27 +    estado_oferta: str | None = None                          
+       28 +    precio_cop: int | None = None                             
+       29 +    ciudad: str | None = None                                 
+       30 +    mensaje: str | None = None                                
+       31 +    notas: str | None = None                                  
+       32 +                                                              
+       33 +                                                              
+       34 +class TextoGuardado(_Estricto):                               
+       35 +    borrador_id: str                                          
+       36 +    estado: Literal["borrador", "aprobado", "descartado"]     
+       37 +    texto: str                                                
+       38 +    datos: DatosTexto                                         
+       39 +    fecha: str                                                
+       40 +                                                              
+     … +184 lines (ctrl+o to expand)
+  ⎿  Updated core\lectura.py +23 -1
+       1  """Lee los CSV de Marta. Una fila dañada deja un aviso, nunca d
+          etiene el programa."""
+       2 
+       3  import csv
+       4 +import hashlib                                                 
+       5  import io
+       6 +import json                                                    
+       7  import re
+       8  import unicodedata
+       7 -from dataclasses import dataclass                              
+       9 +from dataclasses import astuple, dataclass                     
+      10  from datetime import date
+      11  from pathlib import Path
+      12 
+     ...
+      49      fecha_publicacion: date | None
+      50      telefono_contacto: str
+      51      direccion_retiro: str
+      52 +    # Lo que Marta confirmó en la pantalla. Al leer el CSV toda
+         +vía no hay nada.                                               
+      53 +    ofrecer: bool = True                                       
+      54 +    precio_de_marta: bool = False                              
+      55 +    estado_de_marta: bool = False                              
+      56 
+      57      @property
+      58      def comparable(self) -> bool:
+     ...
+      248              revisor.avisar("sin_texto", "No tiene mensaje. No 
+           se compara.")
+      249          busquedas.append(busqueda)
+      250      return busquedas, avisos
+      251 +                                                              
+      252 +                                                              
+      253 +def huella(ofertas: list[Oferta], busquedas: list[Busqueda]) -
+          +> str:                                                        
+      254 +    """Cambia si cambia cualquier fila leída. Se calcula antes
+          + de aplicar lo confirmado."""                                 
+      255 +    filas = [astuple(f) for f in (*ofertas, *busquedas)]      
+      256 +    return hashlib.sha256(json.dumps(filas, default=str).encod
+          +e()).hexdigest()                                              
+      257 +                                                              
+      258 +                                                              
+      259 +def leer_ejecucion(carpeta: Path) -> dict | None:             
+      260 +    """Los datos de la última ejecución. None si no hay o qued
+          +ó incompleta."""                                              
+      261 +    try:                                                      
+      262 +        datos = json.loads((carpeta / "ejecucion.json").read_t
+          +ext("utf-8"))                                                 
+      263 +    except (OSError, ValueError):                             
+      264 +        return None                                           
+     … +2 lines (ctrl+o to expand)
+  ⎿  Updated core\reglas.py +3 -2
+      81 
+      82 
+      83  def precio_confirmado(oferta: Oferta) -> bool:
+      84 -    return oferta.precio_cop is not None and oferta.precio_cop 
+         ->= PRECIO_MINIMO_CREIBLE                                       
+      84 +    return oferta.precio_cop is not None and (                 
+      85 +        oferta.precio_de_marta or oferta.precio_cop >= PRECIO_M
+         +INIMO_CREIBLE)                                                 
+      86 
+      87 
+      88  def pendientes_de_oferta(oferta: Oferta) -> list[str]:
+     ...
+      130      avisos = []
+      131      duplicados = posibles_duplicados(ofertas)
+      132      for o in ofertas:
+      132 -        for pendiente in pendientes_de_oferta(o):             
+      133 +        for pendiente in pendientes_de_oferta(o) if o.ofrecer 
+          +else []:                                                      
+      134              avisos.append(Aviso(archivo_ofertas, o.fila, o.ofe
+           rta_id, "por_confirmar",
+      135                                  pendiente[0].upper() + pendien
+           te[1:] + "."))
+      136          if o.oferta_id in duplicados:
+  ⎿  Updated core\emparejar.py +13 -6
+      239 
+      240 
+      241  def _resumir(b: Busqueda, propias: list[Coincidencia], compara
+           cion: Comparacion,
+      242 -             revisiones: Revisiones) -> ResumenBusqueda:      
+      242 +             revisiones: Revisiones, no_ofrecidas: set[str]) -
+          +> ResumenBusqueda:                                            
+      243      if problema := problema_de_presupuesto(b):
+      244          return ResumenBusqueda(b.busqueda_id, "pedir_presupues
+           to",
+      245                                 f"{problema} Pregúntale cuánto 
+           puede pagar.", 0, False)
+     ...
+      247          return ResumenBusqueda(b.busqueda_id, "sin_evaluar",
+      248                                 "No tiene mensaje. Pregúntale q
+           ué busca.", 0, True)
+      249 
+      250 -    coinciden = [i for i, j in comparacion.juicios.items() if 
+          -j.veredicto != "no"]                                          
+      250 +    coinciden = [i for i, j in comparacion.juicios.items()    
+      251 +                 if j.veredicto != "no" and i not in no_ofreci
+          +das]                                                          
+      252      sin_revisar = [i for i in coinciden if i in revisiones.fal
+           lidas]
+      252 -    faltantes = set(sin_revisar) | set(comparacion.sin_evaluar
+          -)                                                             
+      253 +    faltantes = set(sin_revisar) | (set(comparacion.sin_evalua
+          +r) - no_ofrecidas)                                            
+      254      locales = [c for c in propias if not c.otra_ciudad]
+      255      listas = [c for c in locales if c.local_lista]
+      256      lejanas = len(propias) - len(locales)
+     ...
+      292 
+      293  def etiquetar(busquedas: list[Busqueda], ofertas: list[Oferta]
+           , revisiones: Revisiones,
+      294                comparaciones: dict[str, Comparacion]) -> tuple[
+           list[Coincidencia], list[ResumenBusqueda]]:
+      294 -    """Reúne lo que dijo la IA con las reglas. Una oferta bloq
+          -ueada o sin revisar nunca entra."""                           
+      295 +    """Reúne lo que dijo la IA con las reglas. Una oferta bloq
+          +ueada o sin revisar nunca entra.                              
+      296 +                                                              
+      297 +    La que Marta decidió no ofrecer sale aquí y no antes: así 
+          +los grupos que ve la IA son los                               
+      298 +    mismos y se aprovechan las respuestas guardadas.          
+      299 +    """                                                       
+      300      duplicados = posibles_duplicados(ofertas)
+      301 +    no_ofrecidas = {o.oferta_id for o in ofertas if not o.ofre
+          +cer}                                                          
+      302      coincidencias, resumenes = [], []
+      303      for b in busquedas:
+      304          comparacion = comparaciones[b.busqueda_id]
+     ...
+      306          for o in ofertas:
+      307              juicio = comparacion.juicios.get(o.oferta_id)
+      308              revision = revisiones.por_oferta.get(o.oferta_id)
+      303 -            if juicio and juicio.veredicto != "no" and revisio
+          -n and not revision.bloqueada:                                 
+      309 +            if (o.ofrecer and juicio and juicio.veredicto != "
+          +no"                                                           
+      310 +                    and revision and not revision.bloqueada): 
+     … +7 lines (ctrl+o to expand)
+  ⎿  Updated core\borradores.py +3 -1
+      84      encargos, descartados = [], []
+      85      for o in ofertas:
+      86          revision = revisiones.por_oferta.get(o.oferta_id)
+      87 -        if not revision or revision.bloqueada or pendientes_de_
+         -oferta(o):                                                     
+      87 +        if not o.ofrecer or not revision or revision.bloqueada 
+         +or pendientes_de_oferta(o):                                    
+      88              continue
+      89          encargo = Encargo("publicacion", o, avisos=avisos_de_of
+          erta(o, revision, duplicados))
+      90          if o.ciudad:
+     ...
+      210      otro_estado = _OTRO_ESTADO.get(normalizar(o.estado)) if o
+           else None
+      211      if otro_estado and (dicho := otro_estado.search(simple)):
+      212          raise RespuestaInvalida(f"escribió «{dicho[0]}» y el e
+           stado es «{o.estado}»")
+      213 +    if o and o.estado_de_marta and "por revisar" in simple:  #
+          + la descripción original aún lo dice                          
+      214 +        raise RespuestaInvalida(f"escribió «por revisar» y Mar
+          +ta confirmó el estado «{o.estado}»")                          
+      215 
+      216 
+      217  def estilo_gancho(oferta: Oferta) -> str:
+  ⎿  … +8 files changed
+     core\destacados.py
+     core\pagina.py
+     core\resultados.py
+     +5 more
+
+● Bash(cat > tests/test_estado.py <<'EOF'
+      """Guardar lo que Marta decide, qué sigue vigente si cambian los datos, y
+      cómo lo usa cli.py."""…)
+  ⎿  == c: 120 passed in 3.28s
+     == b: 32 passed in 4.66s
+     == a: 36 passed in 5.02s
+     … +19 lines (ctrl+o to expand)
+  ⎿  Updated tests\test_borradores.py +11
+      170          validar_partes(encargo, publicacion(descripcion=dicho)
+           , fuente_de(encargo))
+      171 
+      172 
+      173 +def test_si_marta_confirmo_el_estado_no_dice_por_revisar():   
+      174 +    partes = publicacion(descripcion="Artículo en estado por r
+          +evisar.")                                                     
+      175 +    for confirmado in (False, True):                          
+      176 +        encargo = Encargo("publicacion", oferta(estado_de_mart
+          +a=confirmado))                                                
+      177 +        if confirmado:                                        
+      178 +            with pytest.raises(RespuestaInvalida, match="por r
+          +evisar"):                                                     
+      179 +                validar_partes(encargo, partes, fuente_de(enca
+          +rgo))                                                         
+      180 +        else:                                                 
+      181 +            validar_partes(encargo, partes, fuente_de(encargo)
+          +)                                                             
+      182 +                                                              
+      183 +                                                              
+      184  # --- Redacción y segunda IA, simuladas ---
+      185 
+      186  class Simulada:
+  ⎿  Created tests\test_estado.py +267
+        1 +"""Guardar lo que Marta decide, qué sigue vigente si cambian l
+          +os datos, y cómo lo usa cli.py."""                            
+        2 +                                                              
+        3 +import csv                                                    
+        4 +import json                                                   
+        5 +import os                                                     
+        6 +                                                              
+        7 +import pytest                                                 
+        8 +                                                              
+        9 +import cli                                                    
+       10 +from core import estado                                       
+       11 +from core.estado import (                                     
+       12 +    DatosTexto, borrar_confirmacion, confirmacion_de, guardar_
+          +confirmacion, guardar_texto,                                  
+       13 +    leer_confirmaciones, leer_textos, situacion,              
+       14 +)                                                             
+       15 +from core.lectura import ErrorDeArchivo, leer_ejecucion, leer_
+          +ofertas                                                       
+       16 +from ia.cliente import RespuestaCruda                         
+       17 +from ia.esquemas import (                                     
+       18 +    Comprobacion, JuiciosBusqueda, PartesMensaje, PartesPublic
+          +acion, PartesSinOpciones, RevisionOferta,                     
+       19 +)                                                             
+       20 +from tests.test_borradores import HOY                         
+       21 +                                                              
+       22 +ID = "mensaje-O1-B1"                                          
+       23 +DATOS = dict(titulo="Mesa café", descripcion="Mesa pequeña.", 
+          +estado_oferta="Bueno", precio_cop=280000,                     
+       24 +             ciudad="Bogotá", mensaje="Busco una mesa", notas=
+          +"")                                                           
+       25 +                                                              
+       26 +                                                              
+       27 +def datos(**cambios):                                         
+       28 +    return DatosTexto(**DATOS | cambios)                      
+       29 +                                                              
+       30 +                                                              
+       31 +def vigente(carpeta, **cambios):                              
+       32 +    s = situacion(leer_textos(carpeta), ID, datos(**cambios)) 
+       33 +    return s.estado, s.guardado and s.guardado.texto, set(s.ca
+          +mbios)                                                        
+       34 +                                                              
+       35 +                                                              
+       36 +# --- Textos y la tabla «Cuando cambian los datos» ---        
+       37 +                                                              
+       38 +def test_sin_nada_guardado_es_borrador_y_leer_no_crea_la_carpe
+          +ta(tmp_path):                                                 
+       39 +    assert vigente(tmp_path / "e") == ("borrador", None, set()
+          +)                                                             
+       40 +    assert not (tmp_path / "e").exists()                      
+     … +227 lines (ctrl+o to expand)
+  ⎿  Updated tests\test_medir.py +9
+      1  import csv
+      2 +import json                                                     
+      3  import shutil
+      4 
+      5  import pytest
+     ...
+      84  def test_sin_resultados_lo_explica(capsys):
+      85      assert medir.main([]) == 1
+      86      assert "Primero ejecuta cli.py" in capsys.readouterr().err
+      87 +                                                               
+      88 +                                                               
+      89 +def test_informa_las_confirmaciones_aplicadas(carpetas):       
+      90 +    assert "Marta confirmó" not in reporte()                   
+      91 +    (medir.RESULTADOS / "ejecucion.json").write_text(json.dumps
+         +(dict(                                                         
+      92 +        fecha="", ofertas="", busquedas="", huella="", confirma
+         +ciones=[                                                       
+      93 +            dict(oferta_id="O010", ofrecer=True, precio_cop=250
+         +000, estado_oferta=None)])), "utf-8")                          
+      94 +    assert "Marta confirmó datos de 1 ofertas" in reporte()    
+  ⎿  Updated tests\test_pagina.py +7 -2
+       9  import pytest
+      10 
+      11  import cli
+      12 -from core.lectura import leer_ofertas                          
+      12 +from core.lectura import leer_ejecucion, leer_ofertas          
+      13  from core.reglas import pesos
+      14  from ia.cliente import RespuestaCruda, tapar
+      15  from ia.esquemas import (
+     ...
+      76      assert [f["borrador_id"] for f in filas] == IDS and {f["est
+          ado"] for f in filas} == {"borrador"}
+      77      assert filas[0]["texto"].count("\n") == 5
+      78      pagina = (cli.RUTA_SALIDA / "borradores.html").read_text("u
+          tf-8")
+      79 -    assert "Nada se ha publicado ni enviado" in pagina         
+      79 +    assert "Nada se ha publicado ni enviado" in pagina and "No 
+         +incluye lo que Marta corrigió" in pagina                       
+      80      assert "<script" not in pagina and "&lt;script&gt;" in pagi
+          na and "&lt;b&gt;mesa" in pagina
+      81      assert not re.search(r"https?:|src=|@import", pagina)
+      82      assert pagina.index("1. Mesa") < pagina.index("Mensaje para
+           B1") < pagina.index("<h3>B2")
+     ...
+      102      shutil.copy("cache/ia.json", cli.RUTA_CACHE)
+      103      shutil.copy(".env.example", cli.RUTA_ENV)
+      104      assert cli.main(["--ofertas", "datos/ofertas.csv", "--busq
+           uedas", "datos/busquedas.csv"]) == 0
+      105 +    destacados = leer("destacados.csv")                       
+      106 +    assert [d["semana_inicio"] for d in destacados] == sorted(
+      107 +        (d["semana_inicio"] for d in destacados), reverse=True
+          +)                                                             
+      108 +    assert [d["oferta_id"] for d in destacados[:3]] == ["O011"
+          +, "O012", "O100"]                                             
+      109 +    assert leer_ejecucion(cli.RUTA_SALIDA)["ofertas"] == "dato
+          +s/ofertas.csv"                                                
+      110      filas = leer("borradores.csv")
+      111      faltan = [a["id"] for a in leer("avisos.csv") if a["tipo"]
+            == "sin_borrador"]
+      112      assert len(filas) + len(faltan) == 118 and "B007" in falta
+           n
+
+● Las 201 pruebas pasan en unos 9 s, frente a 19 s antes. Ahora hago la
+  ejecución real sobre resultados/, la comparo con la copia de la spec 02 y
+  corrijo un detalle de redacción ("1 ofertas").
+
+● Bash(.venv/Scripts/python - <<'EOF'
+      for r,a,b in (("evaluacion/medir.py","- Marta confirmó datos de
+      {confirmadas} ofertas. Eso cambia","- Confirmaciones de Marta apl…)
+  ⎿  Ofertas leídas: 100
+     Búsquedas leídas: 40
+     Confirmaciones de Marta aplicadas: 0
+     … +76 lines (ctrl+o to expand)
+  ⎿  Updated evaluacion\medir.py +1 -1
+      180          f"- Resultados del: {consumo['fecha']}, con el modelo 
+           {consumo['modelo']}",
+      181          f"- Versión de los prompts: revisión {consumo['version
+           _revision']}, "
+      182          f"comparación {consumo['version_comparacion']}",
+      183 -        *([f"- Marta confirmó datos de {confirmadas} ofertas. 
+          -Eso cambia las propuestas y puede cambiar "                   
+      183 +        *([f"- Confirmaciones de Marta aplicadas: {confirmadas
+          +}. Eso cambia las propuestas y puede cambiar "                
+      184             "estas medidas."] if confirmadas else []),
+      185          "", "Si vas a juzgar parejas en `evaluacion/juicios_po
+           steriores.csv`, hazlo antes de leer "
+      186          "los motivos del final, para que no influyan.",
+  ⎿  Updated tests\test_medir.py +2 -2
+      87 
+      88 
+      89  def test_informa_las_confirmaciones_aplicadas(carpetas):
+      90 -    assert "Marta confirmó" not in reporte()                   
+      90 +    assert "Confirmaciones de Marta" not in reporte()          
+      91      (medir.RESULTADOS / "ejecucion.json").write_text(json.dumps
+          (dict(
+      92          fecha="", ofertas="", busquedas="", huella="", confirma
+          ciones=[
+      93              dict(oferta_id="O010", ofrecer=True, precio_cop=250
+          000, estado_oferta=None)])), "utf-8")
+      94 -    assert "Marta confirmó datos de 1 ofertas" in reporte()    
+      94 +    assert "Confirmaciones de Marta aplicadas: 1." in reporte()
+  ⎿  Updated resultados\destacados.csv +15
+       2  2026-12-07;2026-12-13;1;O011;Escritorio para computador;Bogotá;
+          300000;3;0;3 personas en Bogotá buscan algo así, está en buen e
+          stado y cuesta $300.000.;
+       3  2026-12-07;2026-12-13;2;O012;Portátil Lenovo ThinkPad;Bogotá;98
+          0000;2;0;2 personas en Bogotá buscan algo así, está en buen est
+          ado y cuesta $980.000.;
+       4  2026-12-07;2026-12-13;3;O100;Silla de escritorio con apoyo para
+           la espalda;Bogotá;380000;1;0;1 persona en Bogotá busca algo as
+          í, está en excelente estado y cuesta $380.000.;Posible duplicad
+          o de O005
+       5 +2026-11-30;2026-12-06;1;O001;Escritorio de madera para estudio;
+         +Bogotá;280000;3;0;3 personas en Bogotá buscan algo así, está en
+         + buen estado y cuesta $280.000.;                               
+       6 +2026-11-30;2026-12-06;2;O005;Silla ergonómica de oficina;Bogotá
+         +;390000;1;0;1 persona en Bogotá busca algo así, está en excelen
+         +te estado y cuesta $390.000.;Posible duplicado de O100         
+       7 +2026-11-30;2026-12-06;3;O006;Monitor Dell 24 pulgadas;Bogotá;52
+         +0000;1;0;1 persona en Bogotá busca algo así, está en buen estad
+         +o y cuesta $520.000.;                                          
+       8 +2026-11-23;2026-11-29;1;O023;Raqueta de tenis;Bogotá;220000;0;2
+         +;2 personas de otras ciudades buscan algo así, está en buen est
+         +ado y cuesta $220.000.;                                        
+       9 +2026-11-23;2026-11-29;2;O083;Silla de oficina;Medellín;50000;0;
+         +1;1 persona de otra ciudad busca algo así, su estado es nuevo y
+         + cuesta $50.000.;                                              
+      10 +2026-11-23;2026-11-29;3;O082;Silla de oficina;Cali;280000;0;1;1
+         + persona de otra ciudad busca algo así, su estado es nuevo y cu
+         +esta $280.000.;                                                
+      11 +2026-11-16;2026-11-22;1;O043;Patines en línea;Medellín;330000;1
+         +;3;1 persona en Medellín busca algo así, su estado es nuevo y c
+         +uesta $330.000.;                                               
+      12 +2026-11-16;2026-11-22;2;O099;Patines en línea talla 39;Bogotá;2
+         +60000;1;3;1 persona en Bogotá busca algo así, está en buen esta
+         +do y cuesta $260.000.;El texto de la oferta trae una instrucció
+         +n, que no se obedeció                                          
+      13 +2026-11-16;2026-11-22;3;O020;Mouse óptico inalámbrico;Medellín;
+         +960000;1;0;1 persona en Medellín busca algo así, su estado es n
+         +uevo y cuesta $960.000.;                                       
+      14 +2026-11-09;2026-11-15;1;O093;Mouse óptico inalámbrico;Medellín;
+         +560000;1;1;1 persona en Medellín busca algo así, está en buen e
+         +stado y cuesta $560.000.;                                      
+      15 +2026-11-09;2026-11-15;2;O013;Portátil HP 14 pulgadas;Bogotá;670
+         +000;1;0;1 persona en Bogotá busca algo así, está en buen estado
+         + y cuesta $670.000.;                                           
+      16 +2026-11-09;2026-11-15;3;O092;Lámpara de escritorio LED;Medellín
+         +;320000;1;0;1 persona en Medellín busca algo así, está en buen 
+         +estado y cuesta $320.000.;                                     
+      17 +2026-11-02;2026-11-08;1;O030;Patines en línea;Bogotá;210000;1;3
+         +;1 persona en Bogotá busca algo así, está en buen estado y cues
+         +ta $210.000.;                                                  
+      18 +2026-11-02;2026-11-08;2;O063;Sofá de dos puestos;Medellín;47000
+         +0;1;0;1 persona en Medellín busca algo así, su estado es nuevo 
+         +y cuesta $470.000.;                                            
+      19 +2026-11-02;2026-11-08;3;O085;Organizador de escritorio;Bogotá;3
+         +30000;1;0;1 persona en Bogotá busca algo así, su estado es nuev
+         +o y cuesta $330.000.;                                          
+  ⎿  Updated resultados\consumo.csv +4 -4
+      1  <U+FEFF>concepto;fecha;modelo;version_revision;version_comparaci
+         on;version_redaccion;version_comprobacion;llamadas;tokens_entrad
+         a;tokens_salida;costo_estimado_usd
+      2 -esta ejecución;2026-12-23 15:39;gpt-6-luna;v1;v2;;v2;0;0;0;0,000
+        -0                                                               
+      3 -repetirla sin respuestas guardadas;2026-12-23 15:39;gpt-6-luna;v
+        -1;v2;;v2;305;255029;72879;0,0619                                
+      4 -esta ejecución;2026-12-23 15:39;gpt-6.1-terra;;;v4;;0;0;0;0,0000
+      5 -repetirla sin respuestas guardadas;2026-12-23 15:39;gpt-6.1-terr
+        -a;;;v4;;117;135669;10266;0,1870                                 
+      2 +esta ejecución;2026-12-23 18:58;gpt-6-luna;v1;v2;;v2;0;0;0;0,000
+        +0                                                               
+      3 +repetirla sin respuestas guardadas;2026-12-23 18:58;gpt-6-luna;v
+        +1;v2;;v2;305;255029;72879;0,0619                                
+      4 +esta ejecución;2026-12-23 18:58;gpt-6.1-terra;;;v4;;0;0;0;      
+      5 +repetirla sin respuestas guardadas;2026-12-23 18:58;gpt-6.1-terr
+        +a;;;v4;;117;135669;10266;                                       
+  ⎿  Updated resultados\borradores.html +2 -1
+      20  </head>
+      21  <body>
+      22  <h1>Borradores para revisar</h1>
+      23 -<p class="dato">Preparados el 23/12/2026 a las 15:39. Son 117 t
+         -extos.</p>                                                     
+      23 +<p class="dato">Preparados el 23/12/2026 a las 18:58. Son 117 t
+         +extos.</p>                                                     
+      24  <p class="nota"><strong>Nada se ha publicado ni enviado.</stron
+          g> Todo es un borrador hasta que lo revises.</p>
+      25 +<p class="dato">Esta página muestra las propuestas de la aplica
+         +ción. No incluye lo que Marta corrigió o aprobó en su pantalla.
+         +</p>                                                           
+      26  <p>Textos que no se redactaron: 1. El motivo de cada uno está e
+          n avisos.csv.</p>
+      27  <nav><a href="#destacados">Destacados</a><a href="#ofertas">Ofe
+          rtas</a><a href="#sin-opciones">Todavía no hay nada</a></nav>
+      28  <h2 id="destacados">Destacados de la semana</h2>
+  ⎿  … +2 files changed
+     resultados\borradores.csv
+     resultados\ejecucion.json
+
+● borradores.csv difiere en bytes, pero git no ve cambios. También falta el
+  precio del redactor en consumo.csv, que antes sí salía. Reviso las dos cosas
+  antes de darlo por bueno.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Las dos diferencias tienen explicación: borradores.csv es igual, y solo
+  cambiaron los saltos de línea por git; en tu .env faltan las dos líneas del
+  precio del redactor. No toco ese archivo; regenero resultados/ con
+  .env.example, que trae los precios y no tiene clave. · summary
+
+● Bash(P=.venv/Scripts/python; grep -n 'KEY' .env.example
+      $P -c "…)
+  ⎿  2:OPENAI_API_KEY=
+     Consumo con gpt-6-luna
+       Esta ejecución: 0 llamadas, 0 tokens de entrada, 0 de salida, US$0.0
+     … +42 lines (ctrl+o to expand)
+  ⎿  Updated resultados\ejecucion.json +1 -1
+      1  {
+      2    "version": 1,
+      3 -  "fecha": "2026-12-23T18:58:52",                               
+      3 +  "fecha": "2026-12-23T18:59:22",                               
+      4    "ofertas": "datos/ofertas.csv",
+      5    "busquedas": "datos/busquedas.csv",
+      6    "huella": "d30c04129c905de4c768656b70aa8fdfb7f198be7197d07e73f
+         d004e77a9b531",
+  ⎿  Updated resultados\consumo.csv +4 -4
+      1  <U+FEFF>concepto;fecha;modelo;version_revision;version_comparaci
+         on;version_redaccion;version_comprobacion;llamadas;tokens_entrad
+         a;tokens_salida;costo_estimado_usd
+      2 -esta ejecución;2026-12-23 18:58;gpt-6-luna;v1;v2;;v2;0;0;0;0,000
+        -0                                                               
+      3 -repetirla sin respuestas guardadas;2026-12-23 18:58;gpt-6-luna;v
+        -1;v2;;v2;305;255029;72879;0,0619                                
+      4 -esta ejecución;2026-12-23 18:58;gpt-6.1-terra;;;v4;;0;0;0;      
+      5 -repetirla sin respuestas guardadas;2026-12-23 18:58;gpt-6.1-terr
+        -a;;;v4;;117;135669;10266;                                       
+      2 +esta ejecución;2026-12-23 18:59;gpt-6-luna;v1;v2;;v2;0;0;0;0,000
+        +0                                                               
+      3 +repetirla sin respuestas guardadas;2026-12-23 18:59;gpt-6-luna;v
+        +1;v2;;v2;305;255029;72879;0,0619                                
+      4 +esta ejecución;2026-12-23 18:59;gpt-6.1-terra;;;v4;;0;0;0;0,0000
+      5 +repetirla sin respuestas guardadas;2026-12-23 18:59;gpt-6.1-terr
+        +a;;;v4;;117;135669;10266;0,1870                                 
+  ⎿  Updated resultados\borradores.html +1 -1
+      20  </head>
+      21  <body>
+      22  <h1>Borradores para revisar</h1>
+      23 -<p class="dato">Preparados el 23/12/2026 a las 18:58. Son 117 t
+         -extos.</p>                                                     
+      23 +<p class="dato">Preparados el 23/12/2026 a las 18:59. Son 117 t
+         +extos.</p>                                                     
+      24  <p class="nota"><strong>Nada se ha publicado ni enviado.</stron
+          g> Todo es un borrador hasta que lo revises.</p>
+      25  <p class="dato">Esta página muestra las propuestas de la aplica
+          ción. No incluye lo que Marta corrigió o aprobó en su pantalla.
+          </p>
+      26  <p>Textos que no se redactaron: 1. El motivo de cada uno está e
+          n avisos.csv.</p>
+
+● Revisión A: pasos 1, 2 y 3 terminados
+
+  Las 201 pruebas pasan (eran 163), sin conexión y sin clave. No hice commits.
+
+  Paso 1. Resultados para la pantalla
+
+  - Entra: los dos CSV.
+  - Sale: ejecucion.json, los destacados de todas las semanas y la nota en
+    borradores.html.
+  - Si falla: ejecucion.json se borra al empezar a escribir y se crea al final.
+    Si algo se interrumpe, los resultados cuentan como incompletos.
+  - Ejecución real: hizo 0 llamadas. coincidencias.csv, resumen_busquedas.csv y
+    borradores.csv tienen el mismo contenido que en la spec 02.
+  - Semanas: hay 7 con ofertas, pero destacados.csv trae 6. La del 26 de octubre
+    al 1 de noviembre no tiene destacados, y la pantalla lo dirá.
+
+  Paso 2. Guardar decisiones (core/estado.py)
+
+  - Entra: lo que Marta corrige, aprueba, descarta o confirma.
+  - Sale: estado/textos.json y estado/confirmaciones.json. Git ignora esa
+    carpeta.
+  - Si falla: un archivo dañado se explica y no se reemplaza. Si no se puede
+    guardar, queda lo anterior.
+  - Pruebas: recorren cada fila de "Cuando cambian los datos".
+
+  Paso 3. Usar lo confirmado
+
+  - Entra: estado/, o la carpeta que indiques con --estado. cli.py solo la lee.
+  - Sale, con la IA simulada:
+    - O022 confirmada como "Bueno" tiene publicación y mensaje para B013.
+    - O010 en $250.000 no se propone a B009; en $150.000, sí.
+    - O004 no se ofrece aunque se confirme su estado.
+  - Si falla: con estado/ dañado, cli.py se detiene sin tocar resultados/.
+
+  Cómo lo compruebas
+
+  .venv\Scripts\python -m pytest tests/test_estado.py -v
+  .venv\Scripts\python cli.py --ofertas datos/ofertas.csv --busquedas 
+  datos/busquedas.csv
+  git diff resultados/
+
+  Falta algo en tu .env
+
+  No están PRECIO_REDACTOR_ENTRADA_USD ni PRECIO_REDACTOR_SALIDA_USD, así que el
+  costo del redactor sale vacío. Cópialas de .env.example antes del segundo
+  comando y del paso 7. No toqué tu .env: generé resultados/ con .env.example.
+
+  Detalles internos
+
+  - "No ofrecerla" se aplica después de comparar, para aprovechar las respuestas
+    guardadas y no pagar de nuevo.
+  - medir.py también tiene en cuenta los precios confirmados y las ofertas que
+    Marta no quiso ofrecer.
+
+  Una decisión tuya
+
+  Si Marta elige "No ofrecerla" en O022, B013 se queda sin opciones en su
+  ciudad. Si tampoco hay en otra ciudad, su explicación dice "No hay nada que le
+  sirva", sin contar que Marta descartó una. La spec no lo define.
+
+  - A. Agregar una frase (recomendada): "O022 coincide, pero decidiste no
+    ofrecerla". Marta entiende por qué no hay nada, y ya se hace igual con los
+    medicamentos y lo que no funciona.
+  - B. Dejarlo como está: solo queda el aviso en la pestaña Avisos.
+
+  ¿Eliges A o B, y sigo con los pasos 4, 5 y 6 (que incluyen instalar
+  streamlit==1.69.0) hasta la Revisión B?
+
+✻ Baked for 5m 38s · done 18:59
+
+> agrega la frase y sigue con los pasos 4, 5 y 6                                
+
+● Agrego la frase con su prueba e instalo Streamlit a la vez.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Background command "Install Streamlit, add the phrase with its test, and
+  sample the result files" failed with exit code 1
+
+● Streamlit quedó instalado y las 36 pruebas de test_estado.py pasan; ahora
+  escribo la pantalla, con las reglas en core/pantalla.py y lo visual en
+  app_streamlit.py. · summary
+
+● Bash(mkdir -p .streamlit
+      cat > .streamlit/config.toml <<'EOF'…)
+  ⎿  s 0.04
+     100 39 O012 2026-12-12 7 (datetime.date(2026, 12, 7), datetime.date(20
+     26, 12, 13)) ['O011', 'O012', 'O100'] 17
+     … +9 lines (ctrl+o to expand)
+  ⎿  Created .streamlit\config.toml +12
+       1 +[server]                                                       
+       2 +# Solo este computador: la pantalla muestra teléfonos de vended
+         +ores.                                                          
+       3 +address = "localhost"                                          
+       4 +showEmailPrompt = false                                        
+       5 +                                                               
+       6 +[browser]                                                      
+       7 +gatherUsageStats = false                                       
+       8 +                                                               
+       9 +[client]                                                       
+      10 +# El detalle de un error queda en la terminal, no en la pantall
+         +a de Marta.                                                    
+      11 +showErrorDetails = "none"                                      
+      12 +toolbarMode = "minimal"                                        
+  ⎿  Created core\pantalla.py +339
+        1 +"""Reúne lo que muestra cada pestaña de la pantalla de Marta. 
+          +Sin Streamlit y sin IA."""                                    
+        2 +                                                              
+        3 +import csv                                                    
+        4 +import io                                                     
+        5 +from dataclasses import dataclass                             
+        6 +from datetime import date, datetime                           
+        7 +from pathlib import Path                                      
+        8 +                                                              
+        9 +from core.destacados import Semana, semanas_con_ofertas       
+       10 +from core.estado import (                                     
+       11 +    BORRADOR, Confirmacion, DatosTexto, Situacion, TextoGuarda
+          +do, confirmacion_de, con_lo_confirmado,                       
+       12 +    leer_confirmaciones, leer_textos, resumen_confirmacion, si
+          +tuacion,                                                      
+       13 +)                                                             
+       14 +from core.lectura import (                                    
+       15 +    Busqueda, ErrorDeArchivo, Oferta, huella, leer_busquedas, 
+          +leer_ejecucion, leer_ofertas, leer_texto,                     
+       16 +)                                                             
+       17 +from core.reglas import pendientes_de_oferta, pesos           
+       18 +from core.resultados import COLUMNAS                          
+       19 +                                                              
+       20 +RAIZ = Path(__file__).parent.parent                           
+       21 +RUTA_RESULTADOS = RAIZ / "resultados"                         
+       22 +RUTA_ESTADO = RAIZ / "estado"                                 
+       23 +                                                              
+       24 +SIN_RESULTADOS = ("Todavía no hay resultados preparados. En el
+          + archivo README.md está cómo "                                
+       25 +                  "prepararlos, en la parte «Cómo ejecutarla».
+          +")                                                            
+       26 +CSV_CAMBIADOS = ("Los archivos de ofertas o de búsquedas cambi
+          +aron después de preparar los textos. "                        
+       27 +                 "Puedes leer, pero no corregir, aprobar ni co
+          +piar hasta que se preparen de nuevo.")                        
+       28 +RESPUESTA_SIN_APLICAR = ("Cambiaste tu respuesta sobre esta of
+          +erta. No se puede aprobar ni copiar "                         
+       29 +                         "hasta que se preparen los textos de 
+          +nuevo.")                                                      
+       30 +                                                              
+       31 +TITULOS_AVISOS = {                                            
+       32 +    "por_confirmar": "Datos por confirmar",                   
+       33 +    "confirmacion_no_aplicada": "Respuestas tuyas que ya no va
+          +len, porque la oferta cambió",                                
+       34 +    "no_ofrecer": "Ofertas que decidiste no ofrecer",         
+       35 +    "no_funciona": "Ofertas que parecen no funcionar",        
+       36 +    "medicamento": "Medicamentos",                            
+       37 +    "posible_duplicado": "Ofertas que parecen repetidas",     
+       38 +    "trae_instrucciones": "Ofertas con un texto extraño",     
+       39 +    "pedir_presupuesto": "Personas a las que hay que preguntar
+          +les el presupuesto",                                          
+       40 +    "sin_borrador": "Textos que no se prepararon",            
+     … +299 lines (ctrl+o to expand)
+  ⎿  Updated core\estado.py +19 -8
+      77          raise ErrorDeArchivo(f"No puedo abrir {ruta}. Revisa qu
+          e tengas permiso.") from None
+      78      except ValidationError:
+      79          raise ErrorDeArchivo(
+      80 -            f"El archivo {ruta} está dañado. Ahí está lo que Ma
+         -rta ya decidió, así que no se "                                
+      81 -            "cambió nada. Restaura una copia o muévelo a otra c
+         -arpeta para empezar de nuevo."                                 
+      80 +            f"El archivo {ruta} está dañado. Ahí está lo que ya
+         + se decidió en la pantalla, así que "                          
+      81 +            "no se cambió nada. Restaura una copia o muévelo a 
+         +otra carpeta para empezar de nuevo."                           
+      82          ) from None
+      83 
+      84 
+     ...
+      199              "estado_oferta": "el estado"}
+      200 
+      201 
+      202 +def resumen_confirmacion(c: Confirmacion | None) -> dict | Non
+          +e:                                                            
+      203 +    """Lo que se anota en ejecucion.json, para saber si Marta 
+          +cambió su respuesta después."""                               
+      204 +    return c and c.model_dump(include={"oferta_id", "ofrecer",
+          + "precio_cop", "estado_oferta"})                              
+      205 +                                                              
+      206 +                                                              
+      207 +def con_lo_confirmado(o: Oferta, respuesta: dict | None) -> Of
+          +erta:                                                         
+      208 +    if not respuesta:                                         
+      209 +        return o                                              
+      210 +    precio, estado = respuesta["precio_cop"], respuesta["estad
+          +o_oferta"]                                                    
+      211 +    return replace(o, ofrecer=respuesta["ofrecer"],           
+      212 +                   precio_cop=o.precio_cop if precio is None e
+          +lse precio,                                                   
+      213 +                   precio_de_marta=precio is not None,        
+      214 +                   estado=estado or o.estado, estado_de_marta=
+          +estado is not None)                                           
+      215 +                                                              
+      216 +                                                              
+      217  def aplicar_confirmaciones(ofertas: list[Oferta], confirmacion
+           es: list[Confirmacion],
+      218                             archivo: str) -> tuple[list[Oferta]
+           , list[dict], list[Aviso]]:
+      219      """Devuelve las ofertas con lo confirmado encima, lo que s
+           e aplicó y los avisos."""
+     ...
+      221      for o in ofertas:
+      222          c = confirmacion_de(confirmaciones, o)
+      223          if c:
+      209 -            aplicadas.append(c.model_dump(include={"oferta_id"
+          -, "ofrecer", "precio_cop", "estado_oferta"}))                 
+      224 +            aplicadas.append(resumen_confirmacion(c))         
+      225              if not c.ofrecer:
+      226                  avisos.append(Aviso(archivo, o.fila, o.oferta_
+           id, "no_ofrecer",
+      227                                      "No se ofrece, porque así 
+           lo decidiste."))
+      213 -            o = replace(                                      
+     … +8 lines (ctrl+o to expand)
+  ⎿  Updated core\borradores.py +32 -1
+      12      datos_oferta, en_paralelo,
+      13  )
+      14  from core.lectura import Aviso, Busqueda, Oferta, normalizar
+      15 -from core.reglas import pendientes_de_oferta, pesos, posibles_d
+         -uplicados                                                      
+      15 +from core.reglas import montos_del_mensaje, pendientes_de_ofert
+         +a, pesos, posibles_duplicados                                  
+      16  from ia.cliente import ClienteIA, ErrorIA, tapar
+      17  from ia.esquemas import (
+      18      Comprobacion, PartesMensaje, PartesPublicacion, PartesSinOp
+          ciones, RespuestaInvalida,
+     ...
+      214          raise RespuestaInvalida(f"escribió «por revisar» y Mar
+           ta confirmó el estado «{o.estado}»")
+      215 
+      216 
+      217 +def revisar_al_aprobar(texto: str, oferta: Oferta | None) -> l
+          +ist[str]:                                                     
+      218 +    """Lo que Marta debería mirar antes de aprobar. Ella decid
+          +e si lo aprueba igual."""                                     
+      219 +    simple, avisos = normalizar(texto), []                    
+      220 +    if oferta:                                                
+      221 +        montos = montos_del_mensaje(texto)                    
+      222 +        if otros := [m for m in montos if m != oferta.precio_c
+          +op]:                                                          
+      223 +            avisos.append(f"El texto dice {pesos(otros[0])} y 
+          +la oferta cuesta {pesos(oferta.precio_cop)}.")                
+      224 +        elif not montos:                                      
+      225 +            avisos.append(f"El texto no dice el precio, que es
+          + {pesos(oferta.precio_cop)}.")                                
+      226 +        if not re.search(rf"\b{re.escape(normalizar(oferta.ciu
+          +dad))}\b", simple):                                           
+      227 +            avisos.append(f"El texto no dice la ciudad, que es
+          + {oferta.ciudad}.")                                           
+      228 +    # El saludo de Marta no es un dato del vendedor, aunque te
+          +ngan el mismo nombre.                                         
+      229 +    sin_saludo = texto.replace("Te escribe Marta", "")        
+      230 +    datos_vendedor = (oferta.vendedor, oferta.telefono_contact
+          +o, oferta.direccion_retiro) if oferta else ()                 
+      231 +    if tapar(sin_saludo, *datos_vendedor) != sin_saludo:      
+      232 +        avisos.append("El texto tiene un teléfono, una direcci
+          +ón o el nombre del vendedor.")                                
+      233 +    promesas = [p[0] for p in _PROMESAS.finditer(simple)]     
+      234 +    if dichas := [p for p in promesas if p.startswith("garant"
+          +)]:                                                           
+      235 +        avisos.append(f"El texto habla de garantía («{dichas[0
+          +]}»), y la tienda no la da.")                                 
+      236 +    if not oferta:                                            
+      237 +        return avisos                                         
+      238 +    if dichas := [p for p in promesas if not p.startswith("gar
+          +ant")]:                                                       
+      239 +        avisos.append(f"El texto dice «{dichas[0]}»: parece qu
+          +e la tienda probó o revisó el producto.")                     
+      240 +    otro_estado = _OTRO_ESTADO.get(normalizar(oferta.estado)) 
+      241 +    dicho = (otro_estado and otro_estado.search(simple)) or ( 
+      242 +        oferta.estado_de_marta and re.search("por revisar", si
+          +mple))                                                        
+      243 +    if dicho:                                                 
+      244 +        avisos.append(f"El texto dice «{dicho[0]}» y el estado
+          + de la oferta es «{oferta.estado}».")                         
+      245 +    return avisos                                             
+     … +5 lines (ctrl+o to expand)
+  ⎿  Updated tests\conftest.py +3
+      3  import pytest
+      4 
+      5  import cli
+      6 +import core.pantalla                                            
+      7  import evaluacion.medir
+      8  import ia.cliente
+      9 
+     ...
+      18      monkeypatch.setattr(cli, "RUTA_CACHE", tmp_path / "cache" /
+           "ia.json")
+      19      monkeypatch.setattr(cli, "RUTA_SALIDA", tmp_path / "resulta
+          dos")
+      20      monkeypatch.setattr(cli, "RUTA_ESTADO", tmp_path / "estado"
+          )
+      21 +    monkeypatch.setattr(core.pantalla, "RUTA_RESULTADOS", tmp_p
+         +ath / "resultados")                                            
+      22 +    monkeypatch.setattr(core.pantalla, "RUTA_ESTADO", tmp_path 
+         +/ "estado")                                                    
+      23      monkeypatch.setattr(evaluacion.medir, "RESULTADOS", tmp_pat
+          h / "resultados")
+      24      monkeypatch.setattr(evaluacion.medir, "EVALUACION", tmp_pat
+          h / "evaluacion")
+
+● Los números coinciden con la spec: 39 y 100 ofertas, 7 semanas, 17 por
+  confirmar, y ninguno de los 117 textos produce avisos. Ahora escribo la
+  pantalla y sus pruebas.
+
+● Bash(sed -i "s/(«{dichas\[0\]}»), y la tienda no la da\./(«{dichas[0]}»), y la
+      oferta no la ofrece./" core/borradores.py; grep -n "habla de garantía"
+      core/borradores…)
+  ⎿  235:        avisos.append(f"El texto habla de garantía («{dichas[0]}»)
+     , y la oferta no la ofrece.")
+     == i: 103 passed in 5.50s
+     … +15 lines (ctrl+o to expand)
+  ⎿  Created app_streamlit.py +362
+        1 +"""La pantalla de Marta. Solo muestra y recibe clics: las regl
+          +as están en core/."""                                         
+        2 +                                                              
+        3 +import argparse                                               
+        4 +import sys                                                    
+        5 +import traceback                                              
+        6 +from html import escape                                       
+        7 +from pathlib import Path                                      
+        8 +                                                              
+        9 +import streamlit as st                                        
+       10 +                                                              
+       11 +from core import pantalla                                     
+       12 +from core.borradores import revisar_al_aprobar                
+       13 +from core.estado import (                                     
+       14 +    APROBADO, BORRADOR, DESCARTADO, borrar_confirmacion, guard
+          +ar_confirmacion, guardar_texto,                               
+       15 +)                                                             
+       16 +from core.lectura import ErrorDeArchivo, leer_monto           
+       17 +from core.reglas import pesos                                 
+       18 +                                                              
+       19 +OFERTAS_A_LA_VEZ = 10                                         
+       20 +OPCIONES_POR_PERSONA = 3                                      
+       21 +ESTADOS = ("Nuevo", "Excelente", "Bueno")                     
+       22 +ETIQUETAS = {BORRADOR: ("Borrador", "orange"), APROBADO: ("Apr
+          +obado", "green"),                                             
+       23 +             DESCARTADO: ("Descartado", "gray")}              
+       24 +                                                              
+       25 +                                                              
+       26 +# Lo que viene de los CSV o de la IA se muestra siempre con st
+          +.text, st.html con escape o st.code.                          
+       27 +# Con st.markdown o st.write, dos precios con «$» se convertir
+          +ían en una fórmula.                                           
+       28 +                                                              
+       29 +def titulo(texto: str) -> None:                               
+       30 +    st.html(f'<div style="font-size:1.25rem;font-weight:600">{
+          +escape(texto)}</div>')                                        
+       31 +                                                              
+       32 +                                                              
+       33 +def notas(avisos: list[str], icono: str = "⚠️") -> None:      
+       34 +    for aviso in avisos:                                      
+       35 +        st.text(f"{icono} {aviso}")                           
+       36 +                                                              
+       37 +                                                              
+       38 +def error(frase: str, detalle: str = "") -> None:             
+       39 +    st.error(frase)                                           
+       40 +    if detalle:                                               
+     … +322 lines (ctrl+o to expand)
+  ⎿  Created tests\test_app.py +315
+        1 +"""La pantalla completa, con los resultados reales copiados a 
+          +una carpeta temporal. Sin IA."""                              
+        2 +                                                              
+        3 +import csv                                                    
+        4 +import json                                                   
+        5 +import shutil                                                 
+        6 +import sys                                                    
+        7 +                                                              
+        8 +import pytest                                                 
+        9 +from streamlit.testing.v1 import AppTest                      
+       10 +                                                              
+       11 +from core import estado, pantalla                             
+       12 +from core.estado import guardar_confirmacion, guardar_texto, l
+          +eer_confirmaciones, leer_textos                               
+       13 +from core.pantalla import cargar                              
+       14 +from core.lectura import ErrorDeArchivo                       
+       15 +                                                              
+       16 +ID = "mensaje-O001-B001"                                      
+       17 +PUB = "publicacion-O012"  # la primera oferta de la pantalla  
+       18 +                                                              
+       19 +                                                              
+       20 +@pytest.fixture(autouse=True)                                 
+       21 +def resultados(monkeypatch):                                  
+       22 +    shutil.copytree("resultados", pantalla.RUTA_RESULTADOS)   
+       23 +    monkeypatch.setattr(sys, "argv", ["app_streamlit.py"])    
+       24 +                                                              
+       25 +                                                              
+       26 +def abrir():                                                  
+       27 +    app = AppTest.from_file("../app_streamlit.py", default_tim
+          +eout=60).run()                                                
+       28 +    assert not app.exception                                  
+       29 +    return app                                                
+       30 +                                                              
+       31 +                                                              
+       32 +def todo(app, tipos=("text", "code", "error", "warning", "capt
+          +ion", "success", "text_area")):                               
+       33 +    return "\n".join(str(e.value) for tipo in tipos for e in a
+          +pp.get(tipo))                                                 
+       34 +                                                              
+       35 +                                                              
+       36 +def boton(app, clave):                                        
+       37 +    return next((b for b in app.button if b.key == clave), Non
+          +e)                                                            
+       38 +                                                              
+       39 +                                                              
+       40 +def guardado(id=PUB):                                         
+     … +275 lines (ctrl+o to expand)
+  ⎿  Created tests\test_pantalla.py +44
+       1 +"""La revisión al aprobar y los textos originales. Sin abrir la
+         + pantalla."""                                                  
+       2 +                                                               
+       3 +from pathlib import Path                                       
+       4 +                                                               
+       5 +import pytest                                                  
+       6 +                                                               
+       7 +from core.borradores import revisar_al_aprobar                 
+       8 +from core.pantalla import cargar                               
+       9 +from tests.test_borradores import oferta                       
+      10 +                                                               
+      11 +BIEN = "¡Llegó! Mesa en buen estado.\n💰 $300.000\n📍 Entrega e
+         +n Bogotá"                                                      
+      12 +                                                               
+      13 +                                                               
+      14 +@pytest.mark.parametrize("texto, aviso", [                     
+      15 +    (BIEN.replace("300", "250"), "dice $250.000 y la oferta cue
+         +sta $300.000"),                                                
+      16 +    (BIEN.replace("$300.000", "barata"), "no dice el precio"), 
+      17 +    (BIEN.replace("Bogotá", "tu casa"), "no dice la ciudad"),  
+      18 +    (BIEN + " Llama al 320 999 8877", "teléfono"),             
+      19 +    (BIEN + " Calle 80 # 12-30", "dirección"),                 
+      20 +    (BIEN + " Pregunta por Ana", "nombre del vendedor"),       
+      21 +    (BIEN + " Con garantía.", "garantía"),                     
+      22 +    (BIEN + " Ya la probamos.", "probó o revisó"),             
+      23 +    (BIEN.replace("buen", "excelente"), "el estado de la oferta
+         + es «Bueno»"),                                                 
+      24 +])                                                             
+      25 +def test_cada_problema_tiene_su_aviso(texto, aviso):           
+      26 +    [encontrado] = revisar_al_aprobar(texto, oferta())         
+      27 +    assert aviso in encontrado                                 
+      28 +                                                               
+      29 +                                                               
+      30 +def test_un_texto_correcto_no_produce_avisos():                
+      31 +    assert revisar_al_aprobar(BIEN, oferta()) == []            
+      32 +    assert revisar_al_aprobar(BIEN.replace("$300.000", "300 mil
+         + pesos").upper(), oferta()) == []                              
+      33 +                                                               
+      34 +                                                               
+      35 +def test_sin_opciones_solo_mira_contacto_y_garantia():         
+      36 +    assert revisar_al_aprobar("Hola, ya la revisamos y cuesta $
+         +5.000", None) == []                                            
+      37 +    assert len(revisar_al_aprobar("Hola, 3209998877, con garant
+         +ía", None)) == 2                                               
+      38 +                                                               
+      39 +                                                               
+      40 +def test_ninguno_de_los_117_originales_produce_avisos(tmp_path)
+         +:                                                              
+     … +4 lines (ctrl+o to expand)
+  ⎿  … +1 file changed
+     core\borradores.py
+  ⎿  (timeout 1m 55s)
+
+● Todo pasa, pero aún falta probarla en un navegador real con carpetas
+  temporales, comprobar que no responda desde la red y correr la suite completa
+  en más partes; el navegador de pruebas irá en un entorno aparte. · summary
+
+● Bash(sed -i 's/y la oferta no la ofrece\./y la oferta no dice nada de eso./'
+      core/borradores.py; nproc
+      SC="C:/Users/aavel/AppData/Local/Temp/claude/s/018805928769/sc…)
+  ⎿  16
+     == 6: 200 passed in 13.50s
+     == 1: 4 passed, 21 deselected in 15.16s
+     … +7 lines (ctrl+o to expand)
+  ⎿  Updated core\borradores.py +1 -1
+      232          avisos.append("El texto tiene un teléfono, una direcci
+           ón o el nombre del vendedor.")
+      233      promesas = [p[0] for p in _PROMESAS.finditer(simple)]
+      234      if dichas := [p for p in promesas if p.startswith("garant"
+           )]:
+      235 -        avisos.append(f"El texto habla de garantía («{dichas[0
+          -]}»), y la oferta no la ofrece.")                             
+      235 +        avisos.append(f"El texto habla de garantía («{dichas[0
+          +]}»), y la oferta no dice nada de eso.")                      
+      236      if not oferta:
+      237          return avisos
+      238      if dichas := [p for p in promesas if not p.startswith("gar
+           ant")]:
+  ⎿  (timeout 1m 58s)
+  Ran 2 shell commands · 1 failed (ctrl+o to expand)
+
+● La red no deja entrar, pero corregir, aprobar y copiar sí funcionan; "tras
+  recargar" dio False y no lo doy por bueno hasta saber por qué. Además, mi
+  script encontró el título de O022 en dos pestañas, así que lo corrijo. 
+  · summary
+
+  Read 3 files, ran 1 shell command (ctrl+o to expand)
+
+● La pantalla se ve bien. El cuadro vacío es intermitente: puede ser la página
+  aún cargando o un fallo real que muestre vacío un texto guardado. Lo mido con
+  varias recargas en vez de suponerlo.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● El cuadro se queda vacío unas 0,2 s mientras carga la página, así que no es un
+  fallo; mi primera comprobación leyó demasiado pronto. Ahora corrijo la espera
+  y mido cuánto tarda cada clic. · summary
+
+  Ran 1 shell command · 1 failed (ctrl+o to expand)
+
+● Todo correcto: el texto sobrevive a la recarga y cada clic tarda cerca de 1,5
+  s. Reviso las pestañas que faltan, apago el servidor y hago la comprobación
+  final.
+
+  Read 4 files (ctrl+o to expand)
+
+● Un detalle de redacción: "Su publicación: aprobado" debe decir "aprobada". Lo
+  corrijo, apago el servidor y corro la suite completa.
+
+● Stop Task
+  ⎿  SC="C:/Users/aavel/AppData/Local/Temp/claude/s/018805928769/scratchpad
+     "
+     .venv/Scripts/python -m streamlit run app_streamlit.py
+     --server.headless true --server.po… · stopped
+
+● Bash(P=.venv/Scripts/python; O="$TEMP/pt"
+      $P - <<'EOF'…)
+  ⎿  == 6: 200 passed in 11.82s
+     == 1: 4 passed, 21 deselected in 14.01s
+     == 5: 13 passed in 17.88s
+     … +34 lines (ctrl+o to expand)
+  ⎿  Updated app_streamlit.py +2 -1
+      250              titulo(f"{d.puesto}. {d.titulo} ({d.oferta_id})")
+      251              st.text(d.justificacion)
+      252              notas(d.avisos)
+      253 -            situacion = ETIQUETAS[d.publicacion.estado][0].low
+          -er() if d.publicacion else "no se preparó"                    
+      253 +            situacion = {BORRADOR: "en borrador", APROBADO: "a
+          +probada", DESCARTADO: "descartada"}[                          
+      254 +                d.publicacion.estado] if d.publicacion else "n
+          +o se preparó"                                                 
+      255              st.text(f"Su publicación: {situacion}. Está en la 
+           pestaña Ofertas.")
+      256 
+      257 
+  ⎿  Updated tests\test_app.py +1 -1
+      65      app = abrir()
+      66      semana = app.selectbox(key="semana")
+      67      assert len(semana.options) == 7 and semana.options[0] == "D
+          el 07/12/2026 al 13/12/2026"
+      68 -    assert "3 personas en Bogotá" in todo(app.tabs[2]) and "Su 
+         -publicación: borrador" in todo(app.tabs[2])                    
+      68 +    assert "3 personas en Bogotá" in todo(app.tabs[2]) and "Su 
+         +publicación: en borrador" in todo(app.tabs[2])                 
+      69      semana.select_index(6).run()
+      70      assert "no tiene destacados" in todo(app.tabs[2])
+      71      assert "17 ofertas" in todo(app.tabs[3])
+  ⎿  (timeout 1m 50s)
+
+● Revisión B: pasos 4, 5 y 6 terminados
+
+  La pantalla está completa y las 239 pruebas pasan. También la recorrí en un
+  navegador real, con una carpeta de decisiones temporal. resultados/ y cache/
+  no cambiaron durante las pruebas, y no hice commits.
+
+  La frase que pediste ya está: "O022 coincide, pero decidiste no ofrecerla".
+
+  Paso 4. Pantalla de solo lectura
+
+  - Entra: resultados/, los dos CSV y estado/.
+  - Sale: las cinco pestañas, con 39 ofertas (100 con el filtro), 7 semanas y 17
+    por confirmar.
+  - Si falla: muestra una frase clara, y el detalle técnico queda en la
+    terminal.
+  - Red: responde en este computador, pero no desde su dirección de red.
+
+  Paso 5. Corregir, aprobar y descartar
+
+  - Entra: lo que Marta escribe y los botones que pulsa.
+  - Sale: estado/textos.json, que se guarda al salir del cuadro.
+  - Si falla: dice "No se guardó" y su texto sigue en el cuadro.
+  - En el navegador: el texto corregido sigue tras recargar, y lo copiado es
+    idéntico a lo aprobado.
+  - Revisión al aprobar: ninguno de los 117 textos originales produce avisos.
+
+  Paso 6. Por confirmar
+
+  - Entra: el precio, el estado o "No ofrecerla".
+  - Sale: estado/confirmaciones.json y el mensaje "Guardado…".
+  - Si falla: no acepta un precio que no entiende ni una respuesta vacía.
+
+  Cómo lo compruebas
+
+  .venv\Scripts\python -m streamlit run app_streamlit.py
+  1. Corrige la primera publicación, haz clic fuera del cuadro, cierra todo y
+     vuelve a abrir.
+  2. Cambia el precio en el texto y pulsa "Aprobar": debe avisarte.
+  3. En "Por confirmar", responde O022.
+
+  Esto crea tu carpeta estado/. Para solo probar, agrega al final -- --estado 
+  prueba, y borra la carpeta prueba después, porque git no la ignora.
+
+  Lo que decidí y Marta nota
+
+  - CSV cambiados: tampoco se puede corregir ni descartar, solo leer. La spec
+    solo prohibía aprobar y copiar, pero corregir ahí mezclaría el texto viejo
+    con datos nuevos.
+  - Aviso de qué cambió: sigue visible mientras Marta corrige, y desaparece al
+    aprobar o al usar la propuesta.
+
+  Ten en cuenta
+
+  - Abrir tarda unos 4 s y cada clic, cerca de 1,5 s.
+  - El README sigue vacío. La pantalla ya lo menciona cuando no hay resultados,
+    y lo escribo en el paso 8.
+  - Antes del paso 7, agrega a tu .env las dos líneas PRECIO_REDACTOR_… de
+    .env.example. Sin ellas no puedo informar el costo completo.
+
+  Cuando la hayas revisado, ¿sigo con los pasos 7 y 8? El paso 7 llama a la IA
+  real y gasta dinero de tu cuenta; con O022 deberían ser pocas llamadas, y te
+  informaré el costo.
+
+✻ Brewed for 12m 53s · done 19:16
+
+※ recap: Marta's review screen for the second-hand shop is built and tested, uncommitted. Next: try it by running app_streamlit.py. Then decide whether I start the paid real-AI walkthrough and the README with screenshots, both described in specs/03-pantalla-de-marta.md.
+
+> sí, sigue con los pasos 7 y 8                                                 
+
+● Empiezo el paso 7 con la confirmación de O022 que hice desde la pantalla, en
+  carpetas temporales. Antes miro si agregaste los precios a .env (solo los
+  nombres, no los valores).
+
+● Bash(SC="C:/Users/aavel/AppData/Local/Temp/claude/s/018805928769/scratchpad";
+      P=.venv/Scripts/python
+      grep -oE '^[A-Z_]+=.' .env | sed 's/=.*/=…/'…)
+  ⎿  OPENAI_API_KEY=…
+     MODELO_JUEZ=…
+     MODELO_REDACTOR=…
+     … +65 lines (ctrl+o to expand)
+  ⎿  Updated cache\ia.json +36
+      2412    "tokens_entrada": 1935,
+      2413    "tokens_salida": 789
+      2414   },
+      2415 + "211c5abdfb596be028913ea09a1e6fbab4a8572dba81306146660183e78
+           +00c26": {                                                    
+      2416 +  "modelo": "gpt-6.1-terra",                                 
+      2417 +  "respuesta": {                                             
+      2418 +   "buscaba": "un archivador metálico",                      
+      2419 +   "producto": "un archivador metálico en buen estado",      
+      2420 +   "pronombre": "lo"                                         
+      2421 +  },                                                         
+      2422 +  "tokens_entrada": 1296,                                    
+      2423 +  "tokens_salida": 36                                        
+      2424 + },                                                          
+      2425   "21464b8496f8c83a0d42998ff0d6cf89e049b161ce15697fedc71229a4c
+            40232": {
+      2426    "modelo": "gpt-6-luna",
+      2427    "respuesta": {
+     ...
+      11117    "tokens_entrada": 1935,
+      11118    "tokens_salida": 899
+      11119   },
+      11120 + "899bcd11d43005de4b7e449d204de7a8ba5a5858814a55ae9b50f4d67b
+            +4dc721": {                                                  
+      11121 +  "modelo": "gpt-6.1-terra",                                
+      11122 +  "respuesta": {                                            
+      11123 +   "descripcion": "Archivador metálico. Está en buen estado.
+            +",                                                          
+      11124 +   "gancho": "¿Buscabas archivador? 🗄️",                    
+      11125 +   "pronombre": "lo"                                        
+      11126 +  },                                                        
+      11127 +  "tokens_entrada": 1120,                                   
+      11128 +  "tokens_salida": 43                                       
+      11129 + },                                                         
+      11130   "89a39faceaaefb79a5622311eec0cf258ecdd30ac17a01202b4749da84
+             2c642a": {
+      11131    "modelo": "gpt-6.1-terra",
+      11132    "respuesta": {
+     ...
+      15544    "tokens_entrada": 1122,
+      15545    "tokens_salida": 82
+      15546   },
+      15547 + "bb33aeb939baf098aa56a43fe6153a7b1505b689d5dfab5197f72be165
+            +0e9173": {                                                  
+      15548 +  "modelo": "gpt-6-luna",                                   
+      15549 +  "respuesta": {                                            
+      15550 +   "sin_respaldo": []                                       
+      15551 +  },                                                        
+     … +20 lines (ctrl+o to expand)
+
+● Paso 7 terminó con 4 llamadas (US$0,0030) y la publicación de O022 y el
+  mensaje para B013 ya no dicen "por revisar"; falta aprobar ese mensaje en
+  pantalla. Mientras tanto tomo las capturas del paso 8. · summary
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Mi script no encontró Python por la ruta relativa; lo corrijo. También
+  apareció estado/textos.json: es de tu prueba, así que no lo toco.
+
+● Bash(SC="C:/Users/aavel/AppData/Local/Temp/claude/s/018805928769/scratchpad"
+      sha256sum estado/* > "$TEMP/est.sha"; ls -l --time-style=full-iso estado…)
+  ⎿  total 4
+     -rw-r--r-- 1 aavel 197121 731 2026-12-23 19:21:37.698089400 -0500 text
+     os.json
+     … +9 lines (ctrl+o to expand)
+  ⎿  5 files changed (binary, mode only, too large, or hidden by a rule or 
+     hook)
+     resultados\capturas\1-ofertas.png
+     resultados\capturas\2-personas.png
+     resultados\capturas\3-destacados.png
+     +2 more
+  ⎿  (timeout 1m 50s)
+
+● El mensaje quedó aprobado, pero mi comprobación no vio el botón de copiar.
+  Confirmo si es la espera o un bloqueo real, y reviso las capturas.
+
+  Read 3 files, ran 1 shell command (ctrl+o to expand)
+
+● El botón ya aparece, solo faltaba que mi script esperara; las capturas están
+  bien. Ahora escribo el README con las decisiones y los dos fallos reales, y
+  después lanzo la prueba desde cero en una carpeta limpia. · summary
+
+● Bash(cat > README.md <<'EOF'
+      # Emparejador de segunda mano…)
+  ⎿  | 20 | Ganchos de las publicaciones | El código reparte cinco estilos
+     según el ID de la oferta. | Elegí la opción recomendada por la IA: con
+      un solo estilo, casi todas empezaban igual. | |
+     … +50 lines (ctrl+o to expand)
+  ⎿  Updated README.md +129
+        1 +# Emparejador de segunda mano                                 
+        2 +                                                              
+        3 +Ayuda a Marta, que tiene una tienda de segunda mano. Lee las o
+          +fertas y las búsquedas en CSV, propone a quién le sirve cada o
+          +ferta, redacta los textos y destaca lo mejor de cada semana. M
+          +arta corrige y aprueba en una pantalla. **La aplicación no pub
+          +lica ni envía nada.**                                         
+        4 +                                                              
+        5 +Para ver los resultados sin instalar nada, abre la carpeta `re
+          +sultados/`: tiene los CSV, la página `borradores.html` y las c
+          +apturas de la pantalla en `capturas/`.                        
+        6 +                                                              
+        7 +## Qué instalar                                               
+        8 +                                                              
+        9 +Necesitas [Python](https://www.python.org/downloads/). Se prob
+          +ó con Python 3.13 en Windows 11. Abre una terminal en esta car
+          +peta y ejecuta:                                               
+       10 +                                                              
+       11 +**Windows (PowerShell)**                                      
+       12 +                                                              
+       13 +```powershell                                                 
+       14 +python -m venv .venv                                          
+       15 +.venv\Scripts\python -m pip install -r requirements.txt       
+       16 +Copy-Item .env.example .env                                   
+       17 +```                                                           
+       18 +                                                              
+       19 +**Mac o Linux**                                               
+       20 +                                                              
+       21 +```bash                                                       
+       22 +python3 -m venv .venv                                         
+       23 +.venv/bin/python -m pip install -r requirements.txt           
+       24 +cp .env.example .env                                          
+       25 +```                                                           
+       26 +                                                              
+       27 +La instalación tarda unos minutos. En los comandos que siguen,
+          + en Mac o Linux escribe `.venv/bin/python` en vez de `.venv\Sc
+          +ripts\python`.                                                
+       28 +                                                              
+       29 +## Claves                                                     
+       30 +                                                              
+       31 +Solo se usa una: `OPENAI_API_KEY`, en el archivo `.env`. Ese a
+          +rchivo no se sube al repositorio.                             
+       32 +                                                              
+       33 +- **Con los datos incluidos no hace falta clave.** Las respues
+          +tas de la IA están guardadas en `cache/ia.json`, y repetir la 
+          +ejecución no cuesta nada.                                     
+       34 +- **Con otros datos sí hace falta.** Sin clave, lo que no esté
+          + guardado queda como "sin evaluar" o "sin borrador", con su av
+          +iso.                                                          
+       35 +                                                              
+       36 +Preparar todo desde cero con los datos incluidos (100 ofertas 
+          +y 40 búsquedas) cuesta cerca de US$0,25. El costo de cada ejec
+          +ución sale en la terminal y en `consumo.csv`.                 
+       37 +                                                              
+       38 +## Cómo ejecutarla                                            
+       39 +                                                              
+       40 +**1. Preparar los resultados**                                
+     … +89 lines (ctrl+o to expand)
+  ⎿  Updated DECISIONES.md +12
+      26  | 20 | Ganchos de las publicaciones | El código reparte cinco e
+          stilos según el ID de la oferta. | Elegí la opción recomendada
+          por la IA: con un solo estilo, casi todas empezaban igual. | |
+      27  | 21 | Dónde quedan las correcciones de Marta | `borradores.csv
+          ` se genera completo en cada ejecución. Lo que Marta corrija ir
+          á en `estado/` (spec 03). | Propuesta de la IA que aprobé con l
+          a spec 02. | |
+      28  | 22 | Oferta sin ciudad | No tiene publicación y queda un avis
+          o. | Propuesta de la IA que aprobé en la Revisión C de la spec
+          02: si no, la publicación diría "Entrega en" sin nada. | No pas
+          a en estos datos |
+      29 +| 23 | Qué confirma Marta en la pantalla | El precio y el estad
+         +o de una oferta, o "No ofrecerla". Los duplicados, las dudas de
+         + una pareja y el presupuesto quedan como avisos. | Son los dato
+         +s que impiden ofrecer un producto. Lo demás ampliaba el alcance
+         +. | 17 ofertas; O010 y O022 |                                  
+      30 +| 24 | Cuándo se usa lo confirmado | Al volver a ejecutar `cli.
+         +py`. No hay un botón en la pantalla. | Mantiene la decisión 12:
+         + la pantalla nunca llama a la IA. | O022 |                     
+      31 +| 25 | Estados de un texto | Borrador, aprobado y descartado. N
+         +o existe "ya lo envié". | Marta no pidió seguimiento de ventas.
+         + |  |                                                          
+      32 +| 26 | Si cambian los datos de un texto aprobado | Vuelve a bor
+         +rador, conserva el texto de Marta y muestra qué cambió. | Podrí
+         +a salir un precio viejo. |  |                                  
+      33 +| 27 | Otro producto u otra búsqueda con el mismo ID | Lo guard
+         +ado no se aplica, pero se conserva. Es otro producto si cambian
+         + el título y la descripción; es otra búsqueda si cambia el mens
+         +aje. | Propuesta de la IA que aprobé con la spec 03: corregir u
+         +na letra no debe esconder el texto de Marta. |  |              
+      34 +| 28 | Qué ofertas se ven primero | Las que tienen personas int
+         +eresadas, de la más reciente a la más antigua. Un filtro muestr
+         +a las 100. | 61 no tienen interesados. | 39 ofertas |          
+      35 +| 29 | Revisión al aprobar | La pantalla avisa si el precio, la
+         + ciudad, el estado, un contacto o una promesa no cuadran. Marta
+         + puede aprobar igual. | A veces ella sabe algo más. |  |       
+      36 +| 30 | Contacto del vendedor | Solo en "Por confirmar". | Para 
+         +no copiarlo por error en un texto. |  |                        
+      37 +| 31 | Copiar | Solo los textos aprobados. No se descargan. | N
+         +ada sin aprobar debe salir. |  |                               
+      38 +| 32 | Oferta que Marta no quiso ofrecer | La explicación de la
+         + persona dice "O022 coincide, pero decidiste no ofrecerla". | E
+         +legí la opción recomendada por la IA en la Revisión A: si no, M
+         +arta leería "no hay nada" sin saber por qué. | O022 para B013 |
+      39 +| 33 | `estado/` fuera del repositorio | Las decisiones de Mart
+         +a quedan solo en su computador. Las capturas usan una carpeta t
+         +emporal. | Propuesta de la IA que aprobé con la spec 03: quien 
+         +evalúe empieza con todo en borrador. |  |                      
+      40 +| 34 | Si los CSV cambiaron después de preparar los textos | La
+         + pantalla deja leer, pero no corregir, aprobar ni copiar. | Pro
+         +puesta de la IA, informada en la Revisión B: corregir ahí mezcl
+         +aría el texto viejo con datos nuevos. |  |                     
+      41 
+      42  ## Cambios en los casos de evaluación
+      43 
+  ⎿  Updated FALLOS.md +2
+       9  | 23/12/2026 | Las publicaciones empezaban casi todas igual: "¿
+          Buscabas…?" y, tras el primer cambio, "¡Para quienes…!". | Al l
+          eer juntas las cinco publicaciones de la muestra. | El código r
+          eparte cinco estilos de gancho según el ID de la oferta. |
+      10  | 23/12/2026 | Cuatro ofertas en estado "Excelente" (O005, O025
+          , O056 y O100) decían "en buen estado". Ni el código ni la segu
+          nda IA lo notaron. | Al comparar las 82 publicaciones con el es
+          tado del CSV. | `core/borradores.py` rechaza un estado distinto
+           al del CSV. O056 necesitó una ejecución más para salir bien. |
+      11  | 23/12/2026 | Algunos mensajes quedaban cortados: "una mesa de
+           comedor para cuatro personas; está en buen estado, por $500.00
+          0". | Al leer los 24 mensajes. | El prompt de redacción (v4) tr
+          ae un ejemplo y pide no usar punto y coma. |
+      12 +| 23/12/2026 | Si Marta elegía "No ofrecerla", la persona inter
+         +esada aparecía con "No hay nada que le sirva", sin decir que el
+         +la había descartado una opción. | Al revisar qué quedaba escrit
+         +o para B013 al no ofrecer O022. | `core/emparejar.py` agrega "O
+         +022 coincide, pero decidiste no ofrecerla". |                  
+      13 +| 23/12/2026 | En Destacados, la pantalla decía "Su publicación
+         +: aprobado". | Al mirar las capturas del recorrido en el navega
+         +dor. | `app_streamlit.py` dice "en borrador", "aprobada" o "des
+         +cartada". |                                                    
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Mientras se instala, reviso que no haya claves en lo que se va a entregar ni
+  en el historial.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Sin claves en los archivos ni en el historial. La instalación limpia sigue en
+  curso; cuando termine, ejecuto ahí el README completo y las pruebas.
+
+✻ Worked for 2m 42s · done 19:26
+
+> tenia levantado el servicio de streamlit, continua                            
+
+● Sin problema: solo cerré los servidores que abrí yo, por su número de proceso,
+  y para la prueba limpia uso otro puerto. Miro si terminó la instalación.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Background command "Install the project from scratch in the clean folder
+  following the README" completed (exit code 0)
+  Ran 1 shell command (ctrl+o to expand)
+
+● Bash(sed -i 's/Tarda cerca de un minuto\./Tarda cerca de dos minutos./'
+      README.md; grep -c "dos minutos" README.md; git status --short)
+  ⎿  1
+      M .gitignore
+      M DECISIONES.md
+     … +31 lines (ctrl+o to expand)
+  ⎿  Updated README.md +1 -1
+      119  .venv\Scripts\python -m evaluacion.medir
+      120  ```
+      121 
+      122 -- El primer comando ejecuta las pruebas, sin conexión y sin cl
+          -ave. Tarda cerca de un minuto.                                
+      122 +- El primer comando ejecuta las pruebas, sin conexión y sin cl
+          +ave. Tarda cerca de dos minutos.                              
+      123  - El segundo compara `resultados/` con los casos de `evaluacio
+           n/casos.csv` y escribe `evaluacion.md`. Mide lo mismo que ves
+           en `resultados/`: si Marta confirmó datos, el reporte dice cuá
+           ntos.
+      124 
+      125  ## Más información
+
+● Revisión C: pasos 7 y 8 terminados
+
+  Los ocho pasos del plan están hechos. No hice commits ni cambié el estado de
+  la spec.
+
+  Paso 7. Recorrido real
+
+  Confirmé O022 como "Bueno" desde la pantalla, ejecuté cli.py con la IA real y
+  aprobé el mensaje nuevo, todo en carpetas temporales.
+
+  - Costo: 4 llamadas, US$0,0030.
+  - Textos nuevos: la publicación de O022 y el mensaje para B013. Ninguno dice
+    "por revisar".
+  - Lo demás: los otros 117 textos no cambiaron, y resultados/ quedó sin
+    confirmaciones aplicadas.
+  - Si falla: sin clave, un texto nuevo no se redacta y queda un aviso.
+
+  ▎ ¡Hola! Te escribe Marta 👋 Hace unos días nos contaste que buscabas un 
+  ▎ archivador metálico. Tenemos un archivador metálico en buen estado, por 
+  ▎ $800.000, para entregar en Cali. ¿Te lo aparto 24 horas mientras lo piensas?
+
+  Paso 8. README, capturas y decisiones
+
+  - README: lo seguí en una carpeta limpia y sin clave. Los CSV de resultados
+    salen iguales, con 0 llamadas; la pantalla abre con 39 ofertas y pasan las
+    239 pruebas.
+  - Capturas: hay una por pestaña en resultados/capturas/.
+  - DECISIONES.md: agregué las decisiones 23 a 34. Revisa los motivos, porque
+    están escritos en tu nombre.
+  - FALLOS.md: agregué los dos fallos que aparecieron en esta spec.
+
+  Ten en cuenta
+
+  - cache/ia.json cambió: guarda las 4 respuestas nuevas. Conviene incluirlo en
+    el commit: quien confirme O022 como "Bueno" verá sus textos sin clave.
+  - Tu carpeta estado/: tiene lo que guardaste al probar. No la toqué y git la
+    ignora.
+  - evaluacion.md: sigue siendo la medición de las 14:26. En la carpeta limpia
+    medí de nuevo y dio lo mismo: precisión y recall de 100 % (10 de 10). Son
+    solo 10 casos, y conviene decirlo en RESPUESTAS.md.
+
+  Lo que te toca
+
+  1. Reinicia tu Streamlit (Ctrl + C y otra vez el comando), porque cambié
+     código mientras estaba abierto.
+  2. Recorre las cinco pestañas y busca palabras técnicas. Es el único criterio
+     que solo puedes cumplir tú.
+  3. Marca los criterios, cambia la spec a Implementado y haz el commit.
+
+  Después de esta spec quedan RESPUESTAS.md y conversaciones_ia/.
+
+✻ Churned for 2m 46s · done 19:32
+
+※ recap: Marta's review screen (spec 03) is fully built and tested, with nothing committed yet. Next, restart Streamlit and walk through the five tabs for technical wording, then check the decision reasons written in your name in DECISIONES.md.
+
+> ya recorrí las pestañas, realizo el commit y cierro con RESPUESTAS.md         
+
+● Perfecto, con tu recorrido queda cubierto el último criterio de la spec 03. No
+  toco nada mientras haces el commit.
+
+  Antes del commit
+  - Cambia la spec 03 a Implementado y marca sus criterios, para que entren en
+    el mismo commit.
+  - Hay archivos nuevos que git commit -am no incluye. Usa git add -A y confirma
+    con git status que estén .streamlit/, app_streamlit.py, core/estado.py,
+    core/pantalla.py, resultados/capturas/, resultados/ejecucion.json y los tres
+    tests nuevos. estado/ y .env no deben aparecer.
+  - Después falta unir la rama spec-03-pantalla-de-marta a main, como hiciste
+    con la spec 02.
+
+  Datos comprobados que te pueden servir en RESPUESTAS.md
+  - Costo: preparar todo desde cero cuesta cerca de US$0,25. Confirmar O022
+    costó US$0,0030.
+  - Medición: precisión y recall de 100 %, pero sobre 10 casos. Es una muestra
+    pequeña y no garantiza lo mismo con otros datos.
+  - Límite conocido: lo que Marta confirma no se aplica hasta que alguien
+    ejecuta cli.py en la terminal. Es el costo de la decisión 12, y la spec 03
+    quedó en contarlo ahí.
+  - Dudas para Marta (pregunta 2): están en "Decisiones pendientes" de
+    CLAUDE.md, con el supuesto que usaste en cada una. La de llevar artículos
+    entre ciudades es la que más cambia los resultados: 8 búsquedas solo tienen
+    opciones en otra ciudad.
+  - Ejemplos de fallos: FALLOS.md tiene casos reales con su corrección.
+
+  Para cerrar la entrega
+  - RESPUESTAS.md tiene un máximo de 2 páginas, con las 6 preguntas numeradas.
+  - Exporta esta conversación a conversaciones_ia/ al final, para que quede
+    completa.
+  - Si entregas un .zip, incluye la carpeta .git y deja fuera .env, .venv/ y
+    estado/: git los ignora, pero un .zip de la carpeta sí los llevaría, con tu
+    clave.
+
+  Si quieres, cuando tengas el borrador de RESPUESTAS.md lo comparo con el
+  enunciado y con los datos reales.
+
+✻ Cogitated for 9s · done 19:40

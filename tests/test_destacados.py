@@ -3,7 +3,7 @@ from datetime import date
 import pytest
 
 import cli
-from core.destacados import elegir_destacados, semana_de, ultima_semana
+from core.destacados import elegir_destacados, semana_de, semanas_con_ofertas
 from core.emparejar import Comparacion, ResumenBusqueda, Revisiones, etiquetar
 from core.lectura import Busqueda, Oferta
 from ia.esquemas import Juicio, RevisionOferta
@@ -48,10 +48,11 @@ def test_la_semana_va_de_lunes_a_domingo():
     assert semana_de(date(2026, 12, 14))[0] == date(2026, 12, 14)
 
 
-def test_por_defecto_la_ultima_semana_sin_fechas_futuras():
+def test_semanas_de_la_mas_reciente_a_la_mas_antigua_sin_fechas_futuras():
     ofertas = [oferta("O1", 2, dia=1), oferta("O2", 3, dia=9), oferta("O3", 4, dia=30), oferta("O4", 5, dia=None)]
-    assert ultima_semana(ofertas, HOY) == SEMANA
-    assert ultima_semana(ofertas[2:], HOY) is None
+    anterior = semana_de(date(2026, 12, 1))
+    assert semanas_con_ofertas(ofertas, HOY) == [SEMANA, anterior]
+    assert semanas_con_ofertas(ofertas[2:], HOY) == []
 
 
 def test_su_ciudad_gana_a_otras_ciudades_y_puede_servir_cuenta():

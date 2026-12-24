@@ -1,6 +1,7 @@
-"""Escribe en resultados/ los CSV, listos para abrir en Excel, y la página de borradores."""
+"""Escribe en resultados/ los CSV, listos para abrir en Excel, la página y los datos de la ejecución."""
 
 import csv
+import json
 import os
 from datetime import datetime
 from pathlib import Path
@@ -114,7 +115,9 @@ COLUMNAS = {
 def escribir_resultados(carpeta: Path, coincidencias: list[Coincidencia],
                         resumenes: list[ResumenBusqueda], avisos: list[Aviso],
                         borradores: list[Borrador], destacados: list[Destacado],
-                        semana: Semana | None, ia: ClienteIA, precios: Precios) -> None:
+                        semana: Semana | None, de_la_semana: list[Destacado], ejecucion: dict,
+                        ia: ClienteIA, precios: Precios) -> None:
+    """`destacados` son los de todas las semanas; la página solo muestra `de_la_semana`."""
     contenido = {
         "coincidencias.csv": [_fila_coincidencia(c) for c in coincidencias],
         "resumen_busquedas.csv": [vars(r) | {"incompleto": _si_no(r.incompleto)} for r in resumenes],
@@ -124,14 +127,17 @@ def escribir_resultados(carpeta: Path, coincidencias: list[Coincidencia],
         "consumo.csv": _filas_consumo(ia, precios),
     }
     faltan = sum(a.tipo == "sin_borrador" for a in avisos)
-    pagina = armar_pagina(borradores, faltan, destacados, semana)
+    pagina = armar_pagina(borradores, faltan, de_la_semana, semana)
     try:
         carpeta.mkdir(parents=True, exist_ok=True)
         # Si alguno está abierto en Excel, se avisa antes de cambiar cualquiera de ellos.
-        for nombre in (*contenido, "borradores.html"):
+        for nombre in (*contenido, "borradores.html", "ejecucion.json"):
             if (carpeta / nombre).exists():
                 with open(carpeta / nombre, "r+b"):
                     pass
+        # Sin ejecucion.json, los resultados se consideran incompletos: se borra primero y se
+        # escribe al final.
+        (carpeta / "ejecucion.json").unlink(missing_ok=True)
         for nombre, filas in contenido.items():
             temporal = carpeta / f"{nombre}.tmp"
             with open(temporal, "w", encoding="utf-8-sig", newline="") as archivo:
@@ -143,6 +149,9 @@ def escribir_resultados(carpeta: Path, coincidencias: list[Coincidencia],
         temporal = carpeta / "borradores.html.tmp"
         temporal.write_text(pagina, "utf-8")
         os.replace(temporal, carpeta / "borradores.html")
+        temporal = carpeta / "ejecucion.json.tmp"
+        temporal.write_text(json.dumps(ejecucion, ensure_ascii=False, indent=2), "utf-8")
+        os.replace(temporal, carpeta / "ejecucion.json")
     except OSError:
         raise ErrorDeArchivo(
             f"No puedo escribir en {carpeta}. Si tienes abierto alguno de esos archivos en Excel, "

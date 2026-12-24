@@ -1,4 +1,5 @@
 import csv
+import json
 import shutil
 
 import pytest
@@ -83,3 +84,11 @@ def test_historial_anota_el_modelo_de_los_resultados_y_no_se_sobrescribe(carpeta
 def test_sin_resultados_lo_explica(capsys):
     assert medir.main([]) == 1
     assert "Primero ejecuta cli.py" in capsys.readouterr().err
+
+
+def test_informa_las_confirmaciones_aplicadas(carpetas):
+    assert "Confirmaciones de Marta" not in reporte()
+    (medir.RESULTADOS / "ejecucion.json").write_text(json.dumps(dict(
+        fecha="", ofertas="", busquedas="", huella="", confirmaciones=[
+            dict(oferta_id="O010", ofrecer=True, precio_cop=250000, estado_oferta=None)])), "utf-8")
+    assert "Confirmaciones de Marta aplicadas: 1." in reporte()

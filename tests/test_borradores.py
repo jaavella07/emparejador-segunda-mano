@@ -170,6 +170,17 @@ def test_el_estado_debe_ser_el_del_csv(estado, dicho, vale):
         validar_partes(encargo, publicacion(descripcion=dicho), fuente_de(encargo))
 
 
+def test_si_marta_confirmo_el_estado_no_dice_por_revisar():
+    partes = publicacion(descripcion="Artículo en estado por revisar.")
+    for confirmado in (False, True):
+        encargo = Encargo("publicacion", oferta(estado_de_marta=confirmado))
+        if confirmado:
+            with pytest.raises(RespuestaInvalida, match="por revisar"):
+                validar_partes(encargo, partes, fuente_de(encargo))
+        else:
+            validar_partes(encargo, partes, fuente_de(encargo))
+
+
 # --- Redacción y segunda IA, simuladas ---
 
 class Simulada:
