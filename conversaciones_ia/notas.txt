@@ -1,0 +1,1 @@
+En consola-09, el texto que pegué decía que 17 casos los propuso Claude. Es un error: los 28 los resolví yo, como se ve en consola-01.

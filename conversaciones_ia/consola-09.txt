@@ -76,7 +76,7 @@
   quedan unas 34 ofertas por búsqueda y el modelo puede leerlas todas.          
                                                                                 
   - **Casos de referencia.** Son 28 respuestas sobre 10 búsquedas, fijadas      
-  antes de ver resultados: 28 las resolví yo y las    
+  antes de ver resultados: 11 las resolví yo y 17 las propuso Claude y las      
   validé después. La aplicación encontró las 10 ofertas que debía y descartó    
   las 10 que no: 100 % de precisión y de recall. Es una muestra pequeña: las    
   otras 30 búsquedas no tienen respuesta de referencia.                         

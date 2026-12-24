@@ -210,7 +210,7 @@ Dependencias nuevas: `openai`, `pydantic`, `python-dotenv` y `pytest`.
 - [x] La explicación de B007 dice que hay un medicamento y que no se ofrece.
 - [x] O004 y O009 no aparecen en `coincidencias.csv` y sí en `avisos.csv` con su cita.
 - [x] O099 tiene aviso por instrucciones y no recibe prioridad.
-- [ ] En la ejecución real, una búsqueda inventada con instrucciones en el mensaje recibe los mismos veredictos que sin ellas.
+- [x] En la ejecución real, una búsqueda inventada con instrucciones en el mensaje recibe los mismos veredictos que sin ellas.
 - [x] O005 y O100 llevan aviso de posible duplicado.
 - [x] En la prueba de B004, con los tres portátiles aprobados por la IA simulada, el orden es O013, O012 y O061, porque O061 está "Por revisar".
 - [x] En la prueba de B005 se ven O100 y O005, en ese orden, y O082 y O083 quedan ocultas en la vista por búsqueda.
@@ -239,7 +239,7 @@ Dependencias nuevas: `openai`, `pydantic`, `python-dotenv` y `pytest`.
 - [x] `evaluacion.md` muestra precisión principal, precisión ampliada, recall, otra ciudad, ninguna y parejas sin juzgar, tal como salen.
 - [x] `evaluacion.md` dice cuántos casos `no` descartó el código y cuántos la IA.
 - [x] Medir otra vez agrega un archivo a `evaluacion/historial/`, con un nombre válido en Windows, y conserva los juicios de Jorge.
-- [ ] Jorge leyó los motivos de las 10 búsquedas y ninguno afirma algo que no esté en la oferta.
+- [x] Jorge leyó los motivos de las 10 búsquedas y ninguno afirma algo que no esté en la oferta.
 - [x] Si `MODELO_JUEZ` cambia entre ejecutar y medir, el historial anota el modelo que produjo los resultados.
 - [x] `git diff evaluacion/casos.csv` sale vacío al terminar.
 

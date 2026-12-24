@@ -1,0 +1,371 @@
+ ▐▛███▛█   Claude Code v2.1.357
+▝▜██████▀  Opus 5.6 · Claude Pro
+ ▝▝   ▝▝   ~\Documents\Dev\6. Pruebas Tecnicas\Profesional Junior IA\empare…
+
+‼ Your login expires in 2 days · run /login to renew
+
+  ✉ You've got mail · a letter from the Claude Code team · /letter to open
+
+> /clear                                                                        
+
+> validar que las spec, claude y respuestas se encuentren ok, para la entrega.  
+  Con Ok me refiero a que los criterios se cumplan, las spec esten              
+  implementadas al 100% y mis respuestas esten                                  
+
+  Read 1 file, ran 4 shell commands (ctrl+o to expand)
+
+● El clon limpio pasa las 238 pruebas; repito cli.py siguiendo el README, porque
+  me faltó copiar el .env, y mientras tanto reviso las specs y los datos de
+  RESPUESTAS.md. · summary
+
+  Read 2 files, ran 8 shell commands · 1 failed (ctrl+o to expand)
+
+● Dos criterios sin marcar en la spec 01 y 17 casos "atribuidos a Claude" en la
+  última conversación; voy a corregir mis scripts, que fallaron por el separador
+  ;, y revisar ambos puntos. · summary
+
+  Read 1 file, ran 10 shell commands · 1 failed (ctrl+o to expand)
+
+● La última conversación no cuadra del todo: su resumen final habla de "17 casos
+  atribuidos a Claude", pero en el cuerpo ese tema no aparece. Comparo las
+  versiones guardadas en git.
+
+  Ran 3 shell commands (ctrl+o to expand)
+
+● Todavía no la entregaría. La aplicación funciona y las specs están
+  implementadas, pero hay un problema serio en RESPUESTAS.md y
+  conversaciones_ia/. No cambié ningún archivo del proyecto.
+
+  1. Lo grave: de quién son los 28 casos
+
+  - En el commit 2929004, consola-09.txt decía: "11 las resolví yo y 17 las 
+    propuso Claude y las validé después".
+  - En d714df5 esa línea pasó a "28 las resolví yo". El resumen final del mismo
+    archivo todavía habla de "los 17 casos atribuidos a Claude".
+  - RESPUESTAS.md:27 afirma que las 28 son tuyas.
+
+  El repositorio es público y ese diff está a la vista. El enunciado pide las
+  conversaciones completas, y una editada pone en duda todo lo demás. No sé cuál
+  versión es cierta: en consola-01 pegaste las 28 filas ya hechas.
+
+  - En ambos casos: restaura la línea original de consola-09.txt y no reescribas
+    el historial.
+  - Si 17 las propuso Claude: dilo en la pregunta 3. Además, desmarca o aclara
+    en CLAUDE.md el criterio "10 búsquedas resueltas a mano por mí". Si salieron
+    de otra conversación, inclúyela.
+  - Si las 28 son tuyas: explica en una línea por qué el texto original decía
+    otra cosa.
+
+  2. Otros ajustes en RESPUESTAS.md
+
+  Las cifras que comprobé coinciden con los datos, y ocupa 2 páginas A4 con
+  letra de 11 puntos.
+
+  - Pregunta 4: dice que el fallo de la ciudad motivó el correo. Según
+    consola-01, ya habías preguntado antes de que existiera el código. Quita
+    "por eso la pregunta del correo".
+  - Pregunta 2: confirma que el correo salió el 23. No pude comprobarlo, y tu
+    primer borrador decía "es lo primero que le confirmaría".
+  - Falta un límite: la spec 03 promete contar aquí que alguien debe usar la
+    terminal por Marta, y no aparece.
+  - Redacción:
+    - Pregunta 2: falta una comilla en confirmar ciudad", y puntuación en "esas
+      ofertas bajan de prioridad llevan" y en "5.000 por ejemplo la que decia".
+    - Pregunta 3: falta un punto en "cuenta activa gpt-6-luna".
+    - Pregunta 6: "sugeriria los siguiente".
+
+  3. Specs
+
+  Las tres están en "Implementado". La 02 y la 03 tienen todo marcado; en la 01
+  quedan dos casillas:
+  - Línea 213, búsqueda con instrucciones: puedes marcarla. En consola-04 consta
+    la prueba real, con los mismos veredictos en 44 ofertas.
+  - Línea 242, leíste los motivos de las 10 búsquedas: solo tú puedes
+    confirmarlo.
+
+  4. Lo que comprobé
+
+  ┌───────────────────────────────────┬─────────────────────────────────────┐
+  │              Prueba               │              Resultado              │
+  ├───────────────────────────────────┼─────────────────────────────────────┤
+  │ Pruebas automáticas en un clon    │ 238 pasan                           │
+  │ limpio, sin clave                 │                                     │
+  ├───────────────────────────────────┼─────────────────────────────────────┤
+  │ cli.py con tus datos              │ 58 coincidencias, 117 borradores, 0 │
+  │                                   │  llamadas a la IA                   │
+  ├───────────────────────────────────┼─────────────────────────────────────┤
+  │ Otros CSV con filas dañadas, sin  │ Termina con avisos, sin errores     │
+  │ clave                             │                                     │
+  ├───────────────────────────────────┼─────────────────────────────────────┤
+  │ Coincidencias sobre el            │ Ninguna                             │
+  │ presupuesto                       │                                     │
+  ├───────────────────────────────────┼─────────────────────────────────────┤
+  │ Datos del vendedor en los textos  │ Ninguno                             │
+  ├───────────────────────────────────┼─────────────────────────────────────┤
+  │ Precisión y recall                │ 100 % (10 de 10)                    │
+  ├───────────────────────────────────┼─────────────────────────────────────┤
+  │ Pantalla                          │ Arranca; no recorrí las pestañas    │
+  ├───────────────────────────────────┼─────────────────────────────────────┤
+  │ Claves en el historial            │ No encontré ninguna de OpenAI       │
+  ├───────────────────────────────────┼─────────────────────────────────────┤
+  │ GitHub                            │ Público y al día con tu último      │
+  │                                   │ commit                              │
+  └───────────────────────────────────┴─────────────────────────────────────┘
+
+  No repetí la instalación desde cero (usé tu .venv) ni probé CSV nuevos con la
+  IA real.
+
+  Antes de enviar: exporta también esta conversación, sin editarla, y haz el
+  último commit y push.
+
+  ¿Las 28 respuestas las resolviste tú, o 17 las propuso Claude? Con eso corrijo
+  RESPUESTAS.md, restauro la línea de consola-09.txt y marco la línea 213, si
+  me lo apruebas.
+
+✻ Worked for 3m 59s · done 15:24
+
+> 1. Es una alucinacion, afirmo los 28 casos yo lo copie en la consola, son     
+  analizados por mi. | 2. consola01 tiene razon solo que el correo lo envie     
+  ayer por eso lo agregue en mis respuestas.md, corregir redaccion | 3.         
+  Corregido y marcados                                                          
+
+● Queda claro: los 28 casos son tuyos, así que esa afirmación no se toca. Miro
+  cómo están los archivos ahora, antes de corregir la redacción.
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Bash(PYTHONUTF8=1 .venv/Scripts/python - <<'E'
+      p="RESPUESTAS.md";t=open(p,encoding="utf-8",newline="").read()…)
+  ⎿  warning: in the working copy of 'RESPUESTAS.md', LF will be replaced b
+     y CRLF the next time Git touches it
+      RESPUESTAS.md                             | 10 +++++-----
+     … +41 lines (ctrl+o to expand)
+  ⎿  Updated RESPUESTAS.md +5 -5
+      11 
+      12  Trabajé con supuestos y los dejé en `DECISIONES.md`. Estos son
+          los que más cambian el resultado:
+      13 
+      14 -- **Ciudad distinta.** Marta entrega en Bogotá, Medellín y Cali
+         -, pero no dice si puede llevar un artículo de una ciudad a otra
+         -. No descarto esas ofertas bajan de prioridad llevan el aviso c
+         -onfirmar ciudad" y no tienen mensaje. Lo pregunté por correo el
+         - 23 de diciembre y, mientras tanto, trabajé con este supuesto, 
+         -porque 8 búsquedas solo tienen opciones en otra ciudad. La B017
+         -, por ejemplo, pide patines en Cali y solo hay en Bogotá y Mede
+         -llín.                                                          
+      14 +- **Ciudad distinta.** Marta entrega en Bogotá, Medellín y Cali
+         +, pero no dice si puede llevar un artículo de una ciudad a otra
+         +. No descarto esas ofertas: bajan de prioridad, llevan el aviso
+         + "confirmar ciudad" y no tienen mensaje. Lo pregunté por correo
+         + el 23 de diciembre y, mientras tanto, trabajé con este supuest
+         +o, porque 8 búsquedas solo tienen opciones en otra ciudad. La B
+         +017, por ejemplo, pide patines en Cali y solo hay en Bogotá y M
+         +edellín.                                                       
+      15  - **"Lo mejor que llegó".** No dice mejor en qué. Lo tomé como
+          lo que más personas buscan, en semanas de lunes a domingo. En l
+          a del 30 de noviembre quedó primero el escritorio O001, que bus
+          can 3 personas.
+      16 -- **Datos dudosos.** Marta llena el Excel a la carrera. Una ofe
+         -rta con precio menor de 5.000 por ejemplo la que decia $150 que
+         - es la O010 o con estado "Por revisar" que son 16, no se ofrece
+         - hasta que ella la confirme. Ofrecerla sin revisar puede termin
+         -ar en vender un producto en mal estado.                        
+      16 +- **Datos dudosos.** Marta llena el Excel a la carrera. Una ofe
+         +rta con precio menor de $5.000 (por ejemplo la O010, que dice $
+         +150) o con estado "Por revisar" (son 16) no se ofrece hasta que
+         + ella la confirme. Ofrecerla sin revisar puede terminar en vend
+         +er un producto en mal estado.                                  
+      17  - **Medicamentos.** Marta no dijo qué hacer con ellos. No los o
+          frezco, para proteger la salud del cliente. Por eso la B007, qu
+          e busca uno para la alergia, no recibe la O009.
+      18 
+      19  ## 3. ¿Qué modelos usaste, por qué esos y cómo comprobaste que
+          los resultados son correctos?
+      20 
+      21 -Usé OpenAI porque ya tenía una cuenta activa gpt-6-luna, el eco
+         -nómico, revisa las ofertas, las compara con las búsquedas y com
+         -prueba los textos gpt-6.1-terra redacta. Juzgar son cientos de 
+         -consultas sencillas, y redactar son pocos textos que va a leer 
+         -un cliente. Preparar todo desde cero cuesta unos US$0,25. No us
+         -é embeddings porque, después del presupuesto, quedan unas 34 of
+         -ertas por búsqueda y el modelo puede leerlas todas.            
+      21 +Usé OpenAI porque ya tenía una cuenta activa. `gpt-6-luna`, el 
+         +económico, revisa las ofertas, las compara con las búsquedas y 
+         +comprueba los textos; `gpt-6.1-terra` redacta. Juzgar son cient
+         +os de consultas sencillas, y redactar son pocos textos que va a
+         + leer un cliente. Preparar todo desde cero cuesta unos US$0,25.
+         + No usé embeddings porque, después del presupuesto, quedan unas
+         + 34 ofertas por búsqueda y el modelo puede leerlas todas.      
+      22 
+      23  - **Casos de referencia.** Son 28 respuestas sobre 10 búsquedas
+          , y las 28 las resolví y validé yo, todo antes de ver resultado
+          s. La aplicación encontró las 10 ofertas que debía y descartó l
+          as 10 que no: 100 % de precisión y de recall. Es una muestra pe
+          queña: las otras 30 búsquedas no tienen respuesta de referencia
+          .
+      24  - **Pruebas automáticas.** Una confirma que ninguna oferta supe
+          ra el presupuesto.
+     ...
+      27 
+      28  ## 4. Cuenta algo que falló o que la IA te dio mal (código o pr
+          ompt): qué pasaba, cómo lo notaste y qué cambiaste.
+      29 
+      30 -El código que generó Claude mostraba como listas las ofertas de
+         - otra ciudad. La B013 busca un archivador en Cali, y la O015, q
+         -ue está en Bogotá, salía como "sirve" y sin nada por confirmar.
+         - Ninguna de las 29 coincidencias de otra ciudad lo avisaba, y M
+         -arta podía ofrecer algo que quizá no puede entregar. Me di cuen
+         -ta al validar los casos, no me quedó claro si Marta debía revis
+         -ar la ciudad o si la aplicación daba por hecho que se podía env
+         -iar, por eso la pregunta del correo. La medición no lo mostraba
+         -, precisión y recall ya daban 100 %, porque las ofertas de otra
+         - ciudad no cuentan ahí. Durante la iteración de la spec 01 pedí
+         - agregar un aviso "confirmar ciudad: la oferta está en Bogotá y
+         - la persona en Cali". Ahora lo llevan las 29, y una prueba auto
+         -mática lo comprueba con la B013.                               
+      30 +El código que generó Claude mostraba como listas las ofertas de
+         + otra ciudad. La B013 busca un archivador en Cali, y la O015, q
+         +ue está en Bogotá, salía como "sirve" y sin nada por confirmar.
+         + Ninguna de las 29 coincidencias de otra ciudad lo avisaba, y M
+         +arta podía ofrecer algo que quizá no puede entregar. Me di cuen
+         +ta al validar los casos: no me quedó claro si Marta debía revis
+         +ar la ciudad o si la aplicación daba por hecho que se podía env
+         +iar entre ciudades. Es la misma duda que envié por correo. La m
+         +edición no lo mostraba: precisión y recall ya daban 100 %, porq
+         +ue las ofertas de otra ciudad no cuentan ahí. Durante la iterac
+         +ión de la spec 01 pedí agregar un aviso "confirmar ciudad: la o
+         +ferta está en Bogotá y la persona en Cali". Ahora lo llevan las
+         + 29, y una prueba automática lo comprueba con la B013.         
+      31 
+      32  ## 5. Explícale a Marta, sin palabras técnicas y con un ejemplo
+           de sus datos, cómo decide tu aplicación que una oferta le sirv
+          e a quien busca algo, y cuándo se puede equivocar.
+      33 
+     ...
+      35 
+      36  ## 6. ¿Qué cambiarías si Marta pasara de unas 100 ofertas a 10.
+          000 al mes, en muchas más ciudades?
+      37 
+      38 -Hoy la IA lee todas las ofertas que caben en el presupuesto una
+         -s 34 por búsqueda, este dato es con las ofertas de hoy en dia, 
+         -pero con 10.000 serían unas 3.400 es lento y caro. Yo sugeriria
+         - los siguiente:                                                
+      38 +Hoy la IA lee todas las ofertas que caben en el presupuesto, un
+         +as 34 por búsqueda con los datos actuales. Con 10.000 serían un
+         +as 3.400: es lento y caro. Yo sugeriría lo siguiente:          
+      39 
+      40  - **Embeddings.** Guardaría las ofertas en una base de datos co
+          n sus vectores, por ejemplo PostgreSQL con pgvector. Filtro por
+           presupuesto y ciudad, traigo las 20 o 30 más parecidas y la IA
+           juzga solo esas. Así comparo más rápido, y el modelo sigue hac
+          iendo falta porque parecido no significa que sirva.
+      41  - **Ciudades.** Mostrar todo lo que está en otra ciudad sería r
+          uido. Mostraría solo las ciudades entre las que Marta pueda ent
+          regar.
+
+● Corregí la redacción de RESPUESTAS.md. No toqué ningún otro archivo ni hice
+  commit.
+
+  Qué cambió
+  - Los 28 casos: esa frase queda igual, como autor de los casos lo confirmas
+    tú. Hay respaldo: en consola-01 pegaste las 28 filas, y se guardaron en git
+    antes de que existiera el código.
+  - Correo: la pregunta 2 conserva el 23 de diciembre. En la pregunta 4 quité
+    "por eso la pregunta del correo", porque la duda es anterior al fallo. Ahora
+    dice: "Es la misma duda que envié por correo".
+  - Redacción: arreglé la puntuación y las erratas de las preguntas 2, 3, 4 y 6.
+    Las cifras no cambiaron.
+
+  Specs: las dos casillas de la 01 ya están marcadas, así que las tres specs
+  están completas.
+
+  Dos cosas que decides tú
+  1. consola-09.txt: aunque la frase de "17 las propuso Claude" fuera un error,
+     la conversación exportada se editó y el cambio se ve en GitHub. Te
+     recomiendo restaurar la línea original y añadir conversaciones_ia/notas.txt
+     con algo así:
+  ▎ En consola-09, el texto que pegué decía que 17 casos los propuso Claude. Es 
+  un error: los 28 los resolví yo, como se ve en consola-01.
+
+     Así la conversación queda completa y el error, explicado.
+  2. Límite de la terminal: la spec 03 dice que se cuenta en RESPUESTAS.md, y
+     sigue sin aparecer. Propongo añadir al final de la pregunta 1:
+  ▎ Un límite: para procesar archivos nuevos o aplicar lo que Marta confirma, 
+  alguien debe ejecutar un comando en la terminal.
+
+  Para cerrar: exporta esta conversación como consola-10.txt sin editarla, haz
+  commit y push, y envía el enlace. Después no hagas más cambios en el
+  repositorio.
+
+  ¿Restauro la línea original de consola-09.txt, creo notas.txt con ese texto y
+  añado la frase del límite a la pregunta 1 de RESPUESTAS.md?
+
+✻ Cooked for 25s · done 15:30
+
+> 1 agrega notas.txt con la nota, debo entrega. 2. añadir propuesta             
+
+● Bash(printf '%s\n' 'En consola-09, el texto que pegué decía que 17 casos los
+      propuso Claude. Es un error: los 28 los resolví yo, como se ve en
+      consola-01.' > convers…)
+  ⎿  /Count 2
+     En consola-09, el texto que pegué decía que 17 casos los propuso Claud
+     e. Es un error: los 28 los resolví yo, como se ve en consola-01.
+     … +22 lines (ctrl+o to expand)
+  ⎿  Updated RESPUESTAS.md +2
+       7  - **Sin IA, con reglas fijas:** leer los archivos, descartar lo
+           que supera el presupuesto, avisar si la oferta está en otra ci
+          udad, detectar precios anómalos (la O010 dice $150) y posibles
+          duplicados (O005 y O100), y no enviarle a la IA teléfonos, dire
+          cciones ni vendedores. Son reglas que tienen que cumplirse siem
+          pre, y un modelo de IA no lo garantiza; por eso lo hice sin IA.
+       8  - **Con IA:** entender lo que la persona quiere decir (un LLM q
+          ue decide si una oferta le sirve, con una explicación), detecta
+          r contradicciones como la O004 ("Funciona perfectamente, solo q
+          ue no prende") y redactar los textos con el estilo de Marta usa
+          ndo sus ejemplos. El precio, la ciudad y el cierre los pone el
+          código, para que la IA no pueda cambiarlos.
+       9 
+      10 +Un límite: para procesar archivos nuevos o aplicar lo que Marta
+         + confirma, alguien debe ejecutar un comando en la terminal.    
+      11 +                                                               
+      12  ## 2. ¿Qué no estaba claro en lo que pidió Marta y cómo lo reso
+          lviste?
+      13 
+      14  Trabajé con supuestos y los dejé en `DECISIONES.md`. Estos son
+          los que más cambian el resultado:
+  ⎿  Created conversaciones_ia\notas.txt +1
+      1 +En consola-09, el texto que pegué decía que 17 casos los propuso
+        + Claude. Es un error: los 28 los resolví yo, como se ve en conso
+        +la-01.                                                          
+
+● Los dos cambios están hechos:
+
+  - conversaciones_ia/notas.txt: creado con la nota tal como te la propuse.
+  - RESPUESTAS.md: añadí el límite de la terminal al final de la pregunta 1.
+    Sigue ocupando 2 páginas A4 con letra de 11 puntos.
+
+  No restauré consola-09.txt, porque solo me pediste la nota. Hoy no coinciden:
+  la nota dice que ahí aparecían 17 casos de Claude, pero la línea 79 del
+  archivo dice "28 las resolví yo". Quien lo lea puede confundirse o notar la
+  edición. Te recomiendo restaurarla antes del commit:
+
+  ! git checkout 2929004 -- conversaciones_ia/consola-09.txt
+
+  Esa versión solo se diferencia de la actual en esa línea.
+
+  Para entregar:
+  1. Restaura consola-09.txt con el comando de arriba.
+  2. Exporta esta conversación, sin editarla: /export 
+     conversaciones_ia/consola-10.txt
+  3. Lee los cambios y súbelos:
+  git add RESPUESTAS.md specs conversaciones_ia
+  git commit -m "Correcciones finales de la entrega"
+  git push
+  4. Comprueba en GitHub que aparecen notas.txt y consola-10.txt.
+  5. Responde al correo de la prueba con el enlace y el asunto «Prueba técnica –
+     tu nombre completo». Después no hagas más cambios en el repositorio.
+
+  Con eso la entrega queda completa:
+  https://github.com/jaavella07/emparejador-segunda-mano
+
+✻ Cogitated for 19s · done 15:32
