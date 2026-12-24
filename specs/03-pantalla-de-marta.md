@@ -1,6 +1,6 @@
 # SPEC 03 — Pantalla de Marta
 
-> **Estado:** Aprobado.
+> **Estado:** Implementado.
 > **Depende de:** SPEC 01, SPEC 02
 > **Fecha:** 2026-12-23
 > **Objetivo:** Darle a Marta una pantalla en Streamlit para ver a quién le sirve cada oferta, corregir y aprobar los textos, y confirmar datos, sin que se pierda nada al volver a ejecutar.
@@ -254,61 +254,61 @@ Los pasos se hacen en orden y cada uno muestra su salida ejecutada. El trabajo s
 
 **Pantalla**
 
-- [ ] `streamlit run app_streamlit.py` abre en la pestaña Ofertas con 39 ofertas, y el filtro muestra las 100.
-- [ ] La primera oferta es la más reciente de las que tienen personas.
-- [ ] O001 muestra a B001, B010 y B012, cada una con su motivo.
-- [ ] Una oferta sin personas dice que nadie la busca.
-- [ ] Una búsqueda con más de 3 opciones muestra 3 y "Ver N más".
-- [ ] B016 dice que solo hay algo en otra ciudad, y B024 que no hay nada.
-- [ ] La lista de destacados tiene 7 semanas y abre en la del 7 al 13 de diciembre, con O011, O012 y O100.
-- [ ] "Por confirmar" muestra 17 ofertas.
-- [ ] Una prueba confirma que el nombre y el teléfono del vendedor solo aparecen en "Por confirmar".
-- [ ] El motivo de B001 con O001 muestra bien sus dos precios.
-- [ ] Un título con `<script>` o con formato Markdown se ve como texto.
+- [x] `streamlit run app_streamlit.py` abre en la pestaña Ofertas con 39 ofertas, y el filtro muestra las 100.
+- [x] La primera oferta es la más reciente de las que tienen personas.
+- [x] O001 muestra a B001, B010 y B012, cada una con su motivo.
+- [x] Una oferta sin personas dice que nadie la busca.
+- [x] Una búsqueda con más de 3 opciones muestra 3 y "Ver N más".
+- [x] B016 dice que solo hay algo en otra ciudad, y B024 que no hay nada.
+- [x] La lista de destacados tiene 7 semanas y abre en la del 7 al 13 de diciembre, con O011, O012 y O100.
+- [x] "Por confirmar" muestra 17 ofertas.
+- [x] Una prueba confirma que el nombre y el teléfono del vendedor solo aparecen en "Por confirmar".
+- [x] El motivo de B001 con O001 muestra bien sus dos precios.
+- [x] Un título con `<script>` o con formato Markdown se ve como texto.
 
 **Decisiones de Marta**
 
-- [ ] Sin nada en `estado/`, los 117 textos son borradores y ninguno tiene botón de copiar.
-- [ ] Un texto corregido sigue corregido después de cerrar la pantalla y el programa.
-- [ ] Un texto aprobado tiene botón de copiar y no se puede editar sin "Volver a corregir".
-- [ ] Un texto descartado deja de contar como pendiente y se puede recuperar con su texto.
-- [ ] Un texto vacío no se puede aprobar.
-- [ ] Un precio cambiado, un teléfono y una garantía producen cada uno su aviso, y "Aprobar de todas formas" funciona.
-- [ ] Una prueba confirma que ninguno de los 117 textos originales produce avisos al aprobar.
-- [ ] Ejecutar `cli.py` no cambia ningún archivo de `estado/`.
-- [ ] Si solo cambia la redacción de la propuesta, un texto aprobado sigue aprobado.
-- [ ] Si cambia el precio en el CSV, un texto aprobado vuelve a borrador, conserva el texto de Marta y muestra la propuesta nueva.
-- [ ] Con otro producto en O001, no se aplica lo guardado; al volver al CSV original, sí.
-- [ ] Un texto aprobado que ya no está en `borradores.csv` se puede leer y no copiar.
+- [x] Sin nada en `estado/`, los 117 textos son borradores y ninguno tiene botón de copiar.
+- [x] Un texto corregido sigue corregido después de cerrar la pantalla y el programa.
+- [x] Un texto aprobado tiene botón de copiar y no se puede editar sin "Volver a corregir".
+- [x] Un texto descartado deja de contar como pendiente y se puede recuperar con su texto.
+- [x] Un texto vacío no se puede aprobar.
+- [x] Un precio cambiado, un teléfono y una garantía producen cada uno su aviso, y "Aprobar de todas formas" funciona.
+- [x] Una prueba confirma que ninguno de los 117 textos originales produce avisos al aprobar.
+- [x] Ejecutar `cli.py` no cambia ningún archivo de `estado/`.
+- [x] Si solo cambia la redacción de la propuesta, un texto aprobado sigue aprobado.
+- [x] Si cambia el precio en el CSV, un texto aprobado vuelve a borrador, conserva el texto de Marta y muestra la propuesta nueva.
+- [x] Con otro producto en O001, no se aplica lo guardado; al volver al CSV original, sí.
+- [x] Un texto aprobado que ya no está en `borradores.csv` se puede leer y no copiar.
 
 **Confirmaciones**
 
-- [ ] Al confirmar O022 como "Bueno" y ejecutar `cli.py`, aparecen su publicación y el mensaje para B013, y ninguno dice "por revisar".
-- [ ] O010 confirmada en $250.000 no se propone a B009; confirmada en $150.000, sí.
-- [ ] Una oferta con "No ofrecerla" no aparece en coincidencias, borradores ni destacados.
-- [ ] Una confirmación no se aplica si el CSV trae otro precio, y queda el aviso.
-- [ ] Si Marta cambia una respuesta ya aplicada, los textos de esa oferta no se pueden copiar hasta volver a ejecutar.
-- [ ] O004 no se ofrece aunque se confirme su estado.
+- [x] Al confirmar O022 como "Bueno" y ejecutar `cli.py`, aparecen su publicación y el mensaje para B013, y ninguno dice "por revisar".
+- [x] O010 confirmada en $250.000 no se propone a B009; confirmada en $150.000, sí.
+- [x] Una oferta con "No ofrecerla" no aparece en coincidencias, borradores ni destacados.
+- [x] Una confirmación no se aplica si el CSV trae otro precio, y queda el aviso.
+- [x] Si Marta cambia una respuesta ya aplicada, los textos de esa oferta no se pueden copiar hasta volver a ejecutar.
+- [x] O004 no se ofrece aunque se confirme su estado.
 
 **Fallos y límites**
 
-- [ ] `python -m pytest` pasa sin conexión y sin clave, y no cambia `resultados/`, `cache/` ni `estado/`.
-- [ ] Una prueba abre y recarga la pantalla con la IA prohibida, y no falla.
-- [ ] Sin resultados, sin CSV o con `estado/` dañado, la pantalla muestra una frase clara y ningún error de Python.
-- [ ] Un archivo dañado de `estado/` conserva su contenido después de abrir la pantalla y ejecutar `cli.py`.
-- [ ] Si los CSV cambiaron después de la ejecución, la pantalla avisa y no deja aprobar.
-- [ ] La pantalla no responde desde otro equipo de la red.
-- [ ] Con `--resultados` y `--estado`, la pantalla usa esas carpetas y no toca las de siempre.
+- [x] `python -m pytest` pasa sin conexión y sin clave, y no cambia `resultados/`, `cache/` ni `estado/`.
+- [x] Una prueba abre y recarga la pantalla con la IA prohibida, y no falla.
+- [x] Sin resultados, sin CSV o con `estado/` dañado, la pantalla muestra una frase clara y ningún error de Python.
+- [x] Un archivo dañado de `estado/` conserva su contenido después de abrir la pantalla y ejecutar `cli.py`.
+- [x] Si los CSV cambiaron después de la ejecución, la pantalla avisa y no deja aprobar.
+- [x] La pantalla no responde desde otro equipo de la red.
+- [x] Con `--resultados` y `--estado`, la pantalla usa esas carpetas y no toca las de siempre.
 
 **Entrega**
 
-- [ ] Sin confirmaciones, `coincidencias.csv`, `resumen_busquedas.csv` y `borradores.csv` son iguales a los de la spec 02, con 0 llamadas.
-- [ ] `evaluacion.md` dice cuántas confirmaciones se aplicaron, si hubo.
-- [ ] `resultados/capturas/` tiene una imagen por pestaña.
-- [ ] Siguiendo el README en una carpeta limpia y sin clave, se generan los resultados y abre la pantalla.
-- [ ] El README explica qué instalar, las claves, cómo usar otros CSV, dónde quedan los resultados y cómo revisa Marta.
-- [ ] `estado/` no aparece en `git status`.
-- [ ] Jorge recorrió las cinco pestañas y no encontró palabras técnicas.
+- [x] Sin confirmaciones, `coincidencias.csv`, `resumen_busquedas.csv` y `borradores.csv` son iguales a los de la spec 02, con 0 llamadas.
+- [x] `evaluacion.md` dice cuántas confirmaciones se aplicaron, si hubo.
+- [x] `resultados/capturas/` tiene una imagen por pestaña.
+- [x] Siguiendo el README en una carpeta limpia y sin clave, se generan los resultados y abre la pantalla.
+- [x] El README explica qué instalar, las claves, cómo usar otros CSV, dónde quedan los resultados y cómo revisa Marta.
+- [x] `estado/` no aparece en `git status`.
+- [x] Jorge recorrió las cinco pestañas y no encontró palabras técnicas.
 
 ## Decisiones
 

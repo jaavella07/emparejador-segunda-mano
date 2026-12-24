@@ -12,7 +12,7 @@ from core.emparejar import (
     datos_oferta, en_paralelo,
 )
 from core.lectura import Aviso, Busqueda, Oferta, normalizar
-from core.reglas import pendientes_de_oferta, pesos, posibles_duplicados
+from core.reglas import montos_del_mensaje, pendientes_de_oferta, pesos, posibles_duplicados
 from ia.cliente import ClienteIA, ErrorIA, tapar
 from ia.esquemas import (
     Comprobacion, PartesMensaje, PartesPublicacion, PartesSinOpciones, RespuestaInvalida,
@@ -84,7 +84,7 @@ def por_redactar(ofertas: list[Oferta], busquedas: list[Busqueda], coincidencias
     encargos, descartados = [], []
     for o in ofertas:
         revision = revisiones.por_oferta.get(o.oferta_id)
-        if not revision or revision.bloqueada or pendientes_de_oferta(o):
+        if not o.ofrecer or not revision or revision.bloqueada or pendientes_de_oferta(o):
             continue
         encargo = Encargo("publicacion", o, avisos=avisos_de_oferta(o, revision, duplicados))
         if o.ciudad:
@@ -210,6 +210,39 @@ def validar_partes(encargo: Encargo, partes: BaseModel, fuente: dict) -> None:
     otro_estado = _OTRO_ESTADO.get(normalizar(o.estado)) if o else None
     if otro_estado and (dicho := otro_estado.search(simple)):
         raise RespuestaInvalida(f"escribió «{dicho[0]}» y el estado es «{o.estado}»")
+    if o and o.estado_de_marta and "por revisar" in simple:  # la descripción original aún lo dice
+        raise RespuestaInvalida(f"escribió «por revisar» y Marta confirmó el estado «{o.estado}»")
+
+
+def revisar_al_aprobar(texto: str, oferta: Oferta | None) -> list[str]:
+    """Lo que Marta debería mirar antes de aprobar. Ella decide si lo aprueba igual."""
+    simple, avisos = normalizar(texto), []
+    if oferta:
+        montos = montos_del_mensaje(texto)
+        if otros := [m for m in montos if m != oferta.precio_cop]:
+            avisos.append(f"El texto dice {pesos(otros[0])} y la oferta cuesta {pesos(oferta.precio_cop)}.")
+        elif not montos:
+            avisos.append(f"El texto no dice el precio, que es {pesos(oferta.precio_cop)}.")
+        if not re.search(rf"\b{re.escape(normalizar(oferta.ciudad))}\b", simple):
+            avisos.append(f"El texto no dice la ciudad, que es {oferta.ciudad}.")
+    # El saludo de Marta no es un dato del vendedor, aunque tengan el mismo nombre.
+    sin_saludo = texto.replace("Te escribe Marta", "")
+    datos_vendedor = (oferta.vendedor, oferta.telefono_contacto, oferta.direccion_retiro) if oferta else ()
+    if tapar(sin_saludo, *datos_vendedor) != sin_saludo:
+        avisos.append("El texto tiene un teléfono, una dirección o el nombre del vendedor.")
+    promesas = [p[0] for p in _PROMESAS.finditer(simple)]
+    if dichas := [p for p in promesas if p.startswith("garant")]:
+        avisos.append(f"El texto habla de garantía («{dichas[0]}»), y la oferta no dice nada de eso.")
+    if not oferta:
+        return avisos
+    if dichas := [p for p in promesas if not p.startswith("garant")]:
+        avisos.append(f"El texto dice «{dichas[0]}»: parece que la tienda probó o revisó el producto.")
+    otro_estado = _OTRO_ESTADO.get(normalizar(oferta.estado))
+    dicho = (otro_estado and otro_estado.search(simple)) or (
+        oferta.estado_de_marta and re.search("por revisar", simple))
+    if dicho:
+        avisos.append(f"El texto dice «{dicho[0]}» y el estado de la oferta es «{oferta.estado}».")
+    return avisos
 
 
 def estilo_gancho(oferta: Oferta) -> str:

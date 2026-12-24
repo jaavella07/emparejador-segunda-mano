@@ -10,7 +10,8 @@ from datetime import date, datetime
 from pathlib import Path
 
 from core.lectura import (
-    Busqueda, ErrorDeArchivo, Oferta, detectar_separador, leer_busquedas, leer_ofertas, leer_texto,
+    Busqueda, ErrorDeArchivo, Oferta, detectar_separador, leer_busquedas, leer_ejecucion, leer_ofertas,
+    leer_texto,
 )
 from core.reglas import cabe_en_presupuesto, pesos
 
@@ -74,6 +75,8 @@ def quien_descarto(pareja: Pareja, ofertas: dict[str, Oferta], busquedas: dict[s
     busqueda, oferta = busquedas.get(pareja[0]), ofertas.get(pareja[1])
     if not busqueda or not oferta:
         return "no está en los datos"
+    if any(a["tipo"] == "no_ofrecer" and a["id"] == oferta.oferta_id for a in avisos):
+        return "Marta (decidió no ofrecerla)"
     if not cabe_en_presupuesto(oferta, busqueda):
         return "código (presupuesto)"
     tipos = {a["tipo"] for a in avisos if a["id"] == oferta.oferta_id}
@@ -131,7 +134,7 @@ def _lista(parejas: list[Pareja]) -> str:
 def redactar(casos: list[dict], posteriores: dict[Pareja, str], propuestas: dict[Pareja, dict],
              resumenes: dict[str, dict], avisos: list[dict], consumo: dict,
              ofertas: dict[str, Oferta], busquedas: dict[str, Busqueda],
-             sin_juzgar: list[Pareja], ahora: datetime) -> str:
+             sin_juzgar: list[Pareja], confirmadas: int, ahora: datetime) -> str:
     veredictos = {(c["busqueda_id"], c["oferta_id"]): c["veredicto"] for c in casos}
     principal = contar(veredictos, propuestas)
     ampliada = contar(posteriores | veredictos, propuestas)
@@ -161,7 +164,7 @@ def redactar(casos: list[dict], posteriores: dict[Pareja, str], propuestas: dict
         elif veredicto == "no" and not propuesta:
             quien = quien_descarto(pareja, ofertas, busquedas, avisos, incompletas)
             descartes[quien] = descartes.get(quien, 0) + 1
-            salida = f"bien: la descartó {quien}" if quien.startswith(("código", "IA")) else quien
+            salida = f"bien: la descartó {quien}" if quien.startswith(("código", "IA", "Marta")) else quien
         elif pareja in principal.aciertos:
             salida = f"acierto ({propuesta['veredicto']})"
         elif pareja in principal.perdidos:
@@ -177,6 +180,8 @@ def redactar(casos: list[dict], posteriores: dict[Pareja, str], propuestas: dict
         f"- Resultados del: {consumo['fecha']}, con el modelo {consumo['modelo']}",
         f"- Versión de los prompts: revisión {consumo['version_revision']}, "
         f"comparación {consumo['version_comparacion']}",
+        *([f"- Confirmaciones de Marta aplicadas: {confirmadas}. Eso cambia las propuestas y puede cambiar "
+           "estas medidas."] if confirmadas else []),
         "", "Si vas a juzgar parejas en `evaluacion/juicios_posteriores.csv`, hazlo antes de leer "
         "los motivos del final, para que no influyan.",
         "", "## Resultado", "",
@@ -242,6 +247,10 @@ def medir(ruta_ofertas: str, ruta_busquedas: str) -> tuple[str, Path]:
     ahora = datetime.now()
     ofertas = {o.oferta_id: o for o in leer_ofertas(ruta_ofertas, date.today())[0]}
     busquedas = {b.busqueda_id: b for b in leer_busquedas(ruta_busquedas, date.today())[0]}
+    confirmaciones = (leer_ejecucion(RESULTADOS) or {}).get("confirmaciones", [])
+    for c in confirmaciones:
+        if c["precio_cop"] is not None and c["oferta_id"] in ofertas:
+            ofertas[c["oferta_id"]].precio_cop = c["precio_cop"]
     casos = leer_tabla(EVALUACION / "casos.csv")
     evaluadas = {c["busqueda_id"] for c in casos}
     propuestas = {(f["busqueda_id"], f["oferta_id"]): f
@@ -268,7 +277,7 @@ def medir(ruta_ofertas: str, ruta_busquedas: str) -> tuple[str, Path]:
                                      p[0] in busquedas and p[1] in ofertas], ofertas, busquedas)
 
     texto = redactar(casos, posteriores, propuestas, resumenes, avisos, consumo, ofertas,
-                     busquedas, sin_juzgar, ahora)
+                     busquedas, sin_juzgar, len(confirmaciones), ahora)
     (RESULTADOS / "evaluacion.md").write_text(texto, "utf-8")
     return texto, guardar_historial(texto, consumo, ahora)
 

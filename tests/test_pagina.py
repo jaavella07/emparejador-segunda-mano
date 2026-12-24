@@ -9,7 +9,7 @@ import openai
 import pytest
 
 import cli
-from core.lectura import leer_ofertas
+from core.lectura import leer_ejecucion, leer_ofertas
 from core.reglas import pesos
 from ia.cliente import RespuestaCruda, tapar
 from ia.esquemas import (
@@ -76,7 +76,7 @@ def test_borradores_y_pagina(correr):
     assert [f["borrador_id"] for f in filas] == IDS and {f["estado"] for f in filas} == {"borrador"}
     assert filas[0]["texto"].count("\n") == 5
     pagina = (cli.RUTA_SALIDA / "borradores.html").read_text("utf-8")
-    assert "Nada se ha publicado ni enviado" in pagina
+    assert "Nada se ha publicado ni enviado" in pagina and "No incluye lo que Marta corrigió" in pagina
     assert "<script" not in pagina and "&lt;script&gt;" in pagina and "&lt;b&gt;mesa" in pagina
     assert not re.search(r"https?:|src=|@import", pagina)
     assert pagina.index("1. Mesa") < pagina.index("Mensaje para B1") < pagina.index("<h3>B2")
@@ -102,6 +102,11 @@ def test_datos_reales_con_las_respuestas_guardadas():
     shutil.copy("cache/ia.json", cli.RUTA_CACHE)
     shutil.copy(".env.example", cli.RUTA_ENV)
     assert cli.main(["--ofertas", "datos/ofertas.csv", "--busquedas", "datos/busquedas.csv"]) == 0
+    destacados = leer("destacados.csv")
+    assert [d["semana_inicio"] for d in destacados] == sorted(
+        (d["semana_inicio"] for d in destacados), reverse=True)
+    assert [d["oferta_id"] for d in destacados[:3]] == ["O011", "O012", "O100"]
+    assert leer_ejecucion(cli.RUTA_SALIDA)["ofertas"] == "datos/ofertas.csv"
     filas = leer("borradores.csv")
     faltan = [a["id"] for a in leer("avisos.csv") if a["tipo"] == "sin_borrador"]
     assert len(filas) + len(faltan) == 118 and "B007" in faltan

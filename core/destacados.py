@@ -31,10 +31,10 @@ def semana_de(dia: date) -> Semana:
     return lunes, lunes + timedelta(days=6)
 
 
-def ultima_semana(ofertas: list[Oferta], hoy: date) -> Semana | None:
-    """La última semana con ofertas, sin contar fechas futuras. None si no hay ninguna."""
-    fechas = [o.fecha_publicacion for o in ofertas if o.fecha_publicacion and o.fecha_publicacion <= hoy]
-    return semana_de(max(fechas)) if fechas else None
+def semanas_con_ofertas(ofertas: list[Oferta], hoy: date) -> list[Semana]:
+    """De la más reciente a la más antigua, sin contar fechas futuras."""
+    return sorted({semana_de(o.fecha_publicacion) for o in ofertas
+                   if o.fecha_publicacion and o.fecha_publicacion <= hoy}, reverse=True)
 
 
 def _misma_ciudad(c: Coincidencia) -> bool:

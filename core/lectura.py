@@ -1,10 +1,12 @@
 """Lee los CSV de Marta. Una fila dañada deja un aviso, nunca detiene el programa."""
 
 import csv
+import hashlib
 import io
+import json
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import astuple, dataclass
 from datetime import date
 from pathlib import Path
 
@@ -47,6 +49,10 @@ class Oferta:
     fecha_publicacion: date | None
     telefono_contacto: str
     direccion_retiro: str
+    # Lo que Marta confirmó en la pantalla. Al leer el CSV todavía no hay nada.
+    ofrecer: bool = True
+    precio_de_marta: bool = False
+    estado_de_marta: bool = False
 
     @property
     def comparable(self) -> bool:
@@ -242,3 +248,19 @@ def leer_busquedas(ruta: str | Path, hoy: date) -> tuple[list[Busqueda], list[Av
             revisor.avisar("sin_texto", "No tiene mensaje. No se compara.")
         busquedas.append(busqueda)
     return busquedas, avisos
+
+
+def huella(ofertas: list[Oferta], busquedas: list[Busqueda]) -> str:
+    """Cambia si cambia cualquier fila leída. Se calcula antes de aplicar lo confirmado."""
+    filas = [astuple(f) for f in (*ofertas, *busquedas)]
+    return hashlib.sha256(json.dumps(filas, default=str).encode()).hexdigest()
+
+
+def leer_ejecucion(carpeta: Path) -> dict | None:
+    """Los datos de la última ejecución. None si no hay o quedó incompleta."""
+    try:
+        datos = json.loads((carpeta / "ejecucion.json").read_text("utf-8"))
+    except (OSError, ValueError):
+        return None
+    claves = {"fecha", "ofertas", "busquedas", "huella", "confirmaciones"}
+    return datos if isinstance(datos, dict) and claves <= set(datos) else None

@@ -26,6 +26,18 @@ Las tomé yo (Jorge). "No se ofrece" significa que la aplicación no propone la 
 | 20 | Ganchos de las publicaciones | El código reparte cinco estilos según el ID de la oferta. | Elegí la opción recomendada por la IA: con un solo estilo, casi todas empezaban igual. | |
 | 21 | Dónde quedan las correcciones de Marta | `borradores.csv` se genera completo en cada ejecución. Lo que Marta corrija irá en `estado/` (spec 03). | Propuesta de la IA que aprobé con la spec 02. | |
 | 22 | Oferta sin ciudad | No tiene publicación y queda un aviso. | Propuesta de la IA que aprobé en la Revisión C de la spec 02: si no, la publicación diría "Entrega en" sin nada. | No pasa en estos datos |
+| 23 | Qué confirma Marta en la pantalla | El precio y el estado de una oferta, o "No ofrecerla". Los duplicados, las dudas de una pareja y el presupuesto quedan como avisos. | Son los datos que impiden ofrecer un producto. Lo demás ampliaba el alcance. | 17 ofertas; O010 y O022 |
+| 24 | Cuándo se usa lo confirmado | Al volver a ejecutar `cli.py`. No hay un botón en la pantalla. | Mantiene la decisión 12: la pantalla nunca llama a la IA. | O022 |
+| 25 | Estados de un texto | Borrador, aprobado y descartado. No existe "ya lo envié". | Marta no pidió seguimiento de ventas. |  |
+| 26 | Si cambian los datos de un texto aprobado | Vuelve a borrador, conserva el texto de Marta y muestra qué cambió. | Podría salir un precio viejo. |  |
+| 27 | Otro producto u otra búsqueda con el mismo ID | Lo guardado no se aplica, pero se conserva. Es otro producto si cambian el título y la descripción; es otra búsqueda si cambia el mensaje. | Propuesta de la IA que aprobé con la spec 03: corregir una letra no debe esconder el texto de Marta. |  |
+| 28 | Qué ofertas se ven primero | Las que tienen personas interesadas, de la más reciente a la más antigua. Un filtro muestra las 100. | 61 no tienen interesados. | 39 ofertas |
+| 29 | Revisión al aprobar | La pantalla avisa si el precio, la ciudad, el estado, un contacto o una promesa no cuadran. Marta puede aprobar igual. | A veces ella sabe algo más. |  |
+| 30 | Contacto del vendedor | Solo en "Por confirmar". | Para no copiarlo por error en un texto. |  |
+| 31 | Copiar | Solo los textos aprobados. No se descargan. | Nada sin aprobar debe salir. |  |
+| 32 | Oferta que Marta no quiso ofrecer | La explicación de la persona dice "O022 coincide, pero decidiste no ofrecerla". | Elegí la opción recomendada por la IA en la Revisión A: si no, Marta leería "no hay nada" sin saber por qué. | O022 para B013 |
+| 33 | `estado/` fuera del repositorio | Las decisiones de Marta quedan solo en su computador. Las capturas usan una carpeta temporal. | Propuesta de la IA que aprobé con la spec 03: quien evalúe empieza con todo en borrador. |  |
+| 34 | Si los CSV cambiaron después de preparar los textos | La pantalla deja leer, pero no corregir, aprobar ni copiar. | Propuesta de la IA, informada en la Revisión B: corregir ahí mezclaría el texto viejo con datos nuevos. |  |
 
 ## Cambios en los casos de evaluación
 

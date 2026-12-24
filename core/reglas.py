@@ -81,7 +81,8 @@ def candidatas(busqueda: Busqueda, ofertas: list[Oferta]) -> list[Oferta]:
 
 
 def precio_confirmado(oferta: Oferta) -> bool:
-    return oferta.precio_cop is not None and oferta.precio_cop >= PRECIO_MINIMO_CREIBLE
+    return oferta.precio_cop is not None and (
+        oferta.precio_de_marta or oferta.precio_cop >= PRECIO_MINIMO_CREIBLE)
 
 
 def pendientes_de_oferta(oferta: Oferta) -> list[str]:
@@ -129,7 +130,7 @@ def avisos_de_reglas(
     avisos = []
     duplicados = posibles_duplicados(ofertas)
     for o in ofertas:
-        for pendiente in pendientes_de_oferta(o):
+        for pendiente in pendientes_de_oferta(o) if o.ofrecer else []:
             avisos.append(Aviso(archivo_ofertas, o.fila, o.oferta_id, "por_confirmar",
                                 pendiente[0].upper() + pendiente[1:] + "."))
         if o.oferta_id in duplicados:

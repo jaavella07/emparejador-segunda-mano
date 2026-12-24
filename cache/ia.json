@@ -2412,6 +2412,16 @@
   "tokens_entrada": 1935,
   "tokens_salida": 789
  },
+ "211c5abdfb596be028913ea09a1e6fbab4a8572dba81306146660183e7800c26": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "buscaba": "un archivador metálico",
+   "producto": "un archivador metálico en buen estado",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1296,
+  "tokens_salida": 36
+ },
  "21464b8496f8c83a0d42998ff0d6cf89e049b161ce15697fedc71229a4c40232": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -11107,6 +11117,16 @@
   "tokens_entrada": 1935,
   "tokens_salida": 899
  },
+ "899bcd11d43005de4b7e449d204de7a8ba5a5858814a55ae9b50f4d67b4dc721": {
+  "modelo": "gpt-6.1-terra",
+  "respuesta": {
+   "descripcion": "Archivador metálico. Está en buen estado.",
+   "gancho": "¿Buscabas archivador? 🗄️",
+   "pronombre": "lo"
+  },
+  "tokens_entrada": 1120,
+  "tokens_salida": 43
+ },
  "89a39faceaaefb79a5622311eec0cf258ecdd30ac17a01202b4749da842c642a": {
   "modelo": "gpt-6.1-terra",
   "respuesta": {
@@ -15524,6 +15544,14 @@
   "tokens_entrada": 1122,
   "tokens_salida": 82
  },
+ "bb33aeb939baf098aa56a43fe6153a7b1505b689d5dfab5197f72be1650e9173": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 548,
+  "tokens_salida": 58
+ },
  "bbd72dcc6a47496dd63fba30367939789ba216588f9db774dc9e92e8dc88effc": {
   "modelo": "gpt-6-luna",
   "respuesta": {
@@ -16968,6 +16996,14 @@
   },
   "tokens_entrada": 1141,
   "tokens_salida": 36
+ },
+ "cbe981a6d916ad75869593017dd0b2a441efff90ddf32b93c08fea7f2b8bea18": {
+  "modelo": "gpt-6-luna",
+  "respuesta": {
+   "sin_respaldo": []
+  },
+  "tokens_entrada": 584,
+  "tokens_salida": 93
  },
  "cc4e69f4c685ac15202aaa33fd2fa4afc30eeb6aafedc3dd607e25567bc76be2": {
   "modelo": "gpt-6-luna",

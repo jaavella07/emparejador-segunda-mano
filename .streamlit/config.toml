@@ -1,0 +1,12 @@
+[server]
+# Solo este computador: la pantalla muestra teléfonos de vendedores.
+address = "localhost"
+showEmailPrompt = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+# El detalle de un error queda en la terminal, no en la pantalla de Marta.
+showErrorDetails = "none"
+toolbarMode = "minimal"

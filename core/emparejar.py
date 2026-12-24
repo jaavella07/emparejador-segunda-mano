@@ -239,7 +239,7 @@ def _cuantas(cantidad: int, singular: str, plural: str) -> str:
 
 
 def _resumir(b: Busqueda, propias: list[Coincidencia], comparacion: Comparacion,
-             revisiones: Revisiones) -> ResumenBusqueda:
+             revisiones: Revisiones, no_ofrecidas: set[str]) -> ResumenBusqueda:
     if problema := problema_de_presupuesto(b):
         return ResumenBusqueda(b.busqueda_id, "pedir_presupuesto",
                                f"{problema} Pregúntale cuánto puede pagar.", 0, False)
@@ -247,9 +247,10 @@ def _resumir(b: Busqueda, propias: list[Coincidencia], comparacion: Comparacion,
         return ResumenBusqueda(b.busqueda_id, "sin_evaluar",
                                "No tiene mensaje. Pregúntale qué busca.", 0, True)
 
-    coinciden = [i for i, j in comparacion.juicios.items() if j.veredicto != "no"]
+    coinciden = [i for i, j in comparacion.juicios.items()
+                 if j.veredicto != "no" and i not in no_ofrecidas]
     sin_revisar = [i for i in coinciden if i in revisiones.fallidas]
-    faltantes = set(sin_revisar) | set(comparacion.sin_evaluar)
+    faltantes = set(sin_revisar) | (set(comparacion.sin_evaluar) - no_ofrecidas)
     locales = [c for c in propias if not c.otra_ciudad]
     listas = [c for c in locales if c.local_lista]
     lejanas = len(propias) - len(locales)
@@ -283,6 +284,9 @@ def _resumir(b: Busqueda, propias: list[Coincidencia], comparacion: Comparacion,
             frases.append(f"Hay un medicamento que coincide ({oferta_id}), pero no se ofrece.")
         elif revision and revision.no_funciona:
             frases.append(f"{oferta_id} coincide, pero parece que no funciona y no se ofrece.")
+    for oferta_id, juicio in comparacion.juicios.items():
+        if oferta_id in no_ofrecidas and juicio.veredicto != "no":
+            frases.append(f"{oferta_id} coincide, pero decidiste no ofrecerla.")
     if faltantes:
         frases.append(f"Faltó evaluar {_cuantas(len(faltantes), 'oferta', 'ofertas')}: "
                       "puede haber más opciones.")
@@ -291,8 +295,13 @@ def _resumir(b: Busqueda, propias: list[Coincidencia], comparacion: Comparacion,
 
 def etiquetar(busquedas: list[Busqueda], ofertas: list[Oferta], revisiones: Revisiones,
               comparaciones: dict[str, Comparacion]) -> tuple[list[Coincidencia], list[ResumenBusqueda]]:
-    """Reúne lo que dijo la IA con las reglas. Una oferta bloqueada o sin revisar nunca entra."""
+    """Reúne lo que dijo la IA con las reglas. Una oferta bloqueada o sin revisar nunca entra.
+
+    La que Marta decidió no ofrecer sale aquí y no antes: así los grupos que ve la IA son los
+    mismos y se aprovechan las respuestas guardadas.
+    """
     duplicados = posibles_duplicados(ofertas)
+    no_ofrecidas = {o.oferta_id for o in ofertas if not o.ofrecer}
     coincidencias, resumenes = [], []
     for b in busquedas:
         comparacion = comparaciones[b.busqueda_id]
@@ -300,10 +309,11 @@ def etiquetar(busquedas: list[Busqueda], ofertas: list[Oferta], revisiones: Revi
         for o in ofertas:
             juicio = comparacion.juicios.get(o.oferta_id)
             revision = revisiones.por_oferta.get(o.oferta_id)
-            if juicio and juicio.veredicto != "no" and revision and not revision.bloqueada:
+            if (o.ofrecer and juicio and juicio.veredicto != "no"
+                    and revision and not revision.bloqueada):
                 propias.append(_crear_coincidencia(o, b, juicio, revision, duplicados))
         coincidencias += propias
-        resumenes.append(_resumir(b, propias, comparacion, revisiones))
+        resumenes.append(_resumir(b, propias, comparacion, revisiones, no_ofrecidas))
     _numerar(coincidencias)
     posicion = {o.oferta_id: n for n, o in enumerate(ofertas)}
     coincidencias.sort(key=lambda c: (posicion[c.oferta.oferta_id], c.orden_en_oferta))
