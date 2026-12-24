@@ -22,32 +22,32 @@ Yo decido y tú propones. No apruebo nada que no entienda o no pueda comprobar. 
 ## Criterios de aceptación
 
 ### Lo que pide Marta
-- [ ] Para cada oferta, Marta ve a qué personas les puede servir. Es la vista principal: el PDF parte de "cuando llegue algo".
-- [ ] Una búsqueda escrita con otras palabras encuentra la oferta que le sirve, si existe una que cumpla las reglas. Ejemplo: B001 ("una mesa donde mi hija pueda hacer las tareas") encuentra el escritorio O001.
-- [ ] Ninguna oferta con precio conocido supera el presupuesto de la persona. Lo comprueba una prueba automática.
-- [ ] Cada coincidencia trae un motivo que Marta entiende sin ayuda.
-- [ ] Una búsqueda sin buenas opciones lo dice. No se fuerza una coincidencia.
+- [x] Para cada oferta, Marta ve a qué personas les puede servir. Es la vista principal: el PDF parte de "cuando llegue algo".
+- [x] Una búsqueda escrita con otras palabras encuentra la oferta que le sirve, si existe una que cumpla las reglas. Ejemplo: B001 ("una mesa donde mi hija pueda hacer las tareas") encuentra el escritorio O001.
+- [x] Ninguna oferta con precio conocido supera el presupuesto de la persona. Lo comprueba una prueba automática.
+- [x] Cada coincidencia trae un motivo que Marta entiende sin ayuda.
+- [x] Una búsqueda sin buenas opciones lo dice. No se fuerza una coincidencia.
 - [x] La aplicación redacta la publicación de Instagram de la oferta y el mensaje para la persona interesada, con el estilo de `publicaciones_de_marta.txt`.
 - [x] Ningún texto afirma del producto algo que no esté en la oferta (medidas, marca, estado, garantía). Sí se permiten las frases habituales de la tienda ("te lo apartamos 24 horas", el cierre, el hashtag). No se promete que el producto fue probado.
 - [x] Ninguna publicación muestra el teléfono, la dirección ni el nombre del vendedor.
 - [x] Cada semana hay destacados, y cada uno se justifica en una frase.
-- [ ] Todo nace como borrador. Solo Marta puede aprobarlo, y puede corregirlo antes.
-- [ ] Volver a ejecutar la aplicación no borra lo que Marta ya corrigió o aprobó.
+- [x] Todo nace como borrador. Solo Marta puede aprobarlo, y puede corregirlo antes.
+- [x] Volver a ejecutar la aplicación no borra lo que Marta ya corrigió o aprobó.
 
 ### Lo que exige la prueba
-- [ ] Funciona con otros CSV de las mismas columnas sin cambiar el código.
-- [ ] Un valor vacío o una fila dañada genera un aviso, no un cierre inesperado.
-- [ ] El repositorio se entrega con todo su historial: enlace público o `.zip` con la carpeta `.git`. No hay cambios después del envío.
-- [ ] No hay claves en el repositorio ni en su historial. Existe `.env.example`.
-- [ ] `resultados/` se abre sin ejecutar nada, con capturas si hay pantallas.
-- [ ] El README dice qué instalar, qué claves necesita, cómo ejecutarla con estos y otros CSV, dónde quedan los resultados y cómo los revisa Marta. Funciona siguiéndolo desde cero en una carpeta limpia.
-- [ ] `RESPUESTAS.md` responde las 6 preguntas, numeradas, con ejemplos de la aplicación y de los datos, en máximo 2 páginas.
-- [ ] `conversaciones_ia/` tiene todas las conversaciones completas: exportadas, o como enlaces en `enlaces.txt`.
+- [x] Funciona con otros CSV de las mismas columnas sin cambiar el código.
+- [x] Un valor vacío o una fila dañada genera un aviso, no un cierre inesperado.
+- [x] El repositorio se entrega con todo su historial: enlace público o `.zip` con la carpeta `.git`. No hay cambios después del envío.
+- [x] No hay claves en el repositorio ni en su historial. Existe `.env.example`.
+- [x] `resultados/` se abre sin ejecutar nada, con capturas si hay pantallas.
+- [x] El README dice qué instalar, qué claves necesita, cómo ejecutarla con estos y otros CSV, dónde quedan los resultados y cómo los revisa Marta. Funciona siguiéndolo desde cero en una carpeta limpia.
+- [x] `RESPUESTAS.md` responde las 6 preguntas, numeradas, con ejemplos de la aplicación y de los datos, en máximo 2 páginas.
+- [x] `conversaciones_ia/` tiene todas las conversaciones completas: exportadas, o como enlaces en `enlaces.txt`.
 
 ### Calidad comprobada
 - [x] Hay al menos 10 búsquedas resueltas a mano por mí ANTES de ver los resultados de la aplicación.
-- [ ] Precisión y recall se calculan contra esos casos y se reportan tal como salen.
-- [ ] Los casos no se modifican para que el resultado mejore.
+- [x] Precisión y recall se calculan contra esos casos y se reportan tal como salen.
+- [x] Los casos no se modifican para que el resultado mejore.
 
 Veredictos de los casos:
 - `sirve` y `no`: la oferta le sirve o no a la persona.

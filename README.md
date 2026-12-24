@@ -53,33 +53,30 @@ Ejecuta los dos comandos desde esta carpeta. La pantalla se abre en el navegador
 
 ### Con otros CSV
 
-Cambia las rutas del primer comando. No hay que tocar el código.
+No hay que tocar el código. Estos pasos usan carpetas aparte, para no reemplazar los resultados incluidos.
 
-```powershell
-.venv\Scripts\python cli.py --ofertas otra/carpeta/ofertas.csv --busquedas otra/carpeta/busquedas.csv
-```
+1. **Prepara los archivos.** Crea la carpeta `datos_nuevos/` y copia ahí tus dos archivos, `ofertas.csv` y `busquedas.csv`. Si los tienes en Excel, usa "Guardar como" y elige "CSV UTF-8".
+2. **Pon tu clave.** Escribe tu `OPENAI_API_KEY` en el archivo `.env`. Con datos nuevos sí hace falta.
+3. **Prepara los resultados:**
+
+   ```powershell
+   .venv\Scripts\python cli.py --ofertas datos_nuevos/ofertas.csv --busquedas datos_nuevos/busquedas.csv --salida resultados_nuevos --estado estado_nuevo
+   ```
+
+4. **Revísalos en la pantalla:**
+
+   ```powershell
+   .venv\Scripts\python -m streamlit run app_streamlit.py -- --resultados resultados_nuevos --estado estado_nuevo
+   ```
+
+Cada ejecución usa solo los dos archivos que le indicas; no los suma a los anteriores. Para agregar ofertas, añádelas como filas al mismo archivo, cada una con un ID distinto, y repite el paso 3.
 
 Los archivos deben tener estas columnas, en cualquier orden, separadas por coma o punto y coma:
 
 - **Ofertas:** `oferta_id`, `titulo`, `descripcion`, `categoria`, `subcategoria`, `estado`, `precio_cop`, `ciudad`, `vendedor`, `fecha_publicacion`, `telefono_contacto`, `direccion_retiro`.
 - **Búsquedas:** `busqueda_id`, `mensaje`, `categoria_preferida`, `ciudad`, `presupuesto_max_cop`, `notas`, `fecha_recepcion`.
 
-Un dato vacío o una fila dañada deja un aviso y el programa sigue.
-
-### Opciones
-
-| Opción de `cli.py` | Para qué sirve |
-|---|---|
-| `--solo B001` | Muestra una sola búsqueda en la terminal, sin escribir resultados |
-| `--semana 2026-11-18` | Muestra en la terminal y en `borradores.html` los destacados de la semana de ese día |
-| `--salida carpeta` | Deja los resultados en otra carpeta |
-| `--estado carpeta` | Lee las decisiones de Marta de otra carpeta |
-
-La pantalla acepta `--resultados carpeta` y `--estado carpeta`, después de `--`:
-
-```powershell
-.venv\Scripts\python -m streamlit run app_streamlit.py -- --resultados otra --estado otro_estado
-```
+Un dato vacío o una fila dañada deja un aviso y el programa sigue. Si falta un archivo o una columna, el programa explica cuál y se detiene.
 
 ## Dónde quedan los resultados
 
